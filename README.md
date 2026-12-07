@@ -1,0 +1,43 @@
+# EUCLID
+
+**Evaluating and Understanding Consumer Legibility in Interface Design**
+
+*Empirical research into autonomous API consumption.*
+
+## Research question
+
+What information must an API expose at runtime to support reliable, autonomous consumption by a previously uninformed agent?
+
+EUCLID investigates this question through controlled local experiments with open-source language models and HTTP APIs. The harness will remain independent of model, domain and representation. Outcomes will be independently verified.
+
+## Status
+
+Planning baseline, 2026-12-07. No executable harness or experimental findings yet. The charter and protocol are drafts for review. This project is independent of GRAIL, TRAM and earlier experimental platforms.
+
+## Start here
+
+- [Project plan](PROJECT-PLAN.md): scope, architecture and roadmap.
+- [Research charter](research/charter.md): question, commitments and boundaries.
+- [Experimental protocol](research/protocol.md): proposed run procedure and controls.
+- [Decision log](research/decisions.md): agreed and pending decisions.
+- [Research journal](research/journal.md): chronological activity.
+- [Evidence register](evidence/register.md): experimental records index.
+
+## Repository organization
+
+| Directory | Responsibility |
+|---|---|
+| research | Research governance and methodology |
+| harness | Generic experimental execution |
+| models | Model eligibility and inference adapters |
+| apis | Controlled services, fixtures and reset adapters |
+| experiments | Declarative experimental specifications |
+| evaluators | Independent outcome verification |
+| evidence | Run records and provenance |
+| analysis | Derived results and reproducible analysis |
+| paper | Research publication |
+| training | Future evidence-based training |
+
+## License
+
+Pending selection. No open-source license is asserted for this scaffold. Resolve licensing before public distribution.
