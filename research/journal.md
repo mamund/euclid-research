@@ -13,3 +13,7 @@ User confirmed remote repository creation and supplied the scaffold without Git 
 ## 2026-12-10 — EUCLID-002
 
 Established draft executable contracts, minimal baseline prompt v0.1, separate controller metadata and harness configuration, action schemas, adapter and evidence formats. Preserved A–D treatment definitions. EXP-001 development manifest supplied. No code or experimental results yet. Next: Node.js harness and Ollama adapter.
+
+## 2026-12-10 — EUCLID-003
+
+Implemented the Node.js runner, action validation, HTTP transport, Ollama adapter, recorder and development-only entry point. Three scripted tests passed under Node 22.16.0. Live inference, model-specific prompt formatting, exact context verification, environment verification and independent evaluation remain pending. Provisional transport cap: 1 MiB; conservative context guard; Node 22 minimum.
