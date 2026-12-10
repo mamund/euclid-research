@@ -1,0 +1,3 @@
+# EUCLID-009 context management
+
+OLMo pilot 98c7dcad-bbd1-4cf1-81fc-262b05475e92: two valid GETs (entry and collection), then local byte-budget rejection before third inference. Development only. The new OLMo manifest uses a provisional two-byte-per-token estimate with 128 tokens of template allowance and 256 output tokens reserved. This is not a proven upper bound. The existing conservative policy remains default. Exact model tokenization and provider truncation behavior are unresolved; no formal qualification is claimed. Repeat the 2048-context pilot, inspect model.context and model.response records, and consider 4096 if memory permits. Preserve earlier evidence unchanged.

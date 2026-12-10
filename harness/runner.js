@@ -12,7 +12,8 @@ export async function run(config,{prompt,model,record}) {
       signal.throwIfAborted(); phase='model'; steps++;
       const instruction=config.outputInstruction??'Return only your next JSON action.';
       const modelInput=context+(instruction?'\n\n'+instruction:'');
-      await record('model.request',{input:modelInput,configuration:config.model});
+      await record('model.request',{input:modelInput,configuration:config.model,inputBytes:Buffer.byteLength(modelInput,'utf8')});
+      if(model.contextBudget) await record('model.context',model.contextBudget(modelInput));
       const result=await model.generate(modelInput,signal);
       await record('model.response',result);
       signal.throwIfAborted(); phase='action';
@@ -29,8 +30,8 @@ export async function run(config,{prompt,model,record}) {
       base=observation.uri; context+='\n'+JSON.stringify({previousAction:action,observation});
     }
   } catch(e) {
-    reason=signal.aborted?'timeout':phase==='action'?'malformed-action':`${phase}-error`;
-    await record('run.error',{phase,message:e.message});
+    reason=signal.aborted?'timeout':phase==='model'&&e.code==='CONTEXT_LIMIT'?'context-limit':phase==='action'?'malformed-action':`${phase}-error`;
+    await record('run.error',{phase,message:e.message,...(e.budget?{context:e.budget}:{})});
   }
   const summary={reason,claim,steps,requests}; await record('run.terminated',summary); return summary;
 }

@@ -1,0 +1,81 @@
+-- Logs begin at Mon 2025-10-06 10:59:35 EDT, end at Thu 2026-12-10 16:09:03 EST. --
+Dec 10 15:39:58 mamund-ws ollama[192710]: llama_context: graph splits = 1
+Dec 10 15:39:58 mamund-ws ollama[192710]: time=2026-12-10T15:39:58.522-05:00 level=INFO source=server.go:630 msg="llama runner started in 1.51 seconds"
+Dec 10 15:40:16 mamund-ws ollama[192710]: [GIN] 2026/12/10 - 15:40:16 | 200 | 20.327968191s |       127.0.0.1 | POST     "/api/generate"
+Dec 10 15:40:36 mamund-ws ollama[192710]: [GIN] 2026/12/10 - 15:40:36 | 200 | 19.868611814s |       127.0.0.1 | POST     "/api/generate"
+Dec 10 15:40:56 mamund-ws ollama[192710]: [GIN] 2026/12/10 - 15:40:56 | 200 | 19.612145147s |       127.0.0.1 | POST     "/api/generate"
+Dec 10 15:41:19 mamund-ws ollama[192710]: [GIN] 2026/12/10 - 15:41:19 | 200 | 23.336919255s |       127.0.0.1 | POST     "/api/generate"
+Dec 10 15:42:10 mamund-ws ollama[192710]: [GIN] 2026/12/10 - 15:42:10 | 200 | 51.010808523s |       127.0.0.1 | POST     "/api/generate"
+Dec 10 15:42:43 mamund-ws ollama[192710]: [GIN] 2026/12/10 - 15:42:43 | 200 | 32.266848236s |       127.0.0.1 | POST     "/api/generate"
+Dec 10 15:43:14 mamund-ws ollama[192710]: [GIN] 2026/12/10 - 15:43:14 | 200 | 31.339919296s |       127.0.0.1 | POST     "/api/generate"
+Dec 10 15:44:21 mamund-ws ollama[192710]: [GIN] 2026/12/10 - 15:44:21 | 200 |          1m7s |       127.0.0.1 | POST     "/api/generate"
+Dec 10 15:44:51 mamund-ws ollama[192710]: [GIN] 2026/12/10 - 15:44:51 | 200 | 30.130772515s |       127.0.0.1 | POST     "/api/generate"
+Dec 10 15:44:56 mamund-ws ollama[192710]: [GIN] 2026/12/10 - 15:44:56 | 500 |  4.759288887s |       127.0.0.1 | POST     "/api/generate"
+Dec 10 15:53:39 mamund-ws ollama[192710]: [GIN] 2026/12/10 - 15:53:39 | 200 |      37.026µs |       127.0.0.1 | GET      "/api/version"
+Dec 10 15:54:07 mamund-ws ollama[192710]: [GIN] 2026/12/10 - 15:54:07 | 200 |      37.643µs |       127.0.0.1 | HEAD     "/"
+Dec 10 15:54:08 mamund-ws ollama[192710]: time=2026-12-10T15:54:08.449-05:00 level=INFO source=download.go:177 msg="downloading c50c55bd9d0d in 16 279 MB part(s)"
+Dec 10 16:00:31 mamund-ws ollama[192710]: time=2026-12-10T16:00:31.607-05:00 level=INFO source=download.go:177 msg="downloading cfc7749b96f6 in 1 11 KB part(s)"
+Dec 10 16:00:32 mamund-ws ollama[192710]: time=2026-12-10T16:00:32.823-05:00 level=INFO source=download.go:177 msg="downloading ceaa5f78afb8 in 1 33 B part(s)"
+Dec 10 16:00:33 mamund-ws ollama[192710]: time=2026-12-10T16:00:33.993-05:00 level=INFO source=download.go:177 msg="downloading f635759f3b4e in 1 449 B part(s)"
+Dec 10 16:01:03 mamund-ws ollama[192710]: [GIN] 2026/12/10 - 16:01:03 | 200 |         6m55s |       127.0.0.1 | POST     "/api/pull"
+Dec 10 16:04:23 mamund-ws ollama[192710]: time=2026-12-10T16:04:23.602-05:00 level=INFO source=server.go:135 msg="system memory" total="15.6 GiB" free="11.1 GiB" free_swap="1.3 GiB"
+Dec 10 16:04:23 mamund-ws ollama[192710]: time=2026-12-10T16:04:23.603-05:00 level=WARN source=server.go:163 msg="model request too large for system" requested="13.7 GiB" available=13362577408 total="15.6 GiB" free="11.1 GiB" swap="1.3 GiB"
+Dec 10 16:04:23 mamund-ws ollama[192710]: time=2026-12-10T16:04:23.603-05:00 level=INFO source=sched.go:455 msg="NewLlamaServer failed" model=/usr/share/ollama/.ollama/models/blobs/sha256-c50c55bd9d0d120987d4d1536daf8ae9b7a3ac682c81c9ef875c374921944bf8 error="model requires more system memory (13.7 GiB) than is available (12.4 GiB)"
+Dec 10 16:04:23 mamund-ws ollama[192710]: [GIN] 2026/12/10 - 16:04:23 | 500 |    72.06269ms |       127.0.0.1 | POST     "/api/generate"
+Dec 10 16:05:15 mamund-ws ollama[192710]: [GIN] 2026/12/10 - 16:05:15 | 200 |       31.41µs |       127.0.0.1 | HEAD     "/"
+Dec 10 16:05:15 mamund-ws ollama[192710]: [GIN] 2026/12/10 - 16:05:15 | 200 |    1.042676ms |       127.0.0.1 | POST     "/api/generate"
+Dec 10 16:05:25 mamund-ws ollama[192710]: [GIN] 2026/12/10 - 16:05:25 | 200 |      45.196µs |       127.0.0.1 | HEAD     "/"
+Dec 10 16:05:25 mamund-ws ollama[192710]: [GIN] 2026/12/10 - 16:05:25 | 200 |      17.551µs |       127.0.0.1 | GET      "/api/ps"
+Dec 10 16:06:42 mamund-ws ollama[192710]: time=2026-12-10T16:06:42.949-05:00 level=INFO source=server.go:135 msg="system memory" total="15.6 GiB" free="10.9 GiB" free_swap="1.3 GiB"
+Dec 10 16:06:42 mamund-ws ollama[192710]: time=2026-12-10T16:06:42.950-05:00 level=WARN source=server.go:163 msg="model request too large for system" requested="13.7 GiB" available=13107138560 total="15.6 GiB" free="10.9 GiB" swap="1.3 GiB"
+Dec 10 16:06:42 mamund-ws ollama[192710]: time=2026-12-10T16:06:42.950-05:00 level=INFO source=sched.go:455 msg="NewLlamaServer failed" model=/usr/share/ollama/.ollama/models/blobs/sha256-c50c55bd9d0d120987d4d1536daf8ae9b7a3ac682c81c9ef875c374921944bf8 error="model requires more system memory (13.7 GiB) than is available (12.2 GiB)"
+Dec 10 16:06:42 mamund-ws ollama[192710]: [GIN] 2026/12/10 - 16:06:42 | 500 |   72.821249ms |       127.0.0.1 | POST     "/api/generate"
+Dec 10 16:07:17 mamund-ws ollama[192710]: [GIN] 2026/12/10 - 16:07:17 | 200 |      25.575µs |       127.0.0.1 | HEAD     "/"
+Dec 10 16:07:17 mamund-ws ollama[192710]: [GIN] 2026/12/10 - 16:07:17 | 200 |      13.406µs |       127.0.0.1 | GET      "/api/ps"
+Dec 10 16:07:46 mamund-ws ollama[192710]: time=2026-12-10T16:07:46.557-05:00 level=INFO source=server.go:135 msg="system memory" total="15.6 GiB" free="10.9 GiB" free_swap="1.3 GiB"
+Dec 10 16:07:46 mamund-ws ollama[192710]: time=2026-12-10T16:07:46.558-05:00 level=INFO source=server.go:168 msg=offload library=cpu layers.requested=-1 layers.model=33 layers.offload=0 layers.split="" memory.available="[10.9 GiB]" memory.gpu_overhead="0 B" memory.required.full="6.5 GiB" memory.required.partial="0 B" memory.required.kv="2.0 GiB" memory.required.allocations="[6.5 GiB]" memory.weights.total="3.9 GiB" memory.weights.repeating="3.6 GiB" memory.weights.nonrepeating="321.3 MiB" memory.graph.full="341.3 MiB" memory.graph.partial="341.3 MiB"
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: loaded meta data with 33 key-value pairs and 355 tensors from /usr/share/ollama/.ollama/models/blobs/sha256-c50c55bd9d0d120987d4d1536daf8ae9b7a3ac682c81c9ef875c374921944bf8 (version GGUF V3 (latest))
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv   0:                       general.architecture str              = olmo3
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv   1:                          general.file_type u32              = 15
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv   2:                    general.parameter_count u64              = 7298011136
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv   3:               general.quantization_version u32              = 2
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv   4:                 olmo3.attention.head_count u32              = 32
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv   5:              olmo3.attention.head_count_kv u32              = 32
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv   6:     olmo3.attention.layer_norm_rms_epsilon f32              = 0.000001
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv   7:             olmo3.attention.sliding_window u32              = 4096
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv   8:     olmo3.attention.sliding_window_pattern arr[bool,32]     = [true, true, true, false, true, true,...
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv   9:                          olmo3.block_count u32              = 32
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv  10:                       olmo3.context_length u32              = 65536
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv  11:                     olmo3.embedding_length u32              = 4096
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv  12:                  olmo3.feed_forward_length u32              = 11008
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv  13:                       olmo3.rope.freq_base f32              = 500000.000000
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv  14:             olmo3.rope.scaling.attn_factor f32              = 1.207944
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv  15:                  olmo3.rope.scaling.factor f32              = 8.000000
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv  16: olmo3.rope.scaling.original_context_length u32              = 8192
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv  17:                    olmo3.rope.scaling.type str              = yarn
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv  18:               tokenizer.ggml.add_bos_token bool             = false
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv  19:               tokenizer.ggml.add_eos_token bool             = false
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv  20:           tokenizer.ggml.add_padding_token bool             = false
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv  21:           tokenizer.ggml.add_unknown_token bool             = false
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv  22:                tokenizer.ggml.bos_token_id u32              = 100257
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv  23:                tokenizer.ggml.eos_token_id u32              = 100257
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv  24:               tokenizer.ggml.eos_token_ids arr[i32,2]       = [100265, 100257]
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv  25:                      tokenizer.ggml.merges arr[str,100000]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv  26:                       tokenizer.ggml.model str              = gpt2
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv  27:            tokenizer.ggml.padding_token_id u32              = 100277
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv  28:                         tokenizer.ggml.pre str              = llama-bpe
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv  29:                      tokenizer.ggml.scores arr[f32,100278]  = [0.000000, 1.000000, 2.000000, 3.0000...
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv  30:                  tokenizer.ggml.token_type arr[i32,100278]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv  31:                      tokenizer.ggml.tokens arr[str,100278]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - kv  32:            tokenizer.ggml.unknown_token_id u32              = 100257
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - type  f32:  129 tensors
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - type q4_K:  193 tensors
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_loader: - type q6_K:   33 tensors
+Dec 10 16:07:46 mamund-ws ollama[192710]: print_info: file format = GGUF V3 (latest)
+Dec 10 16:07:46 mamund-ws ollama[192710]: print_info: file type   = Q4_K - Medium
+Dec 10 16:07:46 mamund-ws ollama[192710]: print_info: file size   = 4.16 GiB (4.90 BPW)
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_load: error loading model: error loading model architecture: unknown model architecture: 'olmo3'
+Dec 10 16:07:46 mamund-ws ollama[192710]: llama_model_load_from_file_impl: failed to load model
+Dec 10 16:07:46 mamund-ws ollama[192710]: time=2026-12-10T16:07:46.675-05:00 level=INFO source=sched.go:455 msg="NewLlamaServer failed" model=/usr/share/ollama/.ollama/models/blobs/sha256-c50c55bd9d0d120987d4d1536daf8ae9b7a3ac682c81c9ef875c374921944bf8 error="unable to load model: /usr/share/ollama/.ollama/models/blobs/sha256-c50c55bd9d0d120987d4d1536daf8ae9b7a3ac682c81c9ef875c374921944bf8"
+Dec 10 16:07:46 mamund-ws ollama[192710]: [GIN] 2026/12/10 - 16:07:46 | 500 |   189.41684ms |       127.0.0.1 | POST     "/api/generate"

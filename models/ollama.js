@@ -1,3 +1,16 @@
+// Byte-based estimates are not tokenizer measurements.
+export function contextBudget(context,config) {
+  const {num_ctx:capacity,num_predict:reservedOutputTokens=256}=config.options;
+  if(!Number.isSafeInteger(capacity)||capacity<1) throw Error('Explicit num_ctx required');
+  if(!Number.isSafeInteger(reservedOutputTokens)||reservedOutputTokens<1) throw Error('Positive num_predict required');
+  const policy=config.contextPolicy??'conservative';
+  if(!['conservative','development-estimate'].includes(policy)) throw Error('Invalid context policy');
+  const inputBytes=Buffer.byteLength(context,'utf8');
+  const estimatedInputTokens=policy==='conservative'?inputBytes:Math.ceil(inputBytes/2);
+  const templateAllowance=config.raw?0:128;
+  return {policy,inputBytes,estimatedInputTokens,reservedOutputTokens,templateAllowance,capacity,withinBudget:estimatedInputTokens+reservedOutputTokens+templateAllowance<=capacity,verified:false};
+}
+function contextError(budget) {return Object.assign(Error('Context budget exceeded'),{code:'CONTEXT_LIMIT',budget});}
 export function createModel(config) {
   if(config.provider!=='ollama') throw Error('Unsupported provider');
   const base=config.endpoint.replace(/\/$/,'');
@@ -17,12 +30,13 @@ export function createModel(config) {
       const show=await call('/api/show',{model:config.name},signal);
       return {provider:'ollama',endpoint:base,name:config.name,digest:tag.digest,version:version.version,quantization:show.details?.quantization_level,template:raw?null:show.template,raw,system:raw?null:show.system,parameters:show.parameters,options:config.options,modelDetails:show.details,modelInfo:show.model_info};
     },
+    contextBudget(context) {return contextBudget(context,config);},
     async generate(context,signal) {
-      if (!Number.isSafeInteger(config.options.num_ctx) || config.options.num_ctx < 1) throw Error('Explicit num_ctx required');
-      if (Buffer.byteLength(context,'utf8') + 256 > config.options.num_ctx) throw Error('Conservative context budget exceeded');
+      const budget=contextBudget(context,config);
+      if(!budget.withinBudget) throw contextError(budget);
       const r=await call('/api/generate',{model:config.name,prompt:context,raw,stream:false,options:config.options},signal);
       if(typeof r.response!=='string'||r.done!==true) throw Error('Incomplete model response');
-      return {output:r.response,metrics:{inputTokens:r.prompt_eval_count,outputTokens:r.eval_count,durationMs:r.total_duration===undefined?undefined:r.total_duration/1e6},providerMetrics:Object.fromEntries(Object.entries(r).filter(([k])=>k!=='response'&&k!=='context'))};
+      return {output:r.response,context:{...budget,reportedInputTokens:r.prompt_eval_count,reportedOutputTokens:r.eval_count},metrics:{inputTokens:r.prompt_eval_count,outputTokens:r.eval_count,durationMs:r.total_duration===undefined?undefined:r.total_duration/1e6},providerMetrics:Object.fromEntries(Object.entries(r).filter(([k])=>k!=='response'&&k!=='context'))};
     }
   };
 }

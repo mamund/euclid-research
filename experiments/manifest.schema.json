@@ -71,6 +71,13 @@
             "raw": {
               "type": "boolean",
               "default": false
+            },
+            "contextPolicy": {
+              "enum": [
+                "conservative",
+                "development-estimate"
+              ],
+              "default": "conservative"
             }
           },
           "required": [

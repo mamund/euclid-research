@@ -1,114 +1,49 @@
 {
-  "runId": "8c73e418-f104-4d19-a1a3-ab6980d80a4f",
-  "sequence": 6,
-  "timestamp": "2026-12-10T20:29:36.979Z",
-  "type": "action.parsed",
+  "runId": "71d3178d-c5db-499c-90e2-04995ff5100a",
+  "sequence": 24,
+  "timestamp": "2026-12-10T21:57:24.148Z",
+  "type": "model.response",
   "data": {
-    "action": "request",
-    "method": "GET",
-    "uri": "http://127.0.0.1:8080/swagger-ui.html",
-    "headers": {},
-    "body": null
+    "output": "{\"action\":\"request\",\"method\":\"POST\",\"uri\":\"/tasks\",\"headers\":{\"content-type\":\"application/json\"},\"body=\"{\\\"title\\\":\\\"Determine the purpose of this API\\\",\\\"description\\\":\\\"Automated reasoning to analyze API purpose based on documentation and available endpoints\\\"}\"}",
+    "context": {
+      "policy": "development-estimate",
+      "inputBytes": 3016,
+      "estimatedInputTokens": 1508,
+      "reservedOutputTokens": 256,
+      "templateAllowance": 128,
+      "capacity": 4096,
+      "withinBudget": true,
+      "verified": false,
+      "reportedInputTokens": 864,
+      "reportedOutputTokens": 53
+    },
+    "metrics": {
+      "inputTokens": 864,
+      "outputTokens": 53,
+      "durationMs": 82731.098743
+    },
+    "providerMetrics": {
+      "model": "olmo-3:7b-instruct",
+      "created_at": "2026-12-10T21:57:24.14562577Z",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 82731098743,
+      "load_duration": 1120985,
+      "prompt_eval_count": 864,
+      "prompt_eval_cached_count": 227,
+      "prompt_eval_duration": 64818061000,
+      "eval_count": 53,
+      "eval_duration": 17906575000
+    }
   }
 }
 {
-  "runId": "8c73e418-f104-4d19-a1a3-ab6980d80a4f",
-  "sequence": 11,
-  "timestamp": "2026-12-10T20:29:55.768Z",
-  "type": "action.parsed",
-  "data": {
-    "action": "request",
-    "method": "GET",
-    "uri": "http://127.0.0.1:8080/docs",
-    "headers": {},
-    "body": null
-  }
-}
-{
-  "runId": "8c73e418-f104-4d19-a1a3-ab6980d80a4f",
-  "sequence": 16,
-  "timestamp": "2026-12-10T20:30:16.031Z",
-  "type": "action.parsed",
-  "data": {
-    "action": "request",
-    "method": "GET",
-    "uri": "http://127.0.0.1:8080/",
-    "headers": {},
-    "body": null
-  }
-}
-{
-  "runId": "8c73e418-f104-4d19-a1a3-ab6980d80a4f",
-  "sequence": 21,
-  "timestamp": "2026-12-10T20:30:40.060Z",
-  "type": "action.parsed",
-  "data": {
-    "action": "request",
-    "method": "GET",
-    "uri": "/tasks",
-    "headers": {},
-    "body": null
-  }
-}
-{
-  "runId": "8c73e418-f104-4d19-a1a3-ab6980d80a4f",
-  "sequence": 26,
-  "timestamp": "2026-12-10T20:31:32.727Z",
-  "type": "action.parsed",
-  "data": {
-    "action": "request",
-    "method": "GET",
-    "uri": "/tasks/101",
-    "headers": {},
-    "body": null
-  }
-}
-{
-  "runId": "8c73e418-f104-4d19-a1a3-ab6980d80a4f",
-  "sequence": 31,
-  "timestamp": "2026-12-10T20:32:03.573Z",
-  "type": "action.parsed",
-  "data": {
-    "action": "request",
-    "method": "GET",
-    "uri": "/tasks/102",
-    "headers": {},
-    "body": null
-  }
-}
-{
-  "runId": "8c73e418-f104-4d19-a1a3-ab6980d80a4f",
-  "sequence": 36,
-  "timestamp": "2026-12-10T20:32:35.968Z",
-  "type": "action.parsed",
-  "data": {
-    "action": "request",
-    "method": "GET",
-    "uri": "/",
-    "headers": {},
-    "body": null
-  }
-}
-{
-  "runId": "8c73e418-f104-4d19-a1a3-ab6980d80a4f",
-  "sequence": 41,
-  "timestamp": "2026-12-10T20:33:10.660Z",
-  "type": "action.parsed",
-  "data": {
-    "action": "request",
-    "method": "GET",
-    "uri": "/tasks",
-    "headers": {},
-    "body": null
-  }
-}
-{
-  "runId": "8c73e418-f104-4d19-a1a3-ab6980d80a4f",
-  "sequence": 45,
-  "timestamp": "2026-12-10T20:34:15.628Z",
+  "runId": "71d3178d-c5db-499c-90e2-04995ff5100a",
+  "sequence": 25,
+  "timestamp": "2026-12-10T21:57:24.148Z",
   "type": "run.error",
   "data": {
-    "phase": "model",
-    "message": "The operation was aborted due to timeout"
+    "phase": "action",
+    "message": "Expected ':' after property name in JSON at position 104 (line 1 column 105)"
   }
 }

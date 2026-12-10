@@ -21,3 +21,5 @@ Record failure and incomplete runs as well as successes. Controller must abort o
 ## Controller implementation
 
 `model.provenance` records provider identity separately from `run.started`. `environment.verified` records the pinned fixture-file digest, actual file digest, and SHA-256 hashes of JSON.stringify of the parsed fixture and initial snapshot. `evaluation.completed` includes before and after snapshots. Development logs are written to `evidence/local/development/` and are ignored by Git.
+
+EUCLID-009 adds `model.context` before inference, containing adapter budget estimates and admission status. `model.request` includes inputBytes; `model.response.context` includes reported token counts when available. A rejected budget produces `run.error` with context details and `run.terminated` reason `context-limit`. Estimates are explicitly unverified.

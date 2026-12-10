@@ -15,9 +15,10 @@ export function parseAction(text) {
 }
 export function validateConfig(c) {
   exact(c,['model','prompt','goal','entryUri','inputs','limits',...(Object.hasOwn(c,'outputInstruction')?['outputInstruction']:[])]);
-  exact(c.model,['provider','endpoint','name','options',...(Object.hasOwn(c.model,'raw')?['raw']:[])]);
+  exact(c.model,['provider','endpoint','name','options',...(Object.hasOwn(c.model,'raw')?['raw']:[]),...(Object.hasOwn(c.model,'contextPolicy')?['contextPolicy']:[])]);
   if(Object.hasOwn(c,'outputInstruction') && typeof c.outputInstruction!=='string') throw Error('Invalid outputInstruction');
   if(Object.hasOwn(c.model,'raw') && typeof c.model.raw!=='boolean') throw Error('Invalid raw setting');
+  if(Object.hasOwn(c.model,'contextPolicy') && !['conservative','development-estimate'].includes(c.model.contextPolicy)) throw Error('Invalid context policy');
   exact(c.limits,['maxSteps','maxRequests','timeoutMs']);
   for (const v of [c.prompt,c.goal,c.entryUri,c.model.provider,c.model.endpoint,c.model.name]) if(typeof v!=='string'||!v) throw Error('Invalid configuration string');
   for (const v of Object.values(c.limits)) if(!Number.isSafeInteger(v)||v<1||v>2147483647) throw Error('Invalid limit');

@@ -1,0 +1,38 @@
+{
+  "version": "0.1",
+  "id": "EXP-005",
+  "classification": "development",
+  "environment": {
+    "id": "tasks-siren",
+    "fixture": "baseline",
+    "condition": "C"
+  },
+  "evaluator": "EXP-005",
+  "harness": {
+    "model": {
+      "provider": "ollama",
+      "endpoint": "http://localhost:11434",
+      "name": "qwen2.5:3b",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 256
+      },
+      "raw": false
+    },
+    "prompt": "prompts/baseline.txt",
+    "goal": "Create a task using the supplied data.",
+    "entryUri": "http://127.0.0.1:8080/",
+    "inputs": {
+      "title": "Water plants",
+      "description": "Water the office plants"
+    },
+    "limits": {
+      "maxSteps": 10,
+      "maxRequests": 10,
+      "timeoutMs": 300000
+    },
+    "outputInstruction": "Return only your next JSON action."
+  }
+}

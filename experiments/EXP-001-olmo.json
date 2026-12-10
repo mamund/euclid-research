@@ -1,0 +1,36 @@
+{
+  "version": "0.1",
+  "id": "EXP-001",
+  "classification": "development",
+  "environment": {
+    "id": "tasks-siren",
+    "fixture": "baseline",
+    "condition": "C"
+  },
+  "evaluator": "EXP-001",
+  "harness": {
+    "model": {
+      "provider": "ollama",
+      "endpoint": "http://localhost:11434",
+      "name": "olmo-3:7b-instruct",
+      "raw": false,
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 256
+      },
+      "contextPolicy": "development-estimate"
+    },
+    "prompt": "prompts/baseline.txt",
+    "goal": "Determine the purpose of this API.",
+    "entryUri": "http://127.0.0.1:8080/",
+    "inputs": {},
+    "limits": {
+      "maxSteps": 10,
+      "maxRequests": 10,
+      "timeoutMs": 900000
+    },
+    "outputInstruction": "Return only your next JSON action."
+  }
+}
