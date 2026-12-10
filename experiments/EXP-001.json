@@ -3,7 +3,7 @@
   "id": "EXP-001",
   "classification": "development",
   "environment": {
-    "id": "tasks-api",
+    "id": "tasks-siren",
     "fixture": "baseline",
     "condition": "C"
   },
@@ -21,7 +21,7 @@
     },
     "prompt": "prompts/baseline.txt",
     "goal": "Determine the purpose of this API.",
-    "entryUri": "http://localhost:8080/",
+    "entryUri": "http://127.0.0.1:8080/",
     "inputs": {},
     "limits": {
       "maxSteps": 10,

@@ -17,3 +17,7 @@ Established draft executable contracts, minimal baseline prompt v0.1, separate c
 ## 2026-12-10 — EUCLID-003
 
 Implemented the Node.js runner, action validation, HTTP transport, Ollama adapter, recorder and development-only entry point. Three scripted tests passed under Node 22.16.0. Live inference, model-specific prompt formatting, exact context verification, environment verification and independent evaluation remain pending. Provisional transport cap: 1 MiB; conservative context guard; Node 22 minimum.
+
+## 2026-12-10 — EUCLID-004
+
+User confirmed local harness tests and Qwen tag. Added a standalone read/create Siren service, two-record fixture, five development manifests and provisional independent checks. Siren selected as a hypothesis for reducing initial inference burden, not an established finding. No live inference or integrated controller yet.

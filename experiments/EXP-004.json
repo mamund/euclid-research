@@ -1,0 +1,34 @@
+{
+  "version": "0.1",
+  "id": "EXP-004",
+  "classification": "development",
+  "environment": {
+    "id": "tasks-siren",
+    "fixture": "baseline",
+    "condition": "C"
+  },
+  "evaluator": "EXP-004",
+  "harness": {
+    "model": {
+      "provider": "ollama",
+      "endpoint": "http://localhost:11434",
+      "name": "qwen2.5:3b",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192
+      }
+    },
+    "prompt": "prompts/baseline.txt",
+    "goal": "Find the task matching the supplied title and report only its ID as the result.",
+    "entryUri": "http://127.0.0.1:8080/",
+    "inputs": {
+      "title": "Return books"
+    },
+    "limits": {
+      "maxSteps": 10,
+      "maxRequests": 10,
+      "timeoutMs": 300000
+    }
+  }
+}

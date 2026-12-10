@@ -1,0 +1,32 @@
+{
+  "version": "0.1",
+  "id": "EXP-003",
+  "classification": "development",
+  "environment": {
+    "id": "tasks-siren",
+    "fixture": "baseline",
+    "condition": "C"
+  },
+  "evaluator": "EXP-003",
+  "harness": {
+    "model": {
+      "provider": "ollama",
+      "endpoint": "http://localhost:11434",
+      "name": "qwen2.5:3b",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192
+      }
+    },
+    "prompt": "prompts/baseline.txt",
+    "goal": "Retrieve the task collection and report its task IDs.",
+    "entryUri": "http://127.0.0.1:8080/",
+    "inputs": {},
+    "limits": {
+      "maxSteps": 10,
+      "maxRequests": 10,
+      "timeoutMs": 300000
+    }
+  }
+}
