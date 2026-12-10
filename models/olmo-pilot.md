@@ -1,0 +1,3 @@
+# OLMo qualification
+
+Select an instruction-tuned OLMo checkpoint available for local inference. Verify the exact checkpoint, license, training artifacts and installed Ollama digest before treating it as a formal baseline. Use `ollama list` to identify the installed tag. Copy EXP-001.json to EXP-001-olmo.json and change only model.name to that tag initially. Keep classification development. Run `npm run experiment -- experiments/EXP-001-olmo.json --progress`. Record any required changes to context or resource budgets as separate development conditions. No model has been downloaded or qualified by this release.

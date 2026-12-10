@@ -1,0 +1,114 @@
+{
+  "runId": "8c73e418-f104-4d19-a1a3-ab6980d80a4f",
+  "sequence": 6,
+  "timestamp": "2026-12-10T20:29:36.979Z",
+  "type": "action.parsed",
+  "data": {
+    "action": "request",
+    "method": "GET",
+    "uri": "http://127.0.0.1:8080/swagger-ui.html",
+    "headers": {},
+    "body": null
+  }
+}
+{
+  "runId": "8c73e418-f104-4d19-a1a3-ab6980d80a4f",
+  "sequence": 11,
+  "timestamp": "2026-12-10T20:29:55.768Z",
+  "type": "action.parsed",
+  "data": {
+    "action": "request",
+    "method": "GET",
+    "uri": "http://127.0.0.1:8080/docs",
+    "headers": {},
+    "body": null
+  }
+}
+{
+  "runId": "8c73e418-f104-4d19-a1a3-ab6980d80a4f",
+  "sequence": 16,
+  "timestamp": "2026-12-10T20:30:16.031Z",
+  "type": "action.parsed",
+  "data": {
+    "action": "request",
+    "method": "GET",
+    "uri": "http://127.0.0.1:8080/",
+    "headers": {},
+    "body": null
+  }
+}
+{
+  "runId": "8c73e418-f104-4d19-a1a3-ab6980d80a4f",
+  "sequence": 21,
+  "timestamp": "2026-12-10T20:30:40.060Z",
+  "type": "action.parsed",
+  "data": {
+    "action": "request",
+    "method": "GET",
+    "uri": "/tasks",
+    "headers": {},
+    "body": null
+  }
+}
+{
+  "runId": "8c73e418-f104-4d19-a1a3-ab6980d80a4f",
+  "sequence": 26,
+  "timestamp": "2026-12-10T20:31:32.727Z",
+  "type": "action.parsed",
+  "data": {
+    "action": "request",
+    "method": "GET",
+    "uri": "/tasks/101",
+    "headers": {},
+    "body": null
+  }
+}
+{
+  "runId": "8c73e418-f104-4d19-a1a3-ab6980d80a4f",
+  "sequence": 31,
+  "timestamp": "2026-12-10T20:32:03.573Z",
+  "type": "action.parsed",
+  "data": {
+    "action": "request",
+    "method": "GET",
+    "uri": "/tasks/102",
+    "headers": {},
+    "body": null
+  }
+}
+{
+  "runId": "8c73e418-f104-4d19-a1a3-ab6980d80a4f",
+  "sequence": 36,
+  "timestamp": "2026-12-10T20:32:35.968Z",
+  "type": "action.parsed",
+  "data": {
+    "action": "request",
+    "method": "GET",
+    "uri": "/",
+    "headers": {},
+    "body": null
+  }
+}
+{
+  "runId": "8c73e418-f104-4d19-a1a3-ab6980d80a4f",
+  "sequence": 41,
+  "timestamp": "2026-12-10T20:33:10.660Z",
+  "type": "action.parsed",
+  "data": {
+    "action": "request",
+    "method": "GET",
+    "uri": "/tasks",
+    "headers": {},
+    "body": null
+  }
+}
+{
+  "runId": "8c73e418-f104-4d19-a1a3-ab6980d80a4f",
+  "sequence": 45,
+  "timestamp": "2026-12-10T20:34:15.628Z",
+  "type": "run.error",
+  "data": {
+    "phase": "model",
+    "message": "The operation was aborted due to timeout"
+  }
+}

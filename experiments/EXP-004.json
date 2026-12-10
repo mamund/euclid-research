@@ -16,8 +16,10 @@
       "options": {
         "temperature": 0,
         "seed": 42,
-        "num_ctx": 8192
-      }
+        "num_ctx": 8192,
+        "num_predict": 256
+      },
+      "raw": false
     },
     "prompt": "prompts/baseline.txt",
     "goal": "Find the task matching the supplied title and report only its ID as the result.",
@@ -29,6 +31,7 @@
       "maxSteps": 10,
       "maxRequests": 10,
       "timeoutMs": 300000
-    }
+    },
+    "outputInstruction": "Return only your next JSON action."
   }
 }

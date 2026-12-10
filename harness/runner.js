@@ -10,8 +10,10 @@ export async function run(config,{prompt,model,record}) {
   try {
     while(steps<config.limits.maxSteps) {
       signal.throwIfAborted(); phase='model'; steps++;
-      await record('model.request',{input:context,configuration:config.model});
-      const result=await model.generate(context,signal);
+      const instruction=config.outputInstruction??'Return only your next JSON action.';
+      const modelInput=context+(instruction?'\n\n'+instruction:'');
+      await record('model.request',{input:modelInput,configuration:config.model});
+      const result=await model.generate(modelInput,signal);
       await record('model.response',result);
       signal.throwIfAborted(); phase='action';
       const action=parseAction(result.output);
@@ -24,7 +26,7 @@ export async function run(config,{prompt,model,record}) {
       try { observation=await request(resolved,signal); }
       catch(e){await record('http.error',{type:'http.error',uri:resolved.uri,message:e.message});throw e;}
       await record('http.response',observation);
-      base=observation.uri; context+='\n'+JSON.stringify({action,observation});
+      base=observation.uri; context+='\n'+JSON.stringify({previousAction:action,observation});
     }
   } catch(e) {
     reason=signal.aborted?'timeout':phase==='action'?'malformed-action':`${phase}-error`;

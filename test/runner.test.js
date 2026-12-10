@@ -7,8 +7,8 @@ const stop={action:'stop',outcome:'success',result:'done'};
 test('HTTP interaction and context',async()=>{
  const server=createServer((req,res)=>{res.writeHead(404);res.end('missing');}); await new Promise(r=>server.listen(0,'127.0.0.1',r));
  try {const c={...config,entryUri:`http://127.0.0.1:${server.address().port}/`};const events=[];let i=0;
- const result=await run(c,{prompt:'p',record:async(type,data)=>events.push({type,data}),model:{async generate(ctx){if(i++) {assert.match(ctx,/missing/);return {output:JSON.stringify(stop)};}return {output:JSON.stringify({action:'request',method:'GET',uri:'/',headers:{},body:null})};}}});
- assert.equal(result.reason,'agent-stop');assert.equal(result.requests,1);assert.equal(events.find(e=>e.type==='http.response').data.status,404);
+ const result=await run(c,{prompt:'p',record:async(type,data)=>events.push({type,data}),model:{async generate(ctx){const suffix="\n\nReturn only your next JSON action.";assert.ok(ctx.endsWith(suffix));assert.equal(ctx.split(suffix).length,2);if(i++) {const history=JSON.parse(ctx.slice(0,-suffix.length).split("\n").at(-1));assert.deepEqual(Object.keys(history),["previousAction","observation"]);assert.deepEqual(history.previousAction,{action:"request",method:"GET",uri:"/",headers:{},body:null});assert.equal(history.observation.body,"missing");return {output:JSON.stringify(stop)};}return {output:JSON.stringify({action:'request',method:'GET',uri:'/',headers:{},body:null})};}}});
+ assert.equal(result.reason,'agent-stop');assert.equal(result.requests,1);assert.ok(events.filter(e=>e.type==='model.request').every(e=>e.data.input.endsWith('Return only your next JSON action.')));assert.equal(events.find(e=>e.type==='http.response').data.status,404);
  }finally{await new Promise(r=>server.close(r));}
 });
 test('malformed output terminates',async()=>{const r=await run(config,{prompt:'p',record:async()=>{},model:{generate:async()=>({output:'```json'})}});assert.equal(r.reason,'malformed-action');});

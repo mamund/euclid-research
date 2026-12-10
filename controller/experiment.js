@@ -11,7 +11,7 @@ import {evaluate} from '../evaluators/tasks-siren.js';
 const hash = value => createHash('sha256').update(value).digest('hex');
 const fixtureUrl = new URL('../apis/tasks-siren/fixtures/baseline.json',import.meta.url);
 const expectedFixture = '7501adce3505d0f4e90fc8b93b7a66027f1852c0dedc208f9ee50b3a43bbe7dd';
-export async function experiment(manifest,{modelFactory=createModel,evidenceDir='evidence/local/development'}={}) {
+export async function experiment(manifest,{modelFactory=createModel,evidenceDir='evidence/local/development',progress=false}={}) {
   const config=manifest.harness;
   validateConfig(config);
   if(manifest.classification!=='development'||manifest.environment?.id!=='tasks-siren'||manifest.environment.fixture!=='baseline'||manifest.environment.condition!=='C'||!/^EXP-00[1-5]$/.test(manifest.id)||manifest.evaluator!==manifest.id) throw Error('Unsupported development manifest');
@@ -19,7 +19,8 @@ export async function experiment(manifest,{modelFactory=createModel,evidenceDir=
   if(uri.protocol!=='http:'||uri.hostname!=='127.0.0.1'||!uri.port||uri.pathname!=='/'||uri.search||uri.hash) throw Error('Expected explicit IPv4 loopback entry URI');
   await mkdir(evidenceDir,{recursive:true});
   const id=randomUUID(),path=`${evidenceDir}/${id}.jsonl`,recorder=await createRecorder(path,id),events=[];
-  const record=async(type,data)=>{await recorder.record(type,data);events.push({type,data});};
+  const started=performance.now();
+  const record=async(type,data)=>{await recorder.record(type,data);events.push({type,data});if(progress){const detail=type==='http.request'?` ${data.method} ${data.uri}`:type==='http.response'?` ${data.status}`:type==='model.response'?` ${data.metrics?.durationMs??'?'} ms`:type==='run.terminated'?` ${data.reason}`:'';console.error(`[${((performance.now()-started)/1000).toFixed(1)}s] ${type}${detail}`);}};
   let server,summary,phase='initialization';
   try {
     const prompt=await readFile(config.prompt,'utf8');
@@ -48,5 +49,5 @@ export async function experiment(manifest,{modelFactory=createModel,evidenceDir=
   return summary;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
-  try{const path=process.argv[2];if(!path)throw Error('Usage: npm run experiment -- experiments/EXP-001.json');const result=await experiment(JSON.parse(await readFile(path,'utf8')));console.log(JSON.stringify(result,null,2));if(result.validity==='incomplete')process.exitCode=1;}catch(e){console.error(e.message);process.exitCode=1;}
+  try{const args=process.argv.slice(2);const paths=args.filter(a=>a!=='--progress');if(paths.length!==1||paths[0].startsWith('-'))throw Error('Usage: npm run experiment -- experiments/EXP-001.json [--progress]');const result=await experiment(JSON.parse(await readFile(paths[0],'utf8')),{progress:args.includes('--progress')});console.log(JSON.stringify(result,null,2));if(result.validity==='incomplete')process.exitCode=1;}catch(e){console.error(e.message);process.exitCode=1;}
 }

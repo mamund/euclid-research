@@ -4,7 +4,7 @@ The controller supplies only config.schema.json fields. No treatment metadata en
 
 ## Context
 
-Use exact prompt text followed by a newline and compact JSON.stringify of {goal, entryUri, inputs}, in that order. Subsequent turns append newline-delimited compact JSON records containing the validated action and observation, in chronological order. Rebuild the full context each invocation; no cross-run history, automatic summarization or hidden instructions. Record exact effective model input. Limits are enforced by the runner, not added to the prompt. Abort on context overflow rather than silently truncating.
+Use exact prompt text followed by a newline and compact JSON.stringify of {goal, entryUri, inputs}, in that order. Subsequent turns append newline-delimited compact JSON records containing the validated action under `previousAction` and the observation under `observation`, in chronological order. Rebuild the full context each invocation; no cross-run history, automatic summarization or hidden instructions. Append config.outputInstruction once after history (default: Return only your next JSON action.; empty string disables). Record exact input sent to the adapter; provider templating is separate. Limits are enforced by the runner, not added to the prompt. Abort on context overflow rather than silently truncating.
 
 ## Actions and observations
 
