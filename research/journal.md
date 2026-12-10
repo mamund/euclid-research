@@ -21,3 +21,7 @@ Implemented the Node.js runner, action validation, HTTP transport, Ollama adapte
 ## 2026-12-10 — EUCLID-004
 
 User confirmed local harness tests and Qwen tag. Added a standalone read/create Siren service, two-record fixture, five development manifests and provisional independent checks. Siren selected as a hypothesis for reducing initial inference burden, not an established finding. No live inference or integrated controller yet.
+
+## 2026-12-10 — EUCLID-005
+
+Added the development experimental controller, CLI and integration test. Verified repeated scripted creation runs with fresh fixtures and independent evaluation. Baseline prompt, model adapter and generic harness unchanged. Live Qwen inference remains pending local execution. Pinned fixture digest and loopback lifecycle are development defaults; formal trial controls remain pending.

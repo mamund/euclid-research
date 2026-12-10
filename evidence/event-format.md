@@ -17,3 +17,7 @@ One JSON object per line, UTF-8. Each event has runId, sequence (starting at 1),
 | run.completed | Summary and validity status |
 
 Record failure and incomplete runs as well as successes. Controller must abort on failed initial verification. Fingerprint algorithm and retention policy remain pending. Evidence is external to model context except the action/observation history defined in harness/contracts.md.
+
+## Controller implementation
+
+`model.provenance` records provider identity separately from `run.started`. `environment.verified` records the pinned fixture-file digest, actual file digest, and SHA-256 hashes of JSON.stringify of the parsed fixture and initial snapshot. `evaluation.completed` includes before and after snapshots. Development logs are written to `evidence/local/development/` and are ignored by Git.
