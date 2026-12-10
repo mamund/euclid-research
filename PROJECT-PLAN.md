@@ -5,8 +5,8 @@
 *Empirical research into autonomous API consumption.*
 
 **Project plan and research notes**  
-Version: 0.3 (repository baseline draft)  
-Date: 2026-12-07
+Version: 0.4 (implementation planning draft)  
+Date: 2026-12-10
 
 ## 1. Purpose
 
@@ -19,7 +19,7 @@ The practical objective is to help API designers build interfaces that agents ca
 ## 2. Project commitments
 
 - Maintain a standalone GitHub repository and independent architecture. No dependencies on GRAIL, TRAM, or previous experimental platforms.
-- Use genuinely open-source language models, not merely downloadable weights. Verify eligibility and licensing before selection.
+- Use genuinely open-source language models for formal baseline research, not merely downloadable weights. Verify eligibility and licensing before formal selection. Existing local models may be used for harness development; label that evidence separately.
 - Run experiments locally, using programmatic model interaction rather than interactive chat sessions.
 - Use a generic, model-independent and domain-independent harness. Keep API interpretation and action selection in the model.
 - Preserve immutable, verifiable starting conditions and strict isolation between runs.
@@ -29,7 +29,7 @@ The practical objective is to help API designers build interfaces that agents ca
 
 ## 3. Scope and definitions
 
-Autonomous consumption means pursuing a specified goal through HTTP interactions without human assistance during a run. A cold-start agent receives an entry-point URI, goal, generic execution protocol, and experimental limits. It receives no API-specific documentation in the primary experiment.
+Autonomous consumption means pursuing a specified goal through HTTP interactions without human assistance during a run. A cold-start agent receives an entry-point URI, goal, supplied input data (when needed), generic execution protocol, and experimental limits. It receives no API-specific documentation in the primary experiment.
 
 A fresh inference context eliminates prior session history, but cannot eliminate knowledge acquired during pretraining. Learned HTTP conventions are a potential confounder.
 
@@ -68,7 +68,7 @@ flowchart TD
 
 | Component | Responsibility |
 |---|---|
-| Experiment specification | Declare goal, entry point, treatment, model, baseline and limits |
+| Experiment specification | Declare goal, entry point, inputs, prompt, treatment, model/provider/settings, baseline and limits |
 | Run controller | Manage lifecycle, enforce limits, dispatch actions and terminate runs |
 | Model adapter | Serialize inputs, invoke local inference, decode structured decisions |
 | Context manager | Maintain within-run observations and isolate successive runs |
@@ -81,7 +81,13 @@ The core harness must not embed resource names, URI conventions, hypermedia pars
 
 ### Model selection
 
-Investigate OLMo first; other candidates may be considered. No model has been selected or verified. Assess model weights, inference and training code, training data information, methodology, licenses, local hardware requirements, and structured-output capability. Use the Open Source AI Definition as a starting point and document any gaps against the project's stricter transparency requirements.
+Use the existing Qwen installation through Ollama for development. OLMo is the intended formal baseline candidate, pending installation and eligibility verification. Model and inference provider are independently configurable; record exact revisions, quantization, effective prompt/template and settings. No model has been verified for formal research. Assess model weights, inference and training code, training data information, methodology, licenses, local hardware requirements, and structured-output capability. Use the Open Source AI Definition as a starting point and document any gaps against the project's stricter transparency requirements.
+
+### Initial implementation decisions
+
+Use plain Node.js with ES modules and native HTTP fetch, targeting zero external npm dependencies. The initial model adapter uses the local Ollama HTTP API. Keep the inference provider, endpoint, model identifier and inference options configurable. The exact endpoint and prompt serialization must be validated against the installed model; record any template applied.
+
+Use a versioned external plain-text prompt, explicit goal and entry URI, and separate JSON inputs. Inputs are task data, not API-specific operating instructions. Start with inline inputs; external fixtures can follow. The harness passes data without semantic mapping. The model selects generic HTTP request or stop actions; the exact schema is deferred to the next delivery. Enforce network boundaries and execution budgets, and retain complete within-run observations. Record raw model outputs and HTTP interactions in JSON Lines; keep independent Node.js evaluators outside the agent context.
 
 ## 6. Run isolation and reproducibility
 
@@ -89,7 +95,7 @@ Each independent run must begin from a verified baseline:
 
 - Frozen model artifact and tokenizer, with checksums and inference configuration.
 - Fresh model context; no retained conversation, agent memory, or cross-run retrieval.
-- Versioned initial conditioning, action schema, and experiment manifest.
+- Versioned initial conditioning, action schema, experiment manifest and resolved input data, with recorded hashes.
 - Restored API fixture, including relevant persistent state, clocks and generated identifiers where controllable.
 - Fresh HTTP session and credentials where applicable.
 - Fresh run-scoped harness state; evidence from earlier runs unavailable to the agent.
@@ -110,7 +116,7 @@ Use the same underlying API behavior and domain data with controlled representat
 | B | Absent | Present | Later documented baseline |
 | D | Present | Present | Later combined condition |
 
-For matched comparisons, hold model, generic conditioning, goal, initial domain state, HTTP capabilities, budgets and evaluator constant. Keep the entry point meaningful in both conditions and document exactly what information is removed. Record representation length and token costs as potential explanatory variables.
+For matched comparisons, hold model, generic conditioning, goal, supplied inputs, initial domain state, HTTP capabilities, budgets and evaluator constant. Keep the entry point meaningful in both conditions and document exactly what information is removed. Record representation length and token costs as potential explanatory variables.
 
 Permit bounded exploratory requests in both conditions; do not prohibit guessing only to make the control fail. Record whether requests are grounded in advertised controls, conventional inference, or unsupported guesses. Restrict requests to the test environment and permitted methods. Use disposable fixtures for writes.
 
@@ -118,7 +124,7 @@ Later, compare conventional versus opaque URIs to examine reliance on learned co
 
 ## 8. Early win: minimal vertical slice
 
-Start with one verified open-source model, one existing hypermedia API, one generic HTTP executor, one manifest format, one reset adapter and one independent evaluator. Add the plain-JSON control using the same underlying service.
+Start development with Qwen, then repeat with a verified open-source model for formal baseline work. Use one controlled hypermedia API, one generic HTTP executor, one manifest format, one reset adapter and one independent evaluator. Add the plain-JSON control using the same underlying service.
 
 | Experiment | Goal | Evidence |
 |---|---|---|
@@ -180,7 +186,7 @@ Maintain a research journal, decision log, versioned protocols and evidence regi
 
 ## 11. Proposed repository layout
 
-Agreed repository name: `euclid-research` (local scaffold prepared). The working harness name is `euclid`; final CLI and package names are deferred until distribution. Naming clearance remains preliminary.
+Agreed repository name: `euclid-research` (remote created by the user). The working harness name is `euclid`; final CLI and package names are deferred until distribution. Naming clearance remains preliminary.
 
 ```text
 euclid-research/
@@ -219,11 +225,15 @@ Training design is explicitly deferred. Candidate design qualities (discoverabil
 - Approve the research charter, scope and initial hypotheses.
 - Select the initial API and verify the feasibility of matched representation variants and fixture resets.
 - Verify model openness and local hardware suitability.
-- Choose the implementation language and inference engine.
+- Validate the agreed Node.js implementation and Ollama inference adapter.
 - Specify the generic action/observation protocol, baseline verification and independent evaluator.
 - Define pilot goals, limits, trial counts and acceptance criteria.
-- Review the local scaffold, establish the remote GitHub repository and select a license.
+- Select a repository license; the scaffold and remote repository are established.
 
 ## 14. Current status
 
-The EUCLID project identity and repository name are agreed. Planning remains paused pending charter review. A local repository scaffold has been prepared for review. No remote repository, harness, model, API variant or experimental result has been established. Earlier informal ChatGPT/tunnel attempts motivated the work but do not constitute validated experimental evidence. All proposed architecture, filenames, model candidates, metrics and phase boundaries remain subject to charter review.
+The EUCLID repository has been created and its scaffold reviewed. Implementation planning has resumed. Node.js, Ollama and Qwen for development are agreed; OLMo remains the intended formal baseline candidate. No executable harness, controlled API variant or experimental result has been established. Charter and protocol approval remain pending. Earlier informal ChatGPT/tunnel attempts motivated the work but do not constitute validated experimental evidence. All proposed architecture, filenames, model candidates, metrics and phase boundaries remain subject to charter review.
+
+### Incremental implementation deliveries
+
+Exchange ZIP archives containing only added or modified repository-relative files; the user applies and commits them locally. Planned deliveries: EUCLID-001 planning documents; EUCLID-002 manifest, prompt and action protocol; EUCLID-003 harness and Ollama adapter; EUCLID-004 API, fixtures and evaluators; EUCLID-005 integration tests and first-run instructions.

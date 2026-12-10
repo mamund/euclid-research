@@ -13,8 +13,8 @@ What information must an API expose at runtime to support reliable, autonomous c
 ## Commitments
 
 - Standalone project and generic harness, independent of prior platforms.
-- Verified genuinely open-source models, local programmatic inference.
-- Cold-start context containing only generic execution instructions, goal, entry point and limits in undocumented conditions.
+- Verified genuinely open-source models for formal baseline research, local programmatic inference. Development may use Qwen through Ollama; classify development evidence separately.
+- Cold-start context containing only generic execution instructions, goal, entry point, supplied task inputs and limits in undocumented conditions.
 - Verified baseline restoration and isolation for each run.
 - Matched controls, bounded exploration and independent evaluation.
 - Preserve negative and inconclusive findings; distinguish pilot from confirmatory evidence.

@@ -5,3 +5,7 @@
 EUCLID identity and standalone repository name agreed. Prepared documentation scaffold from project plan v0.2. Charter and protocol drafted for review. No model selected, harness implemented or controlled experiment conducted. Earlier informal API connectivity attempts are motivation only, not experimental evidence.
 
 Next: review scaffold, approve charter, resolve license and select initial model/API candidates.
+
+## 2026-12-10 — Implementation planning
+
+User confirmed remote repository creation and supplied the scaffold without Git metadata. Agreed Node.js, Ollama HTTP, configurable models, Qwen for development, OLMo for later formal baseline work, external prompts and separate task inputs. Updated planning documents to v0.4 in EUCLID-001. No code or experiments delivered in this increment. Next: manifest, prompt and action protocol.

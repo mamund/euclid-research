@@ -6,7 +6,7 @@
 |---|---|
 | D001 | EUCLID project identity; repository name euclid-research |
 | D002 | Independent architecture; no GRAIL or TRAM dependency |
-| D003 | Genuinely open-source models and local programmatic inference |
+| D003 | Genuinely open-source models for formal baseline research and local programmatic inference; development exception in D010 |
 | D004 | Generic harness, strict isolation and independent evaluation |
 | D005 | Early vertical slice followed by controlled comparisons |
 | D006 | Permit bounded exploration in both treatment and control |
@@ -17,12 +17,25 @@
 | ID | Decision needed |
 |---|---|
 | P001 | Charter and protocol approval |
-| P002 | Repository license and remote creation |
-| P003 | Model eligibility, model choice and inference engine |
-| P004 | Implementation language and dependency strategy |
+| P002 | Repository license (remote created) |
+| P003 | Formal model eligibility, exact checkpoint and effective inference configuration |
+| P004 | Resolved by D008 |
 | P005 | Initial API, matched variants and fixture reset |
-| P006 | Action schema, fingerprint, evidence format and retention |
+| P006 | Exact action schema, fingerprint and retention; JSON Lines agreed |
 | P007 | Pilot goals, budgets, repetitions and evaluation thresholds |
 | P008 | Final CLI/package names and naming clearance |
 
 Record future decisions with date, rationale, status and superseded decision where applicable.
+
+## 2026-12-10 — Implementation decisions
+
+| ID | Decision (agreed direction) | Rationale |
+|---|---|---|
+| D008 | Node.js ES modules; target zero npm dependencies | Familiar runtime and native HTTP support |
+| D009 | Configurable model, provider, endpoint and inference options; Ollama HTTP first | Independent model comparisons |
+| D010 | Qwen for development; OLMo candidate for formal baseline | Early feasibility without relaxing formal eligibility |
+| D011 | Versioned external prompt; separate goal, entry URI and JSON inputs | Controlled conditioning and task data |
+| D012 | Generic HTTP request and stop actions; JSON Lines evidence; independent Node.js evaluators | Minimal inspectable execution and verification |
+| D013 | Incremental ZIPs of added/modified files only; user applies and commits locally | Preserve repository ownership and reviewability |
+
+D010 clarifies D003. Exact schemas, model prompt serialization and formal approval remain pending.
