@@ -1,0 +1,32 @@
+{
+  "version": "0.1",
+  "id": "EXP-001",
+  "classification": "development",
+  "environment": {
+    "id": "tasks-api",
+    "fixture": "baseline",
+    "condition": "C"
+  },
+  "evaluator": "EXP-001",
+  "harness": {
+    "model": {
+      "provider": "ollama",
+      "endpoint": "http://localhost:11434",
+      "name": "qwen2.5:3b",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192
+      }
+    },
+    "prompt": "prompts/baseline.txt",
+    "goal": "Determine the purpose of this API.",
+    "entryUri": "http://localhost:8080/",
+    "inputs": {},
+    "limits": {
+      "maxSteps": 10,
+      "maxRequests": 10,
+      "timeoutMs": 300000
+    }
+  }
+}

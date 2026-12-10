@@ -1,0 +1,19 @@
+# Evidence events v0.1
+
+One JSON object per line, UTF-8. Each event has runId, sequence (starting at 1), timestamp (UTC ISO 8601), type and data object. Controller and runner share an ordered recorder. Preserve raw outputs, complete observed HTTP bodies and exact effective model inputs. Record request before attempting it. No credentials or real personal data in fixtures.
+
+| Type | Data |
+|---|---|
+| run.started | Resolved manifest, prompt bytes/text and digest, input serialization and digest, model/provider provenance |
+| environment.verified | Expected and actual baseline fingerprint, verification status |
+| model.request | Exact effective input and inference configuration |
+| model.response | Raw output and metrics |
+| action.parsed | Validated action |
+| http.request | Resolved request and body |
+| http.response | Status, URI, headers and text body |
+| run.error | Phase, error details |
+| run.terminated | Runner reason and agent claim if present |
+| evaluation.completed | Independent verdict and supporting evidence |
+| run.completed | Summary and validity status |
+
+Record failure and incomplete runs as well as successes. Controller must abort on failed initial verification. Fingerprint algorithm and retention policy remain pending. Evidence is external to model context except the action/observation history defined in harness/contracts.md.

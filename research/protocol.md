@@ -18,7 +18,7 @@ Start with A and C. Hold underlying behavior, initial state, goal, supplied inpu
 1. Load versioned manifest, resolve and hash prompt and inputs, and verify model, tokenizer and configuration. Record provider, model digest, quantization, effective prompt/template and inference settings.
 2. Restore fixture and verify baseline fingerprint; abort or invalidate on mismatch.
 3. Initialize fresh model context, HTTP session and run-scoped state.
-4. Supply goal, entry point, task inputs, generic action protocol and limits; add documentation only for designated conditions.
+4. Supply goal, entry point, task inputs, generic action protocol; enforce limits outside model context. Add documentation only for designated conditions in later trials using an explicitly recorded context variant.
 5. Execute bounded model-directed HTTP requests within the authorized test environment; record decisions, requests and observations.
 6. Terminate on declared completion, limit or failure. Independently evaluate outcome without exposing evaluator internals to the agent.
 7. Archive JSON Lines evidence including raw model outputs, record termination and destroy run context.
@@ -34,3 +34,7 @@ Specify fixture, treatment differences, model eligibility, exact conditioning, a
 ## Development runs
 
 Use the existing Qwen model through Ollama to validate the Node.js harness. Model and provider are configuration variables. OLMo is the intended formal baseline candidate, subject to eligibility verification. Keep development, pilot and confirmatory evidence separately classified. Development success does not establish a treatment effect. Exact manifest and action schemas, fixture fingerprints and budgets remain pending.
+
+## Contract boundary
+
+The controller retains treatment and evaluator metadata and passes only the nested harness configuration to the runner. See harness/contracts.md and prompts/baseline.txt. The baseline prompt contains no HTTP, REST or hypermedia guidance beyond the mechanical action interface. Manifest and action schemas are established in EUCLID-002; budgets and fixture fingerprint remain provisional.

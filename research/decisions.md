@@ -39,3 +39,14 @@ Record future decisions with date, rationale, status and superseded decision whe
 | D013 | Incremental ZIPs of added/modified files only; user applies and commits locally | Preserve repository ownership and reviewability |
 
 D010 clarifies D003. Exact schemas, model prompt serialization and formal approval remain pending.
+
+## 2026-12-10 — Experimental contracts
+
+| ID | Decision | Rationale |
+|---|---|---|
+| D014 | Separate controller metadata from harness configuration; condition never enters runner or model | Treatment-independent execution |
+| D015 | Minimal baseline prompt v0.1; prompt is a configurable variable; explicit goal, entryUri, inputs | Avoid teaching API consumption strategy |
+| D016 | Request and stop only; uncertainty allowed; text response bodies; malformed actions terminate without repair | Directly observable behavior |
+| D017 | Consistent full-context serialization and ordered evidence events | Reproducibility |
+
+P006 partially resolved by action schema and evidence contract; fingerprint and retention remain pending. Manifest nesting, transport details and initial budgets are implementation defaults, subject to review.

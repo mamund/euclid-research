@@ -1,7 +1,7 @@
 # Experiment specifications
 
-Declarative manifests will identify goals, entry points, separate JSON inputs, versioned external prompts, conditions, configurable model/provider/inference settings, fixture, limits and evaluator. Schema and exact goals remain pending. Initial candidate experiments: EXP-001 identify purpose; EXP-002 identify operations; EXP-003 retrieve collection; EXP-004 select matching resource; EXP-005 create and verify resource.
+The experiment controller reads `manifest.schema.json` manifests, prepares and verifies the environment, and passes only the nested `harness` object to the generic runner. Conditions A–D retain their definitions in research/protocol.md. The runner never receives the treatment, classification, fixture or evaluator. Resolve prompt paths relative to repository root. Inline inputs are JSON objects; hash their serialized bytes before execution. No API-specific transformation.
 
-Status: planning only.
+EXP-001 is a development example, not yet executable. Qwen tag, port and budgets are provisional. EXP-002 through EXP-005 remain planned: identify operations, retrieve collection, select resource, create and verify resource. Formal trials require approved protocol and verified model and fixture.
 
-Start with inline JSON inputs. Resolve and hash inputs before execution; external input fixtures may follow. Keep development runs distinct from formal research. The harness must not transform task data into API-specific fields.
+Model, provider, inference settings, prompt, goal, inputs, environment and budgets are configurable variables. Vary one factor at a time for controlled comparisons.

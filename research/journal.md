@@ -9,3 +9,7 @@ Next: review scaffold, approve charter, resolve license and select initial model
 ## 2026-12-10 — Implementation planning
 
 User confirmed remote repository creation and supplied the scaffold without Git metadata. Agreed Node.js, Ollama HTTP, configurable models, Qwen for development, OLMo for later formal baseline work, external prompts and separate task inputs. Updated planning documents to v0.4 in EUCLID-001. No code or experiments delivered in this increment. Next: manifest, prompt and action protocol.
+
+## 2026-12-10 — EUCLID-002
+
+Established draft executable contracts, minimal baseline prompt v0.1, separate controller metadata and harness configuration, action schemas, adapter and evidence formats. Preserved A–D treatment definitions. EXP-001 development manifest supplied. No code or experimental results yet. Next: Node.js harness and Ollama adapter.
