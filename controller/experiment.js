@@ -1,53 +1,121 @@
-import {readFile,mkdir} from 'node:fs/promises';
-import {createHash,randomUUID} from 'node:crypto';
-import {once} from 'node:events';
-import {pathToFileURL} from 'node:url';
-import {run,startingContext} from '../harness/runner.js';
-import {validateConfig} from '../harness/actions.js';
-import {createRecorder} from '../harness/recorder.js';
-import {createModel} from '../models/ollama.js';
-import {createTasksServer} from '../apis/tasks-siren/server.js';
-import {evaluate} from '../evaluators/tasks-siren.js';
+import { readFile, mkdir } from 'node:fs/promises';
+import { createHash, randomUUID } from 'node:crypto';
+import { once } from 'node:events';
+import { pathToFileURL } from 'node:url';
+import { run, startingContext } from '../harness/runner.js';
+import { validateConfig } from '../harness/actions.js';
+import { createRecorder } from '../harness/recorder.js';
+import { createModel } from '../models/ollama.js';
+import { createTasksServer } from '../apis/tasks-siren/server.js';
+import { validateSemanticLevel } from '../apis/tasks-siren/representation.js';
+import { evaluate } from '../evaluators/tasks-siren.js';
 const hash = value => createHash('sha256').update(value).digest('hex');
-const fixtureUrl = new URL('../apis/tasks-siren/fixtures/baseline.json',import.meta.url);
+const fixtureUrl = new URL('../apis/tasks-siren/fixtures/baseline.json', import.meta.url);
 const expectedFixture = '7501adce3505d0f4e90fc8b93b7a66027f1852c0dedc208f9ee50b3a43bbe7dd';
-export async function experiment(manifest,{modelFactory=createModel,evidenceDir='evidence/local/development',progress=false}={}) {
-  const config=manifest.harness;
-  validateConfig(config);
-  if(manifest.classification!=='development'||manifest.environment?.id!=='tasks-siren'||manifest.environment.fixture!=='baseline'||manifest.environment.condition!=='C'||!/^EXP-00[1-5]$/.test(manifest.id)||manifest.evaluator!==manifest.id) throw Error('Unsupported development manifest');
-  const uri=new URL(config.entryUri);
-  if(uri.protocol!=='http:'||uri.hostname!=='127.0.0.1'||!uri.port||uri.pathname!=='/'||uri.search||uri.hash) throw Error('Expected explicit IPv4 loopback entry URI');
-  await mkdir(evidenceDir,{recursive:true});
-  const id=randomUUID(),path=`${evidenceDir}/${id}.jsonl`,recorder=await createRecorder(path,id),events=[];
-  const started=performance.now();
-  const record=async(type,data)=>{await recorder.record(type,data);events.push({type,data});if(progress){const detail=type==='http.request'?` ${data.method} ${data.uri}`:type==='http.response'?` ${data.status}`:type==='model.response'?` ${data.metrics?.durationMs??'?'} ms`:type==='run.terminated'?` ${data.reason}`:'';console.error(`[${((performance.now()-started)/1000).toFixed(1)}s] ${type}${detail}`);}};
-  let server,summary,phase='initialization';
-  try {
-    const prompt=await readFile(config.prompt,'utf8');
-    const model=modelFactory(config.model);
-    await record('run.started',{manifest,prompt,promptDigest:hash(prompt),startingContext:startingContext(config,prompt),startingContextDigest:hash(startingContext(config,prompt)),inputDigest:hash(JSON.stringify(config.inputs)),nodeVersion:process.version,platform:process.platform,arch:process.arch});
-    const bytes=await readFile(fixtureUrl),fixture=JSON.parse(bytes);
-    const env=createTasksServer(fixture);server=env.server;
-    const before=env.snapshot(),expected=hash(JSON.stringify(fixture)),actual=hash(JSON.stringify(before));
-    const verified=hash(bytes)===expectedFixture&&expected===actual;
-    await record('environment.verified',{verified,expectedFixtureDigest:expectedFixture,fixtureDigest:hash(bytes),expected,actual,before});
-    if(!verified) throw Error('Baseline verification failed');
-    phase='model-provenance';
-    const provenance=await model.provenance(AbortSignal.timeout(config.limits.timeoutMs));
-    await record('model.provenance',provenance);
-    phase='environment-start';server.listen(Number(uri.port),uri.hostname);await once(server,'listening');
-    phase='execution';const result=await run(config,{prompt,model,record});
-    phase='evaluation';const after=env.snapshot();
-    const evaluation=evaluate(manifest.evaluator,{before,after,events,inputs:config.inputs});
-    await record('evaluation.completed',{...evaluation,before,after});
-    summary={...result,evaluation:evaluation.status,validity:'development-only',path};
-  } catch(e){await record('run.error',{phase,message:e.message});summary={validity:'incomplete',error:e.message,path};}
-  finally {
-    if(server?.listening){server.closeAllConnections();await new Promise((resolve,reject)=>server.close(e=>e?reject(e):resolve()));}
-    try{await record('run.completed',summary);}finally{await recorder.close();}
-  }
-  return summary;
+export async function experiment(manifest, { modelFactory = createModel, evidenceDir = 'evidence/local/development', progress = false } = {}) {
+    const config = manifest.harness;
+    validateConfig(config);
+    if (manifest.classification !== 'development' || manifest.environment?.id !== 'tasks-siren' || manifest.environment.fixture !== 'baseline' || manifest.environment.condition !== 'C' || !/^EXP-00[1-5]$/.test(manifest.id) || manifest.evaluator !== manifest.id)
+        throw Error('Unsupported development manifest');
+    const semanticLevel = validateSemanticLevel(manifest.environment.semanticLevel ?? 'legacy');
+    const uri = new URL(config.entryUri);
+    if (uri.protocol !== 'http:' || uri.hostname !== '127.0.0.1' || !uri.port || uri.pathname !== '/' || uri.search || uri.hash)
+        throw Error('Expected explicit IPv4 loopback entry URI');
+    await mkdir(evidenceDir, { recursive: true });
+    const id = randomUUID(), path = `${evidenceDir}/${id}.jsonl`, recorder = await createRecorder(path, id), events = [];
+    const started = performance.now();
+    const record = async (type, data) => {
+        await recorder.record(type, data);
+        events.push({ type, data });
+        if (progress) {
+            const detail = type === 'http.request' ? ` ${data.method} ${data.uri}` : type === 'http.response' ? ` ${data.status}` : type === 'model.response' ? ` ${data.metrics?.durationMs ?? '?'} ms` : type === 'run.terminated' ? ` ${data.reason}` : '';
+            console.error(`[${((performance.now() - started) / 1000).toFixed(1)}s] ${type}${detail}`);
+        }
+    };
+    let server, summary, phase = 'initialization';
+    try {
+        const prompt = await readFile(config.prompt, 'utf8');
+        const model = modelFactory(config.model);
+        await record('run.started', {
+            manifest: {
+                ...manifest,
+                environment: { ...manifest.environment, semanticLevel }
+            },
+            prompt,
+            promptDigest: hash(prompt),
+            startingContext: startingContext(config, prompt),
+            startingContextDigest: hash(startingContext(config, prompt)),
+            inputDigest: hash(JSON.stringify(config.inputs)),
+            nodeVersion: process.version,
+            platform: process.platform,
+            arch: process.arch
+        });
+        const bytes = await readFile(fixtureUrl), fixture = JSON.parse(bytes);
+        const env = createTasksServer(fixture, semanticLevel);
+        server = env.server;
+        const before = env.snapshot(), expected = hash(JSON.stringify(fixture)), actual = hash(JSON.stringify(before));
+        const verified = hash(bytes) === expectedFixture && expected === actual && env.semanticLevel === semanticLevel;
+        await record('environment.verified', {
+            verified,
+            semanticLevel: env.semanticLevel,
+            expectedFixtureDigest: expectedFixture,
+            fixtureDigest: hash(bytes),
+            expected,
+            actual,
+            before
+        });
+        if (!verified)
+            throw Error('Baseline verification failed');
+        phase = 'model-provenance';
+        const provenance = await model.provenance(AbortSignal.timeout(config.limits.timeoutMs));
+        await record('model.provenance', provenance);
+        phase = 'environment-start';
+        server.listen(Number(uri.port), uri.hostname);
+        await once(server, 'listening');
+        phase = 'execution';
+        const result = await run(config, { prompt, model, record });
+        phase = 'evaluation';
+        const after = env.snapshot();
+        const evaluation = evaluate(manifest.evaluator, { before, after, events, inputs: config.inputs });
+        await record('evaluation.completed', { ...evaluation, before, after });
+        summary = {
+            ...result,
+            evaluation: evaluation.status,
+            validity: 'development-only',
+            path
+        };
+    }
+    catch (e) {
+        await record('run.error', { phase, message: e.message });
+        summary = { validity: 'incomplete', error: e.message, path };
+    }
+    finally {
+        if (server?.listening) {
+            server.closeAllConnections();
+            await new Promise((resolve, reject) => server.close(e => e ? reject(e) : resolve()));
+        }
+        try {
+            await record('run.completed', summary);
+        }
+        finally {
+            await recorder.close();
+        }
+    }
+    return summary;
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
-  try{const args=process.argv.slice(2);const paths=args.filter(a=>a!=='--progress');if(paths.length!==1||paths[0].startsWith('-'))throw Error('Usage: npm run experiment -- experiments/EXP-001.json [--progress]');const result=await experiment(JSON.parse(await readFile(paths[0],'utf8')),{progress:args.includes('--progress')});console.log(JSON.stringify(result,null,2));if(result.validity==='incomplete')process.exitCode=1;}catch(e){console.error(e.message);process.exitCode=1;}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+    try {
+        const args = process.argv.slice(2);
+        const paths = args.filter(a => a !== '--progress');
+        if (paths.length !== 1 || paths[0].startsWith('-'))
+            throw Error('Usage: npm run experiment -- experiments/EXP-001.json [--progress]');
+        const result = await experiment(JSON.parse(await readFile(paths[0], 'utf8')), { progress: args.includes('--progress') });
+        console.log(JSON.stringify(result, null, 2));
+        if (result.validity === 'incomplete')
+            process.exitCode = 1;
+    }
+    catch (e) {
+        console.error(e.message);
+        process.exitCode = 1;
+    }
 }
