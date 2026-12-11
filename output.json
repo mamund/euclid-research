@@ -1,49 +1,214 @@
 {
-  "runId": "4090369e-6684-48d5-82fa-b5440a8ecbe7",
+  "runId": "7d8efa0e-fac8-49f8-ad8e-1a2c48465c69",
+  "sequence": 2,
+  "timestamp": "2026-12-11T21:38:02.121Z",
+  "type": "environment.verified",
+  "data": {
+    "verified": true,
+    "semanticLevel": "S2",
+    "expectedFixtureDigest": "7501adce3505d0f4e90fc8b93b7a66027f1852c0dedc208f9ee50b3a43bbe7dd",
+    "fixtureDigest": "7501adce3505d0f4e90fc8b93b7a66027f1852c0dedc208f9ee50b3a43bbe7dd",
+    "expected": "eb956fc938a62bf7c33c2a1a7d31468c035a8e748c8f7e4f9332d8117771d281",
+    "actual": "eb956fc938a62bf7c33c2a1a7d31468c035a8e748c8f7e4f9332d8117771d281",
+    "before": [
+      {
+        "id": "101",
+        "title": "Buy milk",
+        "description": "Purchase two litres of milk"
+      },
+      {
+        "id": "102",
+        "title": "Return books",
+        "description": "Return library books"
+      }
+    ]
+  }
+}
+{
+  "runId": "7d8efa0e-fac8-49f8-ad8e-1a2c48465c69",
   "sequence": 6,
-  "timestamp": "2026-12-10T23:48:40.608Z",
+  "timestamp": "2026-12-11T21:38:08.662Z",
   "type": "model.response",
   "data": {
-    "output": "{\"action\":\"request\",\"method\":\"POST\",\"uri\":\"http://127.0.0.1:8080/api/tasks\",\"headers\":{\"Content-Type\":\"application/json\"},\"body=\"{\\\"title\\\":\\\"Water plants\\\",\\\"description\\\":\\\"Water the office plants\\\"}\"}",
+    "output": "{\"action\":\"request\",\"method\":\"GET\",\"uri\":\"http://127.0.0.1:8080/tasks?title=Return+books\",\"headers\":{},\"body\":null}",
     "context": {
       "policy": "conservative",
-      "inputBytes": 703,
-      "estimatedInputTokens": 703,
+      "inputBytes": 704,
+      "estimatedInputTokens": 704,
       "reservedOutputTokens": 256,
       "templateAllowance": 128,
-      "capacity": 4096,
+      "capacity": 8192,
       "withinBudget": true,
       "verified": false,
-      "reportedInputTokens": 202,
-      "reportedOutputTokens": 52
+      "reportedInputTokens": 200,
+      "reportedOutputTokens": 44
     },
     "metrics": {
-      "inputTokens": 202,
-      "outputTokens": 52,
-      "durationMs": 67351.565172
+      "inputTokens": 200,
+      "outputTokens": 44,
+      "durationMs": 6472.818197
     },
     "providerMetrics": {
-      "model": "olmo-3:7b-instruct",
-      "created_at": "2026-12-10T23:48:40.606129966Z",
+      "model": "qwen2.5:3b",
+      "created_at": "2026-12-11T21:38:08.649455905Z",
       "done": true,
       "done_reason": "stop",
-      "total_duration": 67351565172,
-      "load_duration": 8080733080,
-      "prompt_eval_count": 202,
-      "prompt_eval_cached_count": 0,
-      "prompt_eval_duration": 28071307000,
-      "eval_count": 52,
-      "eval_duration": 31194791000
+      "total_duration": 6472818197,
+      "load_duration": 2051531,
+      "prompt_eval_count": 200,
+      "prompt_eval_cached_count": 186,
+      "prompt_eval_duration": 957714000,
+      "eval_count": 44,
+      "eval_duration": 5490849000
     }
   }
 }
 {
-  "runId": "4090369e-6684-48d5-82fa-b5440a8ecbe7",
-  "sequence": 7,
-  "timestamp": "2026-12-10T23:48:40.615Z",
-  "type": "run.error",
+  "runId": "7d8efa0e-fac8-49f8-ad8e-1a2c48465c69",
+  "sequence": 9,
+  "timestamp": "2026-12-11T21:38:08.672Z",
+  "type": "http.response",
   "data": {
-    "phase": "action",
-    "message": "Expected ':' after property name in JSON at position 129 (line 1 column 130)"
+    "type": "http.response",
+    "status": 200,
+    "uri": "http://127.0.0.1:8080/tasks?title=Return+books",
+    "headers": {
+      "connection": "keep-alive",
+      "content-type": "application/vnd.siren+json",
+      "date": "Fri, 11 Dec 2026 21:38:08 GMT",
+      "keep-alive": "timeout=5",
+      "transfer-encoding": "chunked"
+    },
+    "body": "{\"class\":[\"task-collection\"],\"title\":\"Tasks\",\"description\":\"This collection contains the currently registered tasks.\",\"entities\":[{\"class\":[\"task\"],\"title\":\"Task\",\"description\":\"This resource represents a unit of work.\",\"properties\":{\"id\":\"101\",\"title\":\"Buy milk\",\"description\":\"Purchase two litres of milk\"},\"links\":[{\"rel\":[\"self\"],\"href\":\"/tasks/101\",\"title\":\"Read task\",\"description\":\"Use this affordance to retrieve the details of this task.\"},{\"rel\":[\"collection\"],\"href\":\"/tasks\",\"title\":\"List tasks\",\"description\":\"Use this affordance to retrieve the collection of currently registered tasks.\"}],\"rel\":[\"item\"]},{\"class\":[\"task\"],\"title\":\"Task\",\"description\":\"This resource represents a unit of work.\",\"properties\":{\"id\":\"102\",\"title\":\"Return books\",\"description\":\"Return library books\"},\"links\":[{\"rel\":[\"self\"],\"href\":\"/tasks/102\",\"title\":\"Read task\",\"description\":\"Use this affordance to retrieve the details of this task.\"},{\"rel\":[\"collection\"],\"href\":\"/tasks\",\"title\":\"List tasks\",\"description\":\"Use this affordance to retrieve the collection of currently registered tasks.\"}],\"rel\":[\"item\"]}],\"links\":[{\"rel\":[\"self\"],\"href\":\"/tasks\",\"title\":\"List tasks\",\"description\":\"Use this affordance to retrieve the collection of currently registered tasks.\"},{\"rel\":[\"up\"],\"href\":\"/\",\"title\":\"Task management API\",\"description\":\"Use this affordance to retrieve the API entry point.\"}],\"actions\":[{\"name\":\"create-task\",\"title\":\"Create a task\",\"description\":\"Use this affordance to register a new task in the system.\",\"method\":\"POST\",\"href\":\"/tasks\",\"type\":\"application/json\",\"fields\":[{\"name\":\"title\",\"type\":\"text\",\"title\":\"Task title (required)\",\"description\":\"Use this field to specify a nonempty name for the task.\"},{\"name\":\"description\",\"type\":\"text\",\"title\":\"Description (optional)\",\"description\":\"Use this field to specify optional details about the task.\"}]}]}"
+  }
+}
+{
+  "runId": "7d8efa0e-fac8-49f8-ad8e-1a2c48465c69",
+  "sequence": 12,
+  "timestamp": "2026-12-11T21:38:48.770Z",
+  "type": "model.response",
+  "data": {
+    "output": "{\"action\":\"request\",\"method\":\"GET\",\"uri\":\"http://127.0.0.1:8080/tasks/102\",\"headers\":{},\"body\":null}",
+    "context": {
+      "policy": "conservative",
+      "inputBytes": 3241,
+      "estimatedInputTokens": 3241,
+      "reservedOutputTokens": 256,
+      "templateAllowance": 128,
+      "capacity": 8192,
+      "withinBudget": true,
+      "verified": false,
+      "reportedInputTokens": 825,
+      "reportedOutputTokens": 42
+    },
+    "metrics": {
+      "inputTokens": 825,
+      "outputTokens": 42,
+      "durationMs": 40077.334604
+    },
+    "providerMetrics": {
+      "model": "qwen2.5:3b",
+      "created_at": "2026-12-11T21:38:48.76616864Z",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 40077334604,
+      "load_duration": 1482100,
+      "prompt_eval_count": 825,
+      "prompt_eval_cached_count": 186,
+      "prompt_eval_duration": 33668207000,
+      "eval_count": 42,
+      "eval_duration": 6401192000
+    }
+  }
+}
+{
+  "runId": "7d8efa0e-fac8-49f8-ad8e-1a2c48465c69",
+  "sequence": 15,
+  "timestamp": "2026-12-11T21:38:48.775Z",
+  "type": "http.response",
+  "data": {
+    "type": "http.response",
+    "status": 200,
+    "uri": "http://127.0.0.1:8080/tasks/102",
+    "headers": {
+      "connection": "keep-alive",
+      "content-type": "application/vnd.siren+json",
+      "date": "Fri, 11 Dec 2026 21:38:48 GMT",
+      "keep-alive": "timeout=5",
+      "transfer-encoding": "chunked"
+    },
+    "body": "{\"class\":[\"task\"],\"title\":\"Task\",\"description\":\"This resource represents a unit of work.\",\"properties\":{\"id\":\"102\",\"title\":\"Return books\",\"description\":\"Return library books\"},\"links\":[{\"rel\":[\"self\"],\"href\":\"/tasks/102\",\"title\":\"Read task\",\"description\":\"Use this affordance to retrieve the details of this task.\"},{\"rel\":[\"collection\"],\"href\":\"/tasks\",\"title\":\"List tasks\",\"description\":\"Use this affordance to retrieve the collection of currently registered tasks.\"}]}"
+  }
+}
+{
+  "runId": "7d8efa0e-fac8-49f8-ad8e-1a2c48465c69",
+  "sequence": 18,
+  "timestamp": "2026-12-11T21:39:08.810Z",
+  "type": "model.response",
+  "data": {
+    "output": "{\"action\":\"stop\",\"outcome\":\"success\",\"result\":\"102\"}",
+    "context": {
+      "policy": "conservative",
+      "inputBytes": 4170,
+      "estimatedInputTokens": 4170,
+      "reservedOutputTokens": 256,
+      "templateAllowance": 128,
+      "capacity": 8192,
+      "withinBudget": true,
+      "verified": false,
+      "reportedInputTokens": 1089,
+      "reportedOutputTokens": 16
+    },
+    "metrics": {
+      "inputTokens": 1089,
+      "outputTokens": 16,
+      "durationMs": 20028.234325
+    },
+    "providerMetrics": {
+      "model": "qwen2.5:3b",
+      "created_at": "2026-12-11T21:39:08.806237742Z",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 20028234325,
+      "load_duration": 1947611,
+      "prompt_eval_count": 1089,
+      "prompt_eval_cached_count": 811,
+      "prompt_eval_duration": 15614136000,
+      "eval_count": 16,
+      "eval_duration": 4404797000
+    }
+  }
+}
+{
+  "runId": "7d8efa0e-fac8-49f8-ad8e-1a2c48465c69",
+  "sequence": 21,
+  "timestamp": "2026-12-11T21:39:08.811Z",
+  "type": "evaluation.completed",
+  "data": {
+    "status": "success",
+    "before": [
+      {
+        "id": "101",
+        "title": "Buy milk",
+        "description": "Purchase two litres of milk"
+      },
+      {
+        "id": "102",
+        "title": "Return books",
+        "description": "Return library books"
+      }
+    ],
+    "after": [
+      {
+        "id": "101",
+        "title": "Buy milk",
+        "description": "Purchase two litres of milk"
+      },
+      {
+        "id": "102",
+        "title": "Return books",
+        "description": "Return library books"
+      }
+    ]
   }
 }

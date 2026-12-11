@@ -5,7 +5,8 @@
   "environment": {
     "id": "tasks-siren",
     "fixture": "baseline",
-    "condition": "C"
+    "condition": "C",
+    "semanticLevel": "S2"
   },
   "evaluator": "EXP-004",
   "harness": {
