@@ -28,13 +28,21 @@ export function createModel(config) {
         throw Error('Unsupported provider');
     const base = config.endpoint.replace(/\/$/, '');
     const raw = config.raw ?? false;
+    const remote = new URL(base).origin === 'https://ollama.com';
+    const apiKey = remote ? process.env.OLLAMA_API_KEY : undefined;
+    if (remote && !apiKey)
+        throw Error('OLLAMA_API_KEY required for Ollama Cloud');
     async function call(path, body, signal) {
         const r = await fetch(base + path, {
             ...(body === undefined ? {} : {
                 method: 'POST',
-                headers: { 'content-type': 'application/json' },
+                
                 body: JSON.stringify(body)
             }),
+            headers: {
+                ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+                ...(remote ? { Authorization: `Bearer ${apiKey}` } : {})
+            },
             signal,
             redirect: 'error'
         });
@@ -44,6 +52,20 @@ export function createModel(config) {
     }
     return {
         async provenance(signal) {
+            if (remote) {
+                // Cloud metadata is not equivalent to a verified installed artifact.
+                const tags = await call('/api/tags', undefined, signal);
+                const name = config.name.includes(':') ? config.name : config.name + ':latest';
+                const tag = tags.models?.find(m => m.name === name || m.model === name);
+                return {
+                    provider: 'ollama', endpoint: base, name: config.name,
+                    execution: 'cloud', provenanceVerified: false,
+                    digest: tag?.digest || undefined,
+                    modelDetails: tag?.details,
+                    raw, options: config.options,
+                    limitation: 'Cloud artifact, effective template and runtime version not independently verified'
+                };
+            }
             const version = await call('/api/version', undefined, signal);
             const tags = await call('/api/tags', undefined, signal);
             const name = config.name.includes(':') ? config.name : config.name + ':latest';

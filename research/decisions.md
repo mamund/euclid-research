@@ -50,3 +50,12 @@ D010 clarifies D003. Exact schemas, model prompt serialization and formal approv
 | D017 | Consistent full-context serialization and ordered evidence events | Reproducibility |
 
 P006 partially resolved by action schema and evidence contract; fingerprint and retention remain pending. Manifest nesting, transport details and initial budgets are implementation defaults, subject to review.
+
+## Remote Ollama development support (2026-12-16)
+
+Infrastructure extension: permit authenticated Ollama Cloud inference for
+development runs. Preserve the existing harness, evaluator, prompt and
+business API. Use a separate manifest; historical manifests remain unchanged.
+Cloud provenance is explicitly unverified. Formal eligibility and remote
+reproducibility require separate review. No live cloud run has been verified
+by this patch.
