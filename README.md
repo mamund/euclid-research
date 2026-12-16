@@ -23,6 +23,10 @@ Planning baseline, 2026-12-07. No executable harness or experimental findings ye
 - [Research journal](research/journal.md): chronological activity.
 - [Evidence register](evidence/register.md): experimental records index.
 
+## Running development experiments
+
+Use Node.js 22 or later. For remote inference, follow the [Ollama Cloud setup instructions](models/README.md#ollama-cloud-development-runs), including API key configuration and a sample experiment command. Local inference remains supported.
+
 ## Repository organization
 
 | Directory | Responsibility |
