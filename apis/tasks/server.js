@@ -2,7 +2,7 @@
  * EUCLID Research
  * File: apis/tasks/server.js
  *
- * Purpose: Revised Tasks API HTTP boundary (S0A0 baseline).
+ * Purpose: Revised Tasks API HTTP boundary for the revised Tasks API.
  *
  * Responsibilities: Routes requests, validates query and body syntax, and serializes domain results.
  *
@@ -15,6 +15,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { createStore, InputError, validDate } from './store.js';
+import { createRenderer } from './representation.js';
 
 export const loadFixture = async () => JSON.parse(await readFile(new URL('../../research/goals/fixture.json', import.meta.url), 'utf8'));
 
@@ -74,14 +75,15 @@ function filters(params) {
     return result;
 }
 
-export function createTasksServer(fixture) {
+export function createTasksServer(fixture, { treatment = 'S0A0' } = {}) {
+    const render = createRenderer(treatment);
     const store = createStore(fixture);
     const server = createServer(async (req, res) => {
         const send = (status, data, headers = {}) => {
             res.writeHead(status, { ...(status === 204 ? {} : { 'content-type': 'application/json' }), ...headers });
             res.end(status === 204 ? undefined : JSON.stringify(data));
         };
-        const ok = (status, data, headers) => send(status, { type: 'application/json', data }, headers);
+        const ok = (status, kind, data, headers) => send(status, render(kind, data), headers);
         const fail = (status, headers) => send(status, { error: ({ 400: 'Invalid input', 404: 'Not found', 405: 'Method not allowed', 413: 'Body too large', 415: 'Unsupported media type', 500: 'Internal error' })[status] }, headers);
         try {
             // Resolve the route and allowed methods before dispatching to the store.
@@ -96,18 +98,18 @@ export function createTasksServer(fixture) {
             if (!(path === '/tasks' && req.method === 'GET') && url.search)
                 throw new InputError();
             if (path === '/')
-                return ok(200, {});
+                return ok(200, 'root', {});
             if (path === '/tasks') {
                 if (req.method === 'GET')
-                    return ok(200, { tasks: store.list(filters(url.searchParams)) });
+                    return ok(200, 'collection', { tasks: store.list(filters(url.searchParams)) });
                 const task = store.create(await body(req));
-                return ok(201, task, { location: `/tasks/${task.id}` });
+                return ok(201, 'item', task, { location: `/tasks/${task.id}` });
             }
             const [, id, action] = item;
             if (!store.read(id))
                 return fail(404);
             if (req.method === 'GET')
-                return ok(200, store.read(id));
+                return ok(200, 'item', store.read(id));
             if (req.method === 'DELETE') {
                 await body(req, false);
                 store.delete(id);
@@ -122,7 +124,7 @@ export function createTasksServer(fixture) {
                 await body(req, false);
                 task = store[action](id);
             }
-            return task ? ok(200, task) : fail(404);
+            return task ? ok(200, 'item', task) : fail(404);
         }
         catch (error) {
             return fail(error instanceof InputError ? 400 : error instanceof HttpError ? error.status : 500);
@@ -132,6 +134,6 @@ export function createTasksServer(fixture) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-    const { server } = createTasksServer(await loadFixture());
+    const { server } = createTasksServer(await loadFixture(), { treatment: process.env.EUCLID_TREATMENT ?? 'S0A0' });
     server.listen(Number(process.env.PORT ?? 8080), '127.0.0.1', () => console.log(`Tasks API listening on http://127.0.0.1:${server.address().port}`));
 }

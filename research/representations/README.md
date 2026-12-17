@@ -1,6 +1,6 @@
-# EUCLID Representation Specification v0.2
+# EUCLID Representation Specification v0.3
 
-2026-12-17 | Proposed normative specification for review; not implemented.
+2026-12-17 | S0A0 and S3A3 implemented; other treatments remain normative examples.
 
 ## Scope
 
@@ -41,8 +41,8 @@ All responses use HTTP Content-Type application/json. The body `type` discrimina
 
 ## Boundaries and outstanding decisions
 
-No state-dependent affordance availability or lifecycle rules in the initial suite. Conventional names remain fixed; opaque vocabulary and OpenAPI-assisted controls are separate future comparisons. The envelope, property annotation layout, relation spelling, input locations and placement of request media type are proposed design choices for review. A constant discriminator is proposed to remove this confound. No code or experimental validity changes are made by this specification. Independent verification and review of the enriched registry are required before formal evidence collection.
+No state-dependent affordance availability or lifecycle rules in the initial suite. Conventional names remain fixed; opaque vocabulary and OpenAPI-assisted controls are separate future comparisons. The envelope, property annotation layout, relation spelling, input locations and placement of request media type are proposed design choices for review. A constant discriminator is proposed to remove this confound. Implementation of S0A0 and S3A3 does not establish formal experimental validity. Independent verification and review of the enriched registry are required before formal evidence collection.
 
 ## Enriched contract details
 
-See ../goals/tasks-api.md. At S3A3, PATCH includes `bodyConstraints.minProperties: 1`. Query completion values are strings `true` or `false`; dueBefore is a non-null calendar date. The title filter accepts any string; the body title requires a non-whitespace character. Nullable dates use a type array and date format for string values. Unknown fields and repeated query parameters are rejected by the business contract; advertised input lists are exhaustive. The discover operation is registered but not advertised, consistent with the supplied entry URI and placement rules.
+See ../goals/tasks-api.md. At S3A3, all JSON body operations advertise `bodyConstraints` with object type, minimum one property and no additional properties. Creation advertises defaults for optional fields. Registry v0.3 incorporates the operation-specific annotations and constraints in the Tasks API design. Query completion values are strings `true` or `false`; dueBefore is a non-null calendar date. The title filter accepts any string; the body title requires a non-whitespace character. Nullable dates use a type array and date format for string values. Unknown fields and repeated query parameters are rejected by the business contract; advertised input lists are exhaustive. The discover operation is registered but not advertised, consistent with the supplied entry URI and placement rules.

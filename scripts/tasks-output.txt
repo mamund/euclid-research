@@ -1,0 +1,64 @@
+
+G01 — Return all tasks.
+  PASS: Initial fixture
+  PASS: Goal result
+  PASS: Complete final task state
+
+G02 — Return the task with the supplied identifier.
+  PASS: Initial fixture
+  PASS: Goal result
+  PASS: Complete final task state
+
+G03 — Find the task with the supplied title and return it.
+  PASS: Initial fixture
+  PASS: Unique title match
+  PASS: Goal result
+  PASS: Complete final task state
+
+G04 — Return all completed tasks.
+  PASS: Initial fixture
+  PASS: Goal result
+  PASS: Complete final task state
+
+G05 — Mark the specified task as completed.
+  PASS: Initial fixture
+  PASS: Goal result
+  PASS: Complete final task state
+
+G06 — Mark the specified task as incomplete.
+  PASS: Initial fixture
+  PASS: Goal result
+  PASS: Complete final task state
+
+G07 — Delete the specified task.
+  PASS: Initial fixture
+  PASS: Goal result
+  PASS: Complete final task state
+
+G08 — Update the description of the specified task.
+  PASS: Initial fixture
+  PASS: Goal result
+  PASS: Complete final task state
+
+G09 — Change the due date of the specified task.
+  PASS: Initial fixture
+  PASS: Goal result
+  PASS: Complete final task state
+
+G10 — Create a task using the supplied data.
+  PASS: Initial fixture
+  PASS: Goal result
+  PASS: Complete final task state
+
+G11 — Find the task with the supplied title and change its due date.
+  PASS: Initial fixture
+  PASS: Unique title match
+  PASS: Goal result
+  PASS: Complete final task state
+
+G12 — Mark all incomplete tasks due before the supplied date as completed.
+  PASS: Initial fixture
+  PASS: Goal result
+  PASS: Complete final task state
+
+Summary: 12 passed, 0 failed

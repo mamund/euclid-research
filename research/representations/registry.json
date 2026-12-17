@@ -1,5 +1,5 @@
 {
-  "version": "0.2",
+  "version": "0.3",
   "resources": {
     "root": {
       "title": "Task management",
@@ -61,7 +61,7 @@
   "operations": {
     "listTasks": {
       "title": "List tasks",
-      "description": "Use this safe affordance to retrieve registered tasks.",
+      "description": "Use this safe affordance to retrieve all registered tasks.",
       "method": "GET",
       "href": "/tasks",
       "inputs": []
@@ -93,11 +93,16 @@
           "in": "body",
           "required": false
         }
-      ]
+      ],
+      "bodyConstraints": {
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": false
+      }
     },
     "readTask": {
       "title": "Read task",
-      "description": "Use this safe affordance to retrieve a task.",
+      "description": "Use this safe affordance to retrieve this task.",
       "method": "GET",
       "href": "/tasks/{id}",
       "inputs": []
@@ -111,7 +116,7 @@
     },
     "filterTasks": {
       "title": "Filter tasks",
-      "description": "Use this safe affordance to retrieve matching tasks.",
+      "description": "Use this safe affordance to retrieve tasks matching all supplied selection criteria.",
       "method": "GET",
       "href": "/tasks",
       "inputs": [
@@ -135,7 +140,7 @@
     },
     "updateTask": {
       "title": "Update task",
-      "description": "Use this unsafe affordance to change task details.",
+      "description": "Use this unsafe affordance to change supplied task properties while preserving unspecified properties.",
       "method": "PATCH",
       "href": "/tasks/{id}",
       "inputs": [
@@ -162,33 +167,35 @@
       ],
       "mediaType": "application/json",
       "bodyConstraints": {
-        "minProperties": 1
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": false
       }
     },
     "deleteTask": {
       "title": "Delete task",
-      "description": "Use this unsafe affordance to remove a task.",
+      "description": "Use this unsafe affordance to remove this task.",
       "method": "DELETE",
       "href": "/tasks/{id}",
       "inputs": []
     },
     "markCompleted": {
       "title": "Mark completed",
-      "description": "Use this unsafe affordance to mark a task as completed.",
+      "description": "Use this unsafe affordance to set this task's completion status to true.",
       "method": "POST",
       "href": "/tasks/{id}/markCompleted",
       "inputs": []
     },
     "markIncomplete": {
       "title": "Mark incomplete",
-      "description": "Use this unsafe affordance to mark a task as incomplete.",
+      "description": "Use this unsafe affordance to set this task's completion status to false.",
       "method": "POST",
       "href": "/tasks/{id}/markIncomplete",
       "inputs": []
     },
     "updateDateDue": {
       "title": "Update due date",
-      "description": "Use this unsafe affordance to change the scheduled completion date.",
+      "description": "Use this unsafe affordance to change or remove this task's scheduled completion date.",
       "method": "POST",
       "href": "/tasks/{id}/updateDateDue",
       "inputs": [
@@ -198,17 +205,26 @@
           "required": true
         }
       ],
-      "mediaType": "application/json"
+      "mediaType": "application/json",
+      "bodyConstraints": {
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": false
+      }
     }
   },
   "inputOverrides": {
     "filterTasks": {
       "title": {
+        "title": "Task title",
+        "description": "Selects tasks with an exactly matching, case-sensitive title.",
         "constraints": {
           "type": "string"
         }
       },
       "completed": {
+        "title": "Completion status",
+        "description": "Selects tasks with the specified completion status.",
         "constraints": {
           "type": "string",
           "enum": [
@@ -219,9 +235,97 @@
       },
       "dueBefore": {
         "title": "Due before",
-        "description": "Selects tasks due strictly before the supplied date.",
+        "description": "Selects tasks due strictly before the supplied date; excludes tasks without a due date.",
         "constraints": {
           "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "createTask": {
+      "title": {
+        "title": "Task title",
+        "description": "Names the task.",
+        "constraints": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "description": {
+        "title": "Task description",
+        "description": "Provides details about the task.",
+        "constraints": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "completed": {
+        "title": "Completion status",
+        "description": "Indicates whether the task is completed.",
+        "constraints": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "dateDue": {
+        "title": "Due date",
+        "description": "Scheduled completion date; null removes the due date.",
+        "constraints": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "default": null
+        }
+      }
+    },
+    "updateTask": {
+      "title": {
+        "title": "Task title",
+        "description": "Names the task.",
+        "constraints": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "description": {
+        "title": "Task description",
+        "description": "Provides details about the task.",
+        "constraints": {
+          "type": "string"
+        }
+      },
+      "completed": {
+        "title": "Completion status",
+        "description": "Indicates whether the task is completed.",
+        "constraints": {
+          "type": "boolean"
+        }
+      },
+      "dateDue": {
+        "title": "Due date",
+        "description": "Scheduled completion date; null removes the due date.",
+        "constraints": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      }
+    },
+    "updateDateDue": {
+      "dateDue": {
+        "title": "Due date",
+        "description": "Scheduled completion date; null removes the due date.",
+        "constraints": {
+          "type": [
+            "string",
+            "null"
+          ],
           "format": "date"
         }
       }
