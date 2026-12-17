@@ -1,3 +1,16 @@
+/**
+ * EUCLID Research
+ * File: test/context.test.js
+ *
+ * Purpose: Context budget regression tests.
+ *
+ * Responsibilities: Check byte accounting, policy estimates and context-limit handling.
+ *
+ * Boundaries: Use controlled model configuration and responses.
+ *
+ * Runtime: Node.js 22+ (ES modules).
+ */
+
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { contextBudget, createModel } from '../models/ollama.js';
@@ -8,6 +21,7 @@ const modelConfig = {
     name: 'mock',
     options: { num_ctx: 2048, num_predict: 256 }
 };
+
 test('context accounting distinguishes bytes and estimates', () => {
     const input = 'é'.repeat(1000);
     const strict = contextBudget(input, modelConfig);
@@ -18,6 +32,7 @@ test('context accounting distinguishes bytes and estimates', () => {
     assert.equal(pilot.withinBudget, true);
     assert.equal(pilot.verified, false);
 });
+
 test('context rejection is distinct and recorded before inference', async () => {
     const events = [];
     const model = createModel({ ...modelConfig, options: { num_ctx: 100, num_predict: 20 } });
@@ -38,6 +53,7 @@ test('context rejection is distinct and recorded before inference', async () => 
     assert.equal(events.find(e => e.type === 'model.context').data.withinBudget, false);
     assert.equal(events.some(e => e.type === 'model.response'), false);
 });
+
 test('pilot sends full input and retains reported counts', async () => {
     const original = globalThis.fetch;
     const input = 'x'.repeat(2000);

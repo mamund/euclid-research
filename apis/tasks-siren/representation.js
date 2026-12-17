@@ -1,9 +1,24 @@
+/**
+ * EUCLID Research
+ * File: apis/tasks-siren/representation.js
+ *
+ * Purpose: Historical Siren representation factory.
+ *
+ * Responsibilities: Builds root, collection and item representations for the legacy semantic treatments.
+ *
+ * Boundaries: Preserves the pilot vocabulary and affordance structure; separate from the revised S/A matrix.
+ *
+ * Runtime: Node.js 22+ (ES modules).
+ */
+
 export const semanticLevels = Object.freeze(['legacy', 'S0', 'S1', 'S2', 'S3']);
+
 export function validateSemanticLevel(level) {
     if (!semanticLevels.includes(level))
         throw Error(`Unknown semantic level: ${level}`);
     return level;
 }
+
 function metadata(level, title, description, safety) {
     if (level === 'S0')
         return {};
@@ -14,6 +29,7 @@ function metadata(level, title, description, safety) {
         description: safety ? `Use this ${level === 'S3' ? safety + ' ' : ''}affordance to ${description}.` : description
     };
 }
+
 export function createRepresentations(level = 'legacy') {
     validateSemanticLevel(level);
     const legacy = level === 'legacy';
@@ -71,4 +87,5 @@ export function createRepresentations(level = 'legacy') {
     });
     return { root, task, collection };
 }
+
 export const { root, task, collection } = createRepresentations();

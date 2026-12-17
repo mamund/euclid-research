@@ -1,9 +1,23 @@
+/**
+ * EUCLID Research
+ * File: test/semantic-levels.test.js
+ *
+ * Purpose: Historical semantic treatment regression tests.
+ *
+ * Responsibilities: Check representation structure and domain-state consistency across pilot semantic levels.
+ *
+ * Boundaries: Exercise the Siren representation factory and HTTP service.
+ *
+ * Runtime: Node.js 22+ (ES modules).
+ */
+
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { createTasksServer, loadFixture } from '../apis/tasks-siren/server.js';
 import { createRepresentations } from '../apis/tasks-siren/representation.js';
 const levels = ['S0', 'S1', 'S2', 'S3'];
+
 function strip(value) {
     if (Array.isArray(value))
         return value.map(strip);
@@ -11,6 +25,7 @@ function strip(value) {
         return Object.fromEntries(Object.entries(value).filter(([k]) => !['title', 'description'].includes(k)).map(([k, v]) => [k, k === 'properties' ? v : strip(v)]));
     return value;
 }
+
 test('semantic treatments preserve structure and domain state', async () => {
     const fixture = await loadFixture();
     const baseline = createRepresentations('S0');

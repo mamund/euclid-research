@@ -1,3 +1,16 @@
+/**
+ * EUCLID Research
+ * File: harness/development.js
+ *
+ * Purpose: Standalone development harness CLI.
+ *
+ * Responsibilities: Loads a development manifest and runs the selected model with evidence recording.
+ *
+ * Boundaries: Does not verify the experimental environment or independently evaluate outcomes.
+ *
+ * Runtime: Node.js 22+ (ES modules).
+ */
+
 // Development-only entry point; no environment verification or evaluation.
 import { readFile, mkdir } from 'node:fs/promises';
 import { createHash, randomUUID } from 'node:crypto';

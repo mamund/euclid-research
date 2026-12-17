@@ -1,3 +1,16 @@
+/**
+ * EUCLID Research
+ * File: test/conditioning.test.js
+ *
+ * Purpose: Model conditioning regression tests.
+ *
+ * Responsibilities: Check the harness input and Ollama request construction.
+ *
+ * Boundaries: Use controlled responses to inspect conditioning without live inference.
+ *
+ * Runtime: Node.js 22+ (ES modules).
+ */
+
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { run } from '../harness/runner.js';
@@ -15,6 +28,7 @@ const config = {
     inputs: {},
     limits: { maxSteps: 1, maxRequests: 1, timeoutMs: 5000 }
 };
+
 test('configurable output boundary is recorded and transmitted', async () => {
     for (const instruction of ['', 'Next action only.']) {
         let input;
@@ -37,11 +51,15 @@ test('configurable output boundary is recorded and transmitted', async () => {
         assert.equal(r.reason, 'agent-stop');
     }
 });
+
 test('Ollama raw flag is transmitted', async () => {
     const original = globalThis.fetch;
     try {
         for (const raw of [true, false]) {
-            globalThis.fetch = async (u, o) => { assert.equal(JSON.parse(o.body).raw, raw); return { ok: true, json: async () => ({ response: '{}', done: true }) }; };
+            globalThis.fetch = async (u, o) => {
+                assert.equal(JSON.parse(o.body).raw, raw);
+                return { ok: true, json: async () => ({ response: '{}', done: true }) };
+            };
             await createModel({
                 provider: 'ollama',
                 endpoint: 'http://localhost:11434',

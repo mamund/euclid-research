@@ -1,8 +1,23 @@
+/**
+ * EUCLID Research
+ * File: harness/actions.js
+ *
+ * Purpose: Harness action and configuration validation.
+ *
+ * Responsibilities: Checks exact JSON action shapes and required configuration fields.
+ *
+ * Boundaries: Rejects malformed input without repairing model output or interpreting domain semantics.
+ *
+ * Runtime: Node.js 22+ (ES modules).
+ */
+
 const object = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+
 export function exact(x, keys) {
     if (!object(x) || Object.keys(x).length !== keys.length || !keys.every(k => Object.hasOwn(x, k)))
         throw Error('Unexpected or missing fields');
 }
+
 export function parseAction(text) {
     const a = JSON.parse(text);
     if (a?.action === 'stop') {
@@ -17,6 +32,7 @@ export function parseAction(text) {
     }
     return a;
 }
+
 export function validateConfig(c) {
     exact(c, [
         'model',

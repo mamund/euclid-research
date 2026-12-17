@@ -1,4 +1,18 @@
+/**
+ * EUCLID Research
+ * File: harness/transport.js
+ *
+ * Purpose: Bounded HTTP transport for the harness.
+ *
+ * Responsibilities: Resolves request URIs, enforces origin and header restrictions, and captures bounded responses.
+ *
+ * Boundaries: Does not follow redirects or interpret API representations.
+ *
+ * Runtime: Node.js 22+ (ES modules).
+ */
+
 export const MAX_RESPONSE_BYTES = 1024 * 1024;
+// Constrain model-selected destinations to the entry URI origin.
 export function resolveRequest(action, base, entryUri) {
     const uri = new URL(action.uri, base);
     if (uri.origin !== new URL(entryUri).origin || !['http:', 'https:'].includes(uri.protocol) || uri.username || uri.password)
@@ -18,6 +32,7 @@ export function resolveRequest(action, base, entryUri) {
             throw Error(`Forbidden header: ${k}`);
     return { ...action, uri: uri.href };
 }
+// Capture the response without following redirects or decoding its representation.
 export async function request(a, signal) {
     const response = await fetch(a.uri, {
         method: a.method,

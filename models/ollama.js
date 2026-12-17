@@ -1,3 +1,16 @@
+/**
+ * EUCLID Research
+ * File: models/ollama.js
+ *
+ * Purpose: Ollama local and cloud inference adapter.
+ *
+ * Responsibilities: Accounts for context budgets, retrieves provenance and submits generation requests.
+ *
+ * Boundaries: Cloud credentials remain in the adapter; provider metadata is not independent artifact verification.
+ *
+ * Runtime: Node.js 22+ (ES modules).
+ */
+
 // Byte-based estimates are not tokenizer measurements.
 export function contextBudget(context, config) {
     const { num_ctx: capacity, num_predict: reservedOutputTokens = 256 } = config.options;
@@ -22,7 +35,11 @@ export function contextBudget(context, config) {
         verified: false
     };
 }
-function contextError(budget) { return Object.assign(Error('Context budget exceeded'), { code: 'CONTEXT_LIMIT', budget }); }
+
+function contextError(budget) {
+    return Object.assign(Error('Context budget exceeded'), { code: 'CONTEXT_LIMIT', budget });
+}
+
 export function createModel(config) {
     if (config.provider !== 'ollama')
         throw Error('Unsupported provider');
@@ -32,11 +49,11 @@ export function createModel(config) {
     const apiKey = remote ? process.env.OLLAMA_API_KEY : undefined;
     if (remote && !apiKey)
         throw Error('OLLAMA_API_KEY required for Ollama Cloud');
+    // Keep provider authentication and HTTP details inside the adapter.
     async function call(path, body, signal) {
         const r = await fetch(base + path, {
             ...(body === undefined ? {} : {
                 method: 'POST',
-                
                 body: JSON.stringify(body)
             }),
             headers: {
@@ -89,7 +106,10 @@ export function createModel(config) {
                 modelInfo: show.model_info
             };
         },
-        contextBudget(context) { return contextBudget(context, config); },
+        contextBudget(context) {
+            return contextBudget(context, config);
+        },
+        // Check the local budget before sending a generation request.
         async generate(context, signal) {
             const budget = contextBudget(context, config);
             if (!budget.withinBudget)

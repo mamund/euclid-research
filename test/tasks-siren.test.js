@@ -1,8 +1,22 @@
+/**
+ * EUCLID Research
+ * File: test/tasks-siren.test.js
+ *
+ * Purpose: Historical Siren API regression tests.
+ *
+ * Responsibilities: Exercise pilot discovery, retrieval, creation, validation and evaluation.
+ *
+ * Boundaries: Use local HTTP requests and isolated fixture state.
+ *
+ * Runtime: Node.js 22+ (ES modules).
+ */
+
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { createTasksServer, loadFixture } from '../apis/tasks-siren/server.js';
 import { evaluate } from '../evaluators/tasks-siren.js';
+
 test('Siren discovery, read, create, validation and isolation', async (t) => {
     const fixture = await loadFixture();
     const env = createTasksServer(fixture);

@@ -1,3 +1,16 @@
+/**
+ * EUCLID Research
+ * File: evaluators/tasks-siren.js
+ *
+ * Purpose: Independent pilot outcome evaluator.
+ *
+ * Responsibilities: Checks recorded HTTP observations and before/after state; semantic reports require human review.
+ *
+ * Boundaries: Called by the controller after execution; results remain outside model context.
+ *
+ * Runtime: Node.js 22+ (ES modules).
+ */
+
 // Independent reference checks; never pass these results into model context.
 // Semantic reports (001/002) require human review; no keyword-based success.
 export function evaluate(id, { before, after, events, inputs }) {

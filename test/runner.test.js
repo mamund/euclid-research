@@ -1,3 +1,16 @@
+/**
+ * EUCLID Research
+ * File: test/runner.test.js
+ *
+ * Purpose: Harness execution regression tests.
+ *
+ * Responsibilities: Exercise the model-driven loop and bounded HTTP interactions.
+ *
+ * Boundaries: Use controlled model responses rather than live inference.
+ *
+ * Runtime: Node.js 22+ (ES modules).
+ */
+
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -16,8 +29,12 @@ const config = {
     limits: { maxSteps: 3, maxRequests: 2, timeoutMs: 5000 }
 };
 const stop = { action: 'stop', outcome: 'success', result: 'done' };
+
 test('HTTP interaction and context', async () => {
-    const server = createServer((req, res) => { res.writeHead(404); res.end('missing'); });
+    const server = createServer((req, res) => {
+        res.writeHead(404);
+        res.end('missing');
+    });
     await new Promise(r => server.listen(0, '127.0.0.1', r));
     try {
         const c = {
@@ -68,6 +85,7 @@ test('HTTP interaction and context', async () => {
         await new Promise(r => server.close(r));
     }
 });
+
 test('malformed output terminates', async () => {
     const r = await run(config, {
         prompt: 'p',
@@ -76,6 +94,7 @@ test('malformed output terminates', async () => {
     });
     assert.equal(r.reason, 'malformed-action');
 });
+
 test('cross origin rejected', async () => {
     const r = await run(config, {
         prompt: 'p',

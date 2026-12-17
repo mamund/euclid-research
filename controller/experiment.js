@@ -1,3 +1,16 @@
+/**
+ * EUCLID Research
+ * File: controller/experiment.js
+ *
+ * Purpose: Development experiment controller and CLI.
+ *
+ * Responsibilities: Verifies the pilot fixture, records provenance, runs the harness and independently evaluates the outcome.
+ *
+ * Boundaries: Owns treatment selection, server lifecycle and evidence; currently supports pilot manifests only.
+ *
+ * Runtime: Node.js 22+ (ES modules).
+ */
+
 import { readFile, mkdir } from 'node:fs/promises';
 import { createHash, randomUUID } from 'node:crypto';
 import { once } from 'node:events';
@@ -12,7 +25,9 @@ import { evaluate } from '../evaluators/tasks-siren.js';
 const hash = value => createHash('sha256').update(value).digest('hex');
 const fixtureUrl = new URL('../apis/tasks-siren/fixtures/baseline.json', import.meta.url);
 const expectedFixture = '7501adce3505d0f4e90fc8b93b7a66027f1852c0dedc208f9ee50b3a43bbe7dd';
+
 export async function experiment(manifest, { modelFactory = createModel, evidenceDir = 'evidence/local/development', progress = false } = {}) {
+    // Validate the pilot manifest before creating the run evidence.
     const config = manifest.harness;
     validateConfig(config);
     if (manifest.classification !== 'development' || manifest.environment?.id !== 'tasks-siren' || manifest.environment.fixture !== 'baseline' || manifest.environment.condition !== 'C' || !/^EXP-00[1-5]$/.test(manifest.id) || manifest.evaluator !== manifest.id)
@@ -50,6 +65,7 @@ export async function experiment(manifest, { modelFactory = createModel, evidenc
             platform: process.platform,
             arch: process.arch
         });
+        // Verify both fixture bytes and the instantiated state before execution.
         const bytes = await readFile(fixtureUrl), fixture = JSON.parse(bytes);
         const env = createTasksServer(fixture, semanticLevel);
         server = env.server;
@@ -74,6 +90,7 @@ export async function experiment(manifest, { modelFactory = createModel, evidenc
         await once(server, 'listening');
         phase = 'execution';
         const result = await run(config, { prompt, model, record });
+        // Evaluate independently after the harness has terminated.
         phase = 'evaluation';
         const after = env.snapshot();
         const evaluation = evaluate(manifest.evaluator, { before, after, events, inputs: config.inputs });
@@ -89,6 +106,7 @@ export async function experiment(manifest, { modelFactory = createModel, evidenc
         await record('run.error', { phase, message: e.message });
         summary = { validity: 'incomplete', error: e.message, path };
     }
+    // Close the isolated server and finalize the evidence file.
     finally {
         if (server?.listening) {
             server.closeAllConnections();
@@ -103,6 +121,7 @@ export async function experiment(manifest, { modelFactory = createModel, evidenc
     }
     return summary;
 }
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
     try {
         const args = process.argv.slice(2);

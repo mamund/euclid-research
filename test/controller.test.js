@@ -1,3 +1,16 @@
+/**
+ * EUCLID Research
+ * File: test/controller.test.js
+ *
+ * Purpose: Controller integration tests.
+ *
+ * Responsibilities: Exercise fixture verification, independent evaluation and isolation across repeated runs.
+ *
+ * Boundaries: Use a mock model and temporary evidence storage.
+ *
+ * Runtime: Node.js 22+ (ES modules).
+ */
+
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, mkdtemp, rm } from 'node:fs/promises';
@@ -5,6 +18,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createServer } from 'node:net';
 import { experiment } from '../controller/experiment.js';
+
 test('controller verifies fixture, evaluates creation, isolates repeated runs', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'euclid-'));
     const probe = createServer();
