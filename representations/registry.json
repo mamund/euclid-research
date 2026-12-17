@@ -1,0 +1,252 @@
+{
+  "version": "0.2",
+  "resources": {
+    "root": {
+      "title": "Task management",
+      "description": "Provides access to task management."
+    },
+    "tasks": {
+      "title": "Tasks",
+      "description": "Contains registered tasks."
+    },
+    "task": {
+      "title": "Task",
+      "description": "Represents a unit of work."
+    }
+  },
+  "properties": {
+    "id": {
+      "title": "Identifier",
+      "description": "Identifies a task.",
+      "constraints": {
+        "type": "string",
+        "pattern": "^[0-9]+$"
+      }
+    },
+    "title": {
+      "title": "Task title",
+      "description": "Names the task.",
+      "constraints": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "description": {
+      "title": "Task description",
+      "description": "Provides details about the task.",
+      "constraints": {
+        "type": "string"
+      }
+    },
+    "completed": {
+      "title": "Completion status",
+      "description": "Indicates whether the task is completed.",
+      "constraints": {
+        "type": "boolean"
+      }
+    },
+    "dateDue": {
+      "title": "Due date",
+      "description": "Indicates when the task is due, if scheduled.",
+      "constraints": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      }
+    }
+  },
+  "operations": {
+    "listTasks": {
+      "title": "List tasks",
+      "description": "Use this safe affordance to retrieve registered tasks.",
+      "method": "GET",
+      "href": "/tasks",
+      "inputs": []
+    },
+    "createTask": {
+      "title": "Create task",
+      "description": "Use this unsafe affordance to register a new task.",
+      "method": "POST",
+      "href": "/tasks",
+      "mediaType": "application/json",
+      "inputs": [
+        {
+          "name": "title",
+          "in": "body",
+          "required": true
+        },
+        {
+          "name": "description",
+          "in": "body",
+          "required": false
+        },
+        {
+          "name": "completed",
+          "in": "body",
+          "required": false
+        },
+        {
+          "name": "dateDue",
+          "in": "body",
+          "required": false
+        }
+      ]
+    },
+    "readTask": {
+      "title": "Read task",
+      "description": "Use this safe affordance to retrieve a task.",
+      "method": "GET",
+      "href": "/tasks/{id}",
+      "inputs": []
+    },
+    "discover": {
+      "title": "Discover service",
+      "description": "Use this safe affordance to discover task management.",
+      "method": "GET",
+      "href": "/",
+      "inputs": []
+    },
+    "filterTasks": {
+      "title": "Filter tasks",
+      "description": "Use this safe affordance to retrieve matching tasks.",
+      "method": "GET",
+      "href": "/tasks",
+      "inputs": [
+        {
+          "name": "title",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "completed",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "dueBefore",
+          "in": "query",
+          "required": false,
+          "property": "dateDue"
+        }
+      ]
+    },
+    "updateTask": {
+      "title": "Update task",
+      "description": "Use this unsafe affordance to change task details.",
+      "method": "PATCH",
+      "href": "/tasks/{id}",
+      "inputs": [
+        {
+          "name": "title",
+          "in": "body",
+          "required": false
+        },
+        {
+          "name": "description",
+          "in": "body",
+          "required": false
+        },
+        {
+          "name": "completed",
+          "in": "body",
+          "required": false
+        },
+        {
+          "name": "dateDue",
+          "in": "body",
+          "required": false
+        }
+      ],
+      "mediaType": "application/json",
+      "bodyConstraints": {
+        "minProperties": 1
+      }
+    },
+    "deleteTask": {
+      "title": "Delete task",
+      "description": "Use this unsafe affordance to remove a task.",
+      "method": "DELETE",
+      "href": "/tasks/{id}",
+      "inputs": []
+    },
+    "markCompleted": {
+      "title": "Mark completed",
+      "description": "Use this unsafe affordance to mark a task as completed.",
+      "method": "POST",
+      "href": "/tasks/{id}/markCompleted",
+      "inputs": []
+    },
+    "markIncomplete": {
+      "title": "Mark incomplete",
+      "description": "Use this unsafe affordance to mark a task as incomplete.",
+      "method": "POST",
+      "href": "/tasks/{id}/markIncomplete",
+      "inputs": []
+    },
+    "updateDateDue": {
+      "title": "Update due date",
+      "description": "Use this unsafe affordance to change the scheduled completion date.",
+      "method": "POST",
+      "href": "/tasks/{id}/updateDateDue",
+      "inputs": [
+        {
+          "name": "dateDue",
+          "in": "body",
+          "required": true
+        }
+      ],
+      "mediaType": "application/json"
+    }
+  },
+  "inputOverrides": {
+    "filterTasks": {
+      "title": {
+        "constraints": {
+          "type": "string"
+        }
+      },
+      "completed": {
+        "constraints": {
+          "type": "string",
+          "enum": [
+            "true",
+            "false"
+          ]
+        }
+      },
+      "dueBefore": {
+        "title": "Due before",
+        "description": "Selects tasks due strictly before the supplied date.",
+        "constraints": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    }
+  },
+  "placements": {
+    "root": [
+      "listTasks",
+      "createTask",
+      "filterTasks"
+    ],
+    "collection": [
+      "listTasks",
+      "createTask",
+      "filterTasks",
+      "readTask (each returned record)"
+    ],
+    "item": [
+      "listTasks",
+      "readTask",
+      "updateTask",
+      "deleteTask",
+      "markCompleted",
+      "markIncomplete",
+      "updateDateDue"
+    ]
+  }
+}

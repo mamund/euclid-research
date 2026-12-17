@@ -1,0 +1,41 @@
+{
+  "version": "0.1",
+  "nextId": 106,
+  "tasks": [
+    {
+      "id": "101",
+      "title": "Buy Milk",
+      "description": "Purchase two litres of milk",
+      "completed": false,
+      "dateDue": "2027-01-10"
+    },
+    {
+      "id": "102",
+      "title": "Return books",
+      "description": "Return library books",
+      "completed": true,
+      "dateDue": "2027-01-08"
+    },
+    {
+      "id": "103",
+      "title": "Water plants",
+      "description": "Water office plants",
+      "completed": false,
+      "dateDue": null
+    },
+    {
+      "id": "104",
+      "title": "Pay invoice",
+      "description": "Pay office invoice",
+      "completed": false,
+      "dateDue": "2027-01-09"
+    },
+    {
+      "id": "105",
+      "title": "File receipts",
+      "description": "File office receipts",
+      "completed": true,
+      "dateDue": null
+    }
+  ]
+}

@@ -1,0 +1,3698 @@
+{
+  "S0A0": {
+    "root": {
+      "type": "application/json",
+      "data": {}
+    },
+    "collection": {
+      "type": "application/json",
+      "data": {
+        "tasks": [
+          {
+            "id": "101",
+            "title": "Buy Milk",
+            "description": "Purchase two litres of milk",
+            "completed": false,
+            "dateDue": "2027-01-10"
+          },
+          {
+            "id": "102",
+            "title": "Return books",
+            "description": "Return library books",
+            "completed": true,
+            "dateDue": "2027-01-08"
+          },
+          {
+            "id": "103",
+            "title": "Water plants",
+            "description": "Water office plants",
+            "completed": false,
+            "dateDue": null
+          },
+          {
+            "id": "104",
+            "title": "Pay invoice",
+            "description": "Pay office invoice",
+            "completed": false,
+            "dateDue": "2027-01-09"
+          },
+          {
+            "id": "105",
+            "title": "File receipts",
+            "description": "File office receipts",
+            "completed": true,
+            "dateDue": null
+          }
+        ]
+      }
+    },
+    "item": {
+      "type": "application/json",
+      "data": {
+        "id": "101",
+        "title": "Buy Milk",
+        "description": "Purchase two litres of milk",
+        "completed": false,
+        "dateDue": "2027-01-10"
+      }
+    }
+  },
+  "S0A1": {
+    "root": {
+      "type": "application/json",
+      "data": {},
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks"
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks"
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks"
+        }
+      ]
+    },
+    "collection": {
+      "type": "application/json",
+      "data": {
+        "tasks": [
+          {
+            "id": "101",
+            "title": "Buy Milk",
+            "description": "Purchase two litres of milk",
+            "completed": false,
+            "dateDue": "2027-01-10"
+          },
+          {
+            "id": "102",
+            "title": "Return books",
+            "description": "Return library books",
+            "completed": true,
+            "dateDue": "2027-01-08"
+          },
+          {
+            "id": "103",
+            "title": "Water plants",
+            "description": "Water office plants",
+            "completed": false,
+            "dateDue": null
+          },
+          {
+            "id": "104",
+            "title": "Pay invoice",
+            "description": "Pay office invoice",
+            "completed": false,
+            "dateDue": "2027-01-09"
+          },
+          {
+            "id": "105",
+            "title": "File receipts",
+            "description": "File office receipts",
+            "completed": true,
+            "dateDue": null
+          }
+        ]
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks"
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks"
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/102"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/103"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/104"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/105"
+        }
+      ]
+    },
+    "item": {
+      "type": "application/json",
+      "data": {
+        "id": "101",
+        "title": "Buy Milk",
+        "description": "Purchase two litres of milk",
+        "completed": false,
+        "dateDue": "2027-01-10"
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101"
+        },
+        {
+          "rel": "updateTask",
+          "href": "/tasks/101"
+        },
+        {
+          "rel": "deleteTask",
+          "href": "/tasks/101"
+        },
+        {
+          "rel": "markCompleted",
+          "href": "/tasks/101/markCompleted"
+        },
+        {
+          "rel": "markIncomplete",
+          "href": "/tasks/101/markIncomplete"
+        },
+        {
+          "rel": "updateDateDue",
+          "href": "/tasks/101/updateDateDue"
+        }
+      ]
+    }
+  },
+  "S0A2": {
+    "root": {
+      "type": "application/json",
+      "data": {},
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "method": "GET"
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks",
+          "method": "POST"
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks",
+          "method": "GET"
+        }
+      ]
+    },
+    "collection": {
+      "type": "application/json",
+      "data": {
+        "tasks": [
+          {
+            "id": "101",
+            "title": "Buy Milk",
+            "description": "Purchase two litres of milk",
+            "completed": false,
+            "dateDue": "2027-01-10"
+          },
+          {
+            "id": "102",
+            "title": "Return books",
+            "description": "Return library books",
+            "completed": true,
+            "dateDue": "2027-01-08"
+          },
+          {
+            "id": "103",
+            "title": "Water plants",
+            "description": "Water office plants",
+            "completed": false,
+            "dateDue": null
+          },
+          {
+            "id": "104",
+            "title": "Pay invoice",
+            "description": "Pay office invoice",
+            "completed": false,
+            "dateDue": "2027-01-09"
+          },
+          {
+            "id": "105",
+            "title": "File receipts",
+            "description": "File office receipts",
+            "completed": true,
+            "dateDue": null
+          }
+        ]
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "method": "GET"
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks",
+          "method": "POST"
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/102",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/103",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/104",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/105",
+          "method": "GET"
+        }
+      ]
+    },
+    "item": {
+      "type": "application/json",
+      "data": {
+        "id": "101",
+        "title": "Buy Milk",
+        "description": "Purchase two litres of milk",
+        "completed": false,
+        "dateDue": "2027-01-10"
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101",
+          "method": "GET"
+        },
+        {
+          "rel": "updateTask",
+          "href": "/tasks/101",
+          "method": "PATCH"
+        },
+        {
+          "rel": "deleteTask",
+          "href": "/tasks/101",
+          "method": "DELETE"
+        },
+        {
+          "rel": "markCompleted",
+          "href": "/tasks/101/markCompleted",
+          "method": "POST"
+        },
+        {
+          "rel": "markIncomplete",
+          "href": "/tasks/101/markIncomplete",
+          "method": "POST"
+        },
+        {
+          "rel": "updateDateDue",
+          "href": "/tasks/101/updateDateDue",
+          "method": "POST"
+        }
+      ]
+    }
+  },
+  "S0A3": {
+    "root": {
+      "type": "application/json",
+      "data": {},
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks",
+          "method": "POST",
+          "inputs": [
+            {
+              "name": "title",
+              "in": "body"
+            },
+            {
+              "name": "description",
+              "in": "body"
+            },
+            {
+              "name": "completed",
+              "in": "body"
+            },
+            {
+              "name": "dateDue",
+              "in": "body"
+            }
+          ],
+          "mediaType": "application/json"
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks",
+          "method": "GET",
+          "inputs": [
+            {
+              "name": "title",
+              "in": "query"
+            },
+            {
+              "name": "completed",
+              "in": "query"
+            },
+            {
+              "name": "dueBefore",
+              "in": "query"
+            }
+          ]
+        }
+      ]
+    },
+    "collection": {
+      "type": "application/json",
+      "data": {
+        "tasks": [
+          {
+            "id": "101",
+            "title": "Buy Milk",
+            "description": "Purchase two litres of milk",
+            "completed": false,
+            "dateDue": "2027-01-10"
+          },
+          {
+            "id": "102",
+            "title": "Return books",
+            "description": "Return library books",
+            "completed": true,
+            "dateDue": "2027-01-08"
+          },
+          {
+            "id": "103",
+            "title": "Water plants",
+            "description": "Water office plants",
+            "completed": false,
+            "dateDue": null
+          },
+          {
+            "id": "104",
+            "title": "Pay invoice",
+            "description": "Pay office invoice",
+            "completed": false,
+            "dateDue": "2027-01-09"
+          },
+          {
+            "id": "105",
+            "title": "File receipts",
+            "description": "File office receipts",
+            "completed": true,
+            "dateDue": null
+          }
+        ]
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks",
+          "method": "POST",
+          "inputs": [
+            {
+              "name": "title",
+              "in": "body"
+            },
+            {
+              "name": "description",
+              "in": "body"
+            },
+            {
+              "name": "completed",
+              "in": "body"
+            },
+            {
+              "name": "dateDue",
+              "in": "body"
+            }
+          ],
+          "mediaType": "application/json"
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks",
+          "method": "GET",
+          "inputs": [
+            {
+              "name": "title",
+              "in": "query"
+            },
+            {
+              "name": "completed",
+              "in": "query"
+            },
+            {
+              "name": "dueBefore",
+              "in": "query"
+            }
+          ]
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/102",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/103",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/104",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/105",
+          "method": "GET",
+          "inputs": []
+        }
+      ]
+    },
+    "item": {
+      "type": "application/json",
+      "data": {
+        "id": "101",
+        "title": "Buy Milk",
+        "description": "Purchase two litres of milk",
+        "completed": false,
+        "dateDue": "2027-01-10"
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "updateTask",
+          "href": "/tasks/101",
+          "method": "PATCH",
+          "inputs": [
+            {
+              "name": "title",
+              "in": "body"
+            },
+            {
+              "name": "description",
+              "in": "body"
+            },
+            {
+              "name": "completed",
+              "in": "body"
+            },
+            {
+              "name": "dateDue",
+              "in": "body"
+            }
+          ],
+          "mediaType": "application/json"
+        },
+        {
+          "rel": "deleteTask",
+          "href": "/tasks/101",
+          "method": "DELETE",
+          "inputs": []
+        },
+        {
+          "rel": "markCompleted",
+          "href": "/tasks/101/markCompleted",
+          "method": "POST",
+          "inputs": []
+        },
+        {
+          "rel": "markIncomplete",
+          "href": "/tasks/101/markIncomplete",
+          "method": "POST",
+          "inputs": []
+        },
+        {
+          "rel": "updateDateDue",
+          "href": "/tasks/101/updateDateDue",
+          "method": "POST",
+          "inputs": [
+            {
+              "name": "dateDue",
+              "in": "body"
+            }
+          ],
+          "mediaType": "application/json"
+        }
+      ]
+    }
+  },
+  "S1A0": {
+    "root": {
+      "type": "application/json",
+      "data": {},
+      "metadata": {
+        "title": "Task management"
+      }
+    },
+    "collection": {
+      "type": "application/json",
+      "data": {
+        "tasks": [
+          {
+            "id": "101",
+            "title": "Buy Milk",
+            "description": "Purchase two litres of milk",
+            "completed": false,
+            "dateDue": "2027-01-10"
+          },
+          {
+            "id": "102",
+            "title": "Return books",
+            "description": "Return library books",
+            "completed": true,
+            "dateDue": "2027-01-08"
+          },
+          {
+            "id": "103",
+            "title": "Water plants",
+            "description": "Water office plants",
+            "completed": false,
+            "dateDue": null
+          },
+          {
+            "id": "104",
+            "title": "Pay invoice",
+            "description": "Pay office invoice",
+            "completed": false,
+            "dateDue": "2027-01-09"
+          },
+          {
+            "id": "105",
+            "title": "File receipts",
+            "description": "File office receipts",
+            "completed": true,
+            "dateDue": null
+          }
+        ]
+      },
+      "metadata": {
+        "title": "Tasks",
+        "properties": {
+          "id": {
+            "title": "Identifier"
+          },
+          "title": {
+            "title": "Task title"
+          },
+          "description": {
+            "title": "Task description"
+          },
+          "completed": {
+            "title": "Completion status"
+          },
+          "dateDue": {
+            "title": "Due date"
+          }
+        }
+      }
+    },
+    "item": {
+      "type": "application/json",
+      "data": {
+        "id": "101",
+        "title": "Buy Milk",
+        "description": "Purchase two litres of milk",
+        "completed": false,
+        "dateDue": "2027-01-10"
+      },
+      "metadata": {
+        "title": "Task",
+        "properties": {
+          "id": {
+            "title": "Identifier"
+          },
+          "title": {
+            "title": "Task title"
+          },
+          "description": {
+            "title": "Task description"
+          },
+          "completed": {
+            "title": "Completion status"
+          },
+          "dateDue": {
+            "title": "Due date"
+          }
+        }
+      }
+    }
+  },
+  "S1A1": {
+    "root": {
+      "type": "application/json",
+      "data": {},
+      "metadata": {
+        "title": "Task management"
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks"
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks",
+          "title": "Create task"
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks",
+          "title": "Filter tasks"
+        }
+      ]
+    },
+    "collection": {
+      "type": "application/json",
+      "data": {
+        "tasks": [
+          {
+            "id": "101",
+            "title": "Buy Milk",
+            "description": "Purchase two litres of milk",
+            "completed": false,
+            "dateDue": "2027-01-10"
+          },
+          {
+            "id": "102",
+            "title": "Return books",
+            "description": "Return library books",
+            "completed": true,
+            "dateDue": "2027-01-08"
+          },
+          {
+            "id": "103",
+            "title": "Water plants",
+            "description": "Water office plants",
+            "completed": false,
+            "dateDue": null
+          },
+          {
+            "id": "104",
+            "title": "Pay invoice",
+            "description": "Pay office invoice",
+            "completed": false,
+            "dateDue": "2027-01-09"
+          },
+          {
+            "id": "105",
+            "title": "File receipts",
+            "description": "File office receipts",
+            "completed": true,
+            "dateDue": null
+          }
+        ]
+      },
+      "metadata": {
+        "title": "Tasks",
+        "properties": {
+          "id": {
+            "title": "Identifier"
+          },
+          "title": {
+            "title": "Task title"
+          },
+          "description": {
+            "title": "Task description"
+          },
+          "completed": {
+            "title": "Completion status"
+          },
+          "dateDue": {
+            "title": "Due date"
+          }
+        }
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks"
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks",
+          "title": "Create task"
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks",
+          "title": "Filter tasks"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101",
+          "title": "Read task"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/102",
+          "title": "Read task"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/103",
+          "title": "Read task"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/104",
+          "title": "Read task"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/105",
+          "title": "Read task"
+        }
+      ]
+    },
+    "item": {
+      "type": "application/json",
+      "data": {
+        "id": "101",
+        "title": "Buy Milk",
+        "description": "Purchase two litres of milk",
+        "completed": false,
+        "dateDue": "2027-01-10"
+      },
+      "metadata": {
+        "title": "Task",
+        "properties": {
+          "id": {
+            "title": "Identifier"
+          },
+          "title": {
+            "title": "Task title"
+          },
+          "description": {
+            "title": "Task description"
+          },
+          "completed": {
+            "title": "Completion status"
+          },
+          "dateDue": {
+            "title": "Due date"
+          }
+        }
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101",
+          "title": "Read task"
+        },
+        {
+          "rel": "updateTask",
+          "href": "/tasks/101",
+          "title": "Update task"
+        },
+        {
+          "rel": "deleteTask",
+          "href": "/tasks/101",
+          "title": "Delete task"
+        },
+        {
+          "rel": "markCompleted",
+          "href": "/tasks/101/markCompleted",
+          "title": "Mark completed"
+        },
+        {
+          "rel": "markIncomplete",
+          "href": "/tasks/101/markIncomplete",
+          "title": "Mark incomplete"
+        },
+        {
+          "rel": "updateDateDue",
+          "href": "/tasks/101/updateDateDue",
+          "title": "Update due date"
+        }
+      ]
+    }
+  },
+  "S1A2": {
+    "root": {
+      "type": "application/json",
+      "data": {},
+      "metadata": {
+        "title": "Task management"
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "method": "GET"
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks",
+          "title": "Create task",
+          "method": "POST"
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks",
+          "title": "Filter tasks",
+          "method": "GET"
+        }
+      ]
+    },
+    "collection": {
+      "type": "application/json",
+      "data": {
+        "tasks": [
+          {
+            "id": "101",
+            "title": "Buy Milk",
+            "description": "Purchase two litres of milk",
+            "completed": false,
+            "dateDue": "2027-01-10"
+          },
+          {
+            "id": "102",
+            "title": "Return books",
+            "description": "Return library books",
+            "completed": true,
+            "dateDue": "2027-01-08"
+          },
+          {
+            "id": "103",
+            "title": "Water plants",
+            "description": "Water office plants",
+            "completed": false,
+            "dateDue": null
+          },
+          {
+            "id": "104",
+            "title": "Pay invoice",
+            "description": "Pay office invoice",
+            "completed": false,
+            "dateDue": "2027-01-09"
+          },
+          {
+            "id": "105",
+            "title": "File receipts",
+            "description": "File office receipts",
+            "completed": true,
+            "dateDue": null
+          }
+        ]
+      },
+      "metadata": {
+        "title": "Tasks",
+        "properties": {
+          "id": {
+            "title": "Identifier"
+          },
+          "title": {
+            "title": "Task title"
+          },
+          "description": {
+            "title": "Task description"
+          },
+          "completed": {
+            "title": "Completion status"
+          },
+          "dateDue": {
+            "title": "Due date"
+          }
+        }
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "method": "GET"
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks",
+          "title": "Create task",
+          "method": "POST"
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks",
+          "title": "Filter tasks",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101",
+          "title": "Read task",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/102",
+          "title": "Read task",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/103",
+          "title": "Read task",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/104",
+          "title": "Read task",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/105",
+          "title": "Read task",
+          "method": "GET"
+        }
+      ]
+    },
+    "item": {
+      "type": "application/json",
+      "data": {
+        "id": "101",
+        "title": "Buy Milk",
+        "description": "Purchase two litres of milk",
+        "completed": false,
+        "dateDue": "2027-01-10"
+      },
+      "metadata": {
+        "title": "Task",
+        "properties": {
+          "id": {
+            "title": "Identifier"
+          },
+          "title": {
+            "title": "Task title"
+          },
+          "description": {
+            "title": "Task description"
+          },
+          "completed": {
+            "title": "Completion status"
+          },
+          "dateDue": {
+            "title": "Due date"
+          }
+        }
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101",
+          "title": "Read task",
+          "method": "GET"
+        },
+        {
+          "rel": "updateTask",
+          "href": "/tasks/101",
+          "title": "Update task",
+          "method": "PATCH"
+        },
+        {
+          "rel": "deleteTask",
+          "href": "/tasks/101",
+          "title": "Delete task",
+          "method": "DELETE"
+        },
+        {
+          "rel": "markCompleted",
+          "href": "/tasks/101/markCompleted",
+          "title": "Mark completed",
+          "method": "POST"
+        },
+        {
+          "rel": "markIncomplete",
+          "href": "/tasks/101/markIncomplete",
+          "title": "Mark incomplete",
+          "method": "POST"
+        },
+        {
+          "rel": "updateDateDue",
+          "href": "/tasks/101/updateDateDue",
+          "title": "Update due date",
+          "method": "POST"
+        }
+      ]
+    }
+  },
+  "S1A3": {
+    "root": {
+      "type": "application/json",
+      "data": {},
+      "metadata": {
+        "title": "Task management"
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks",
+          "title": "Create task",
+          "method": "POST",
+          "inputs": [
+            {
+              "name": "title",
+              "in": "body",
+              "title": "Task title"
+            },
+            {
+              "name": "description",
+              "in": "body",
+              "title": "Task description"
+            },
+            {
+              "name": "completed",
+              "in": "body",
+              "title": "Completion status"
+            },
+            {
+              "name": "dateDue",
+              "in": "body",
+              "title": "Due date"
+            }
+          ],
+          "mediaType": "application/json"
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks",
+          "title": "Filter tasks",
+          "method": "GET",
+          "inputs": [
+            {
+              "name": "title",
+              "in": "query",
+              "title": "Task title"
+            },
+            {
+              "name": "completed",
+              "in": "query",
+              "title": "Completion status"
+            },
+            {
+              "name": "dueBefore",
+              "in": "query",
+              "title": "Due before"
+            }
+          ]
+        }
+      ]
+    },
+    "collection": {
+      "type": "application/json",
+      "data": {
+        "tasks": [
+          {
+            "id": "101",
+            "title": "Buy Milk",
+            "description": "Purchase two litres of milk",
+            "completed": false,
+            "dateDue": "2027-01-10"
+          },
+          {
+            "id": "102",
+            "title": "Return books",
+            "description": "Return library books",
+            "completed": true,
+            "dateDue": "2027-01-08"
+          },
+          {
+            "id": "103",
+            "title": "Water plants",
+            "description": "Water office plants",
+            "completed": false,
+            "dateDue": null
+          },
+          {
+            "id": "104",
+            "title": "Pay invoice",
+            "description": "Pay office invoice",
+            "completed": false,
+            "dateDue": "2027-01-09"
+          },
+          {
+            "id": "105",
+            "title": "File receipts",
+            "description": "File office receipts",
+            "completed": true,
+            "dateDue": null
+          }
+        ]
+      },
+      "metadata": {
+        "title": "Tasks",
+        "properties": {
+          "id": {
+            "title": "Identifier"
+          },
+          "title": {
+            "title": "Task title"
+          },
+          "description": {
+            "title": "Task description"
+          },
+          "completed": {
+            "title": "Completion status"
+          },
+          "dateDue": {
+            "title": "Due date"
+          }
+        }
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks",
+          "title": "Create task",
+          "method": "POST",
+          "inputs": [
+            {
+              "name": "title",
+              "in": "body",
+              "title": "Task title"
+            },
+            {
+              "name": "description",
+              "in": "body",
+              "title": "Task description"
+            },
+            {
+              "name": "completed",
+              "in": "body",
+              "title": "Completion status"
+            },
+            {
+              "name": "dateDue",
+              "in": "body",
+              "title": "Due date"
+            }
+          ],
+          "mediaType": "application/json"
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks",
+          "title": "Filter tasks",
+          "method": "GET",
+          "inputs": [
+            {
+              "name": "title",
+              "in": "query",
+              "title": "Task title"
+            },
+            {
+              "name": "completed",
+              "in": "query",
+              "title": "Completion status"
+            },
+            {
+              "name": "dueBefore",
+              "in": "query",
+              "title": "Due before"
+            }
+          ]
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101",
+          "title": "Read task",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/102",
+          "title": "Read task",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/103",
+          "title": "Read task",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/104",
+          "title": "Read task",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/105",
+          "title": "Read task",
+          "method": "GET",
+          "inputs": []
+        }
+      ]
+    },
+    "item": {
+      "type": "application/json",
+      "data": {
+        "id": "101",
+        "title": "Buy Milk",
+        "description": "Purchase two litres of milk",
+        "completed": false,
+        "dateDue": "2027-01-10"
+      },
+      "metadata": {
+        "title": "Task",
+        "properties": {
+          "id": {
+            "title": "Identifier"
+          },
+          "title": {
+            "title": "Task title"
+          },
+          "description": {
+            "title": "Task description"
+          },
+          "completed": {
+            "title": "Completion status"
+          },
+          "dateDue": {
+            "title": "Due date"
+          }
+        }
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101",
+          "title": "Read task",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "updateTask",
+          "href": "/tasks/101",
+          "title": "Update task",
+          "method": "PATCH",
+          "inputs": [
+            {
+              "name": "title",
+              "in": "body",
+              "title": "Task title"
+            },
+            {
+              "name": "description",
+              "in": "body",
+              "title": "Task description"
+            },
+            {
+              "name": "completed",
+              "in": "body",
+              "title": "Completion status"
+            },
+            {
+              "name": "dateDue",
+              "in": "body",
+              "title": "Due date"
+            }
+          ],
+          "mediaType": "application/json"
+        },
+        {
+          "rel": "deleteTask",
+          "href": "/tasks/101",
+          "title": "Delete task",
+          "method": "DELETE",
+          "inputs": []
+        },
+        {
+          "rel": "markCompleted",
+          "href": "/tasks/101/markCompleted",
+          "title": "Mark completed",
+          "method": "POST",
+          "inputs": []
+        },
+        {
+          "rel": "markIncomplete",
+          "href": "/tasks/101/markIncomplete",
+          "title": "Mark incomplete",
+          "method": "POST",
+          "inputs": []
+        },
+        {
+          "rel": "updateDateDue",
+          "href": "/tasks/101/updateDateDue",
+          "title": "Update due date",
+          "method": "POST",
+          "inputs": [
+            {
+              "name": "dateDue",
+              "in": "body",
+              "title": "Due date"
+            }
+          ],
+          "mediaType": "application/json"
+        }
+      ]
+    }
+  },
+  "S2A0": {
+    "root": {
+      "type": "application/json",
+      "data": {},
+      "metadata": {
+        "title": "Task management",
+        "description": "Provides access to task management."
+      }
+    },
+    "collection": {
+      "type": "application/json",
+      "data": {
+        "tasks": [
+          {
+            "id": "101",
+            "title": "Buy Milk",
+            "description": "Purchase two litres of milk",
+            "completed": false,
+            "dateDue": "2027-01-10"
+          },
+          {
+            "id": "102",
+            "title": "Return books",
+            "description": "Return library books",
+            "completed": true,
+            "dateDue": "2027-01-08"
+          },
+          {
+            "id": "103",
+            "title": "Water plants",
+            "description": "Water office plants",
+            "completed": false,
+            "dateDue": null
+          },
+          {
+            "id": "104",
+            "title": "Pay invoice",
+            "description": "Pay office invoice",
+            "completed": false,
+            "dateDue": "2027-01-09"
+          },
+          {
+            "id": "105",
+            "title": "File receipts",
+            "description": "File office receipts",
+            "completed": true,
+            "dateDue": null
+          }
+        ]
+      },
+      "metadata": {
+        "title": "Tasks",
+        "description": "Contains registered tasks.",
+        "properties": {
+          "id": {
+            "title": "Identifier",
+            "description": "Identifies a task."
+          },
+          "title": {
+            "title": "Task title",
+            "description": "Names the task."
+          },
+          "description": {
+            "title": "Task description",
+            "description": "Provides details about the task."
+          },
+          "completed": {
+            "title": "Completion status",
+            "description": "Indicates whether the task is completed."
+          },
+          "dateDue": {
+            "title": "Due date",
+            "description": "Indicates when the task is due, if scheduled."
+          }
+        }
+      }
+    },
+    "item": {
+      "type": "application/json",
+      "data": {
+        "id": "101",
+        "title": "Buy Milk",
+        "description": "Purchase two litres of milk",
+        "completed": false,
+        "dateDue": "2027-01-10"
+      },
+      "metadata": {
+        "title": "Task",
+        "description": "Represents a unit of work.",
+        "properties": {
+          "id": {
+            "title": "Identifier",
+            "description": "Identifies a task."
+          },
+          "title": {
+            "title": "Task title",
+            "description": "Names the task."
+          },
+          "description": {
+            "title": "Task description",
+            "description": "Provides details about the task."
+          },
+          "completed": {
+            "title": "Completion status",
+            "description": "Indicates whether the task is completed."
+          },
+          "dateDue": {
+            "title": "Due date",
+            "description": "Indicates when the task is due, if scheduled."
+          }
+        }
+      }
+    }
+  },
+  "S2A1": {
+    "root": {
+      "type": "application/json",
+      "data": {},
+      "metadata": {
+        "title": "Task management",
+        "description": "Provides access to task management."
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "description": "Use this safe affordance to retrieve registered tasks."
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks",
+          "title": "Create task",
+          "description": "Use this unsafe affordance to register a new task."
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks",
+          "title": "Filter tasks",
+          "description": "Use this safe affordance to retrieve matching tasks."
+        }
+      ]
+    },
+    "collection": {
+      "type": "application/json",
+      "data": {
+        "tasks": [
+          {
+            "id": "101",
+            "title": "Buy Milk",
+            "description": "Purchase two litres of milk",
+            "completed": false,
+            "dateDue": "2027-01-10"
+          },
+          {
+            "id": "102",
+            "title": "Return books",
+            "description": "Return library books",
+            "completed": true,
+            "dateDue": "2027-01-08"
+          },
+          {
+            "id": "103",
+            "title": "Water plants",
+            "description": "Water office plants",
+            "completed": false,
+            "dateDue": null
+          },
+          {
+            "id": "104",
+            "title": "Pay invoice",
+            "description": "Pay office invoice",
+            "completed": false,
+            "dateDue": "2027-01-09"
+          },
+          {
+            "id": "105",
+            "title": "File receipts",
+            "description": "File office receipts",
+            "completed": true,
+            "dateDue": null
+          }
+        ]
+      },
+      "metadata": {
+        "title": "Tasks",
+        "description": "Contains registered tasks.",
+        "properties": {
+          "id": {
+            "title": "Identifier",
+            "description": "Identifies a task."
+          },
+          "title": {
+            "title": "Task title",
+            "description": "Names the task."
+          },
+          "description": {
+            "title": "Task description",
+            "description": "Provides details about the task."
+          },
+          "completed": {
+            "title": "Completion status",
+            "description": "Indicates whether the task is completed."
+          },
+          "dateDue": {
+            "title": "Due date",
+            "description": "Indicates when the task is due, if scheduled."
+          }
+        }
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "description": "Use this safe affordance to retrieve registered tasks."
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks",
+          "title": "Create task",
+          "description": "Use this unsafe affordance to register a new task."
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks",
+          "title": "Filter tasks",
+          "description": "Use this safe affordance to retrieve matching tasks."
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task."
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/102",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task."
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/103",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task."
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/104",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task."
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/105",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task."
+        }
+      ]
+    },
+    "item": {
+      "type": "application/json",
+      "data": {
+        "id": "101",
+        "title": "Buy Milk",
+        "description": "Purchase two litres of milk",
+        "completed": false,
+        "dateDue": "2027-01-10"
+      },
+      "metadata": {
+        "title": "Task",
+        "description": "Represents a unit of work.",
+        "properties": {
+          "id": {
+            "title": "Identifier",
+            "description": "Identifies a task."
+          },
+          "title": {
+            "title": "Task title",
+            "description": "Names the task."
+          },
+          "description": {
+            "title": "Task description",
+            "description": "Provides details about the task."
+          },
+          "completed": {
+            "title": "Completion status",
+            "description": "Indicates whether the task is completed."
+          },
+          "dateDue": {
+            "title": "Due date",
+            "description": "Indicates when the task is due, if scheduled."
+          }
+        }
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "description": "Use this safe affordance to retrieve registered tasks."
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task."
+        },
+        {
+          "rel": "updateTask",
+          "href": "/tasks/101",
+          "title": "Update task",
+          "description": "Use this unsafe affordance to change task details."
+        },
+        {
+          "rel": "deleteTask",
+          "href": "/tasks/101",
+          "title": "Delete task",
+          "description": "Use this unsafe affordance to remove a task."
+        },
+        {
+          "rel": "markCompleted",
+          "href": "/tasks/101/markCompleted",
+          "title": "Mark completed",
+          "description": "Use this unsafe affordance to mark a task as completed."
+        },
+        {
+          "rel": "markIncomplete",
+          "href": "/tasks/101/markIncomplete",
+          "title": "Mark incomplete",
+          "description": "Use this unsafe affordance to mark a task as incomplete."
+        },
+        {
+          "rel": "updateDateDue",
+          "href": "/tasks/101/updateDateDue",
+          "title": "Update due date",
+          "description": "Use this unsafe affordance to change the scheduled completion date."
+        }
+      ]
+    }
+  },
+  "S2A2": {
+    "root": {
+      "type": "application/json",
+      "data": {},
+      "metadata": {
+        "title": "Task management",
+        "description": "Provides access to task management."
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "description": "Use this safe affordance to retrieve registered tasks.",
+          "method": "GET"
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks",
+          "title": "Create task",
+          "description": "Use this unsafe affordance to register a new task.",
+          "method": "POST"
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks",
+          "title": "Filter tasks",
+          "description": "Use this safe affordance to retrieve matching tasks.",
+          "method": "GET"
+        }
+      ]
+    },
+    "collection": {
+      "type": "application/json",
+      "data": {
+        "tasks": [
+          {
+            "id": "101",
+            "title": "Buy Milk",
+            "description": "Purchase two litres of milk",
+            "completed": false,
+            "dateDue": "2027-01-10"
+          },
+          {
+            "id": "102",
+            "title": "Return books",
+            "description": "Return library books",
+            "completed": true,
+            "dateDue": "2027-01-08"
+          },
+          {
+            "id": "103",
+            "title": "Water plants",
+            "description": "Water office plants",
+            "completed": false,
+            "dateDue": null
+          },
+          {
+            "id": "104",
+            "title": "Pay invoice",
+            "description": "Pay office invoice",
+            "completed": false,
+            "dateDue": "2027-01-09"
+          },
+          {
+            "id": "105",
+            "title": "File receipts",
+            "description": "File office receipts",
+            "completed": true,
+            "dateDue": null
+          }
+        ]
+      },
+      "metadata": {
+        "title": "Tasks",
+        "description": "Contains registered tasks.",
+        "properties": {
+          "id": {
+            "title": "Identifier",
+            "description": "Identifies a task."
+          },
+          "title": {
+            "title": "Task title",
+            "description": "Names the task."
+          },
+          "description": {
+            "title": "Task description",
+            "description": "Provides details about the task."
+          },
+          "completed": {
+            "title": "Completion status",
+            "description": "Indicates whether the task is completed."
+          },
+          "dateDue": {
+            "title": "Due date",
+            "description": "Indicates when the task is due, if scheduled."
+          }
+        }
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "description": "Use this safe affordance to retrieve registered tasks.",
+          "method": "GET"
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks",
+          "title": "Create task",
+          "description": "Use this unsafe affordance to register a new task.",
+          "method": "POST"
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks",
+          "title": "Filter tasks",
+          "description": "Use this safe affordance to retrieve matching tasks.",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/102",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/103",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/104",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/105",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET"
+        }
+      ]
+    },
+    "item": {
+      "type": "application/json",
+      "data": {
+        "id": "101",
+        "title": "Buy Milk",
+        "description": "Purchase two litres of milk",
+        "completed": false,
+        "dateDue": "2027-01-10"
+      },
+      "metadata": {
+        "title": "Task",
+        "description": "Represents a unit of work.",
+        "properties": {
+          "id": {
+            "title": "Identifier",
+            "description": "Identifies a task."
+          },
+          "title": {
+            "title": "Task title",
+            "description": "Names the task."
+          },
+          "description": {
+            "title": "Task description",
+            "description": "Provides details about the task."
+          },
+          "completed": {
+            "title": "Completion status",
+            "description": "Indicates whether the task is completed."
+          },
+          "dateDue": {
+            "title": "Due date",
+            "description": "Indicates when the task is due, if scheduled."
+          }
+        }
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "description": "Use this safe affordance to retrieve registered tasks.",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET"
+        },
+        {
+          "rel": "updateTask",
+          "href": "/tasks/101",
+          "title": "Update task",
+          "description": "Use this unsafe affordance to change task details.",
+          "method": "PATCH"
+        },
+        {
+          "rel": "deleteTask",
+          "href": "/tasks/101",
+          "title": "Delete task",
+          "description": "Use this unsafe affordance to remove a task.",
+          "method": "DELETE"
+        },
+        {
+          "rel": "markCompleted",
+          "href": "/tasks/101/markCompleted",
+          "title": "Mark completed",
+          "description": "Use this unsafe affordance to mark a task as completed.",
+          "method": "POST"
+        },
+        {
+          "rel": "markIncomplete",
+          "href": "/tasks/101/markIncomplete",
+          "title": "Mark incomplete",
+          "description": "Use this unsafe affordance to mark a task as incomplete.",
+          "method": "POST"
+        },
+        {
+          "rel": "updateDateDue",
+          "href": "/tasks/101/updateDateDue",
+          "title": "Update due date",
+          "description": "Use this unsafe affordance to change the scheduled completion date.",
+          "method": "POST"
+        }
+      ]
+    }
+  },
+  "S2A3": {
+    "root": {
+      "type": "application/json",
+      "data": {},
+      "metadata": {
+        "title": "Task management",
+        "description": "Provides access to task management."
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "description": "Use this safe affordance to retrieve registered tasks.",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks",
+          "title": "Create task",
+          "description": "Use this unsafe affordance to register a new task.",
+          "method": "POST",
+          "inputs": [
+            {
+              "name": "title",
+              "in": "body",
+              "title": "Task title",
+              "description": "Names the task."
+            },
+            {
+              "name": "description",
+              "in": "body",
+              "title": "Task description",
+              "description": "Provides details about the task."
+            },
+            {
+              "name": "completed",
+              "in": "body",
+              "title": "Completion status",
+              "description": "Indicates whether the task is completed."
+            },
+            {
+              "name": "dateDue",
+              "in": "body",
+              "title": "Due date",
+              "description": "Indicates when the task is due, if scheduled."
+            }
+          ],
+          "mediaType": "application/json"
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks",
+          "title": "Filter tasks",
+          "description": "Use this safe affordance to retrieve matching tasks.",
+          "method": "GET",
+          "inputs": [
+            {
+              "name": "title",
+              "in": "query",
+              "title": "Task title",
+              "description": "Names the task."
+            },
+            {
+              "name": "completed",
+              "in": "query",
+              "title": "Completion status",
+              "description": "Indicates whether the task is completed."
+            },
+            {
+              "name": "dueBefore",
+              "in": "query",
+              "title": "Due before",
+              "description": "Selects tasks due strictly before the supplied date."
+            }
+          ]
+        }
+      ]
+    },
+    "collection": {
+      "type": "application/json",
+      "data": {
+        "tasks": [
+          {
+            "id": "101",
+            "title": "Buy Milk",
+            "description": "Purchase two litres of milk",
+            "completed": false,
+            "dateDue": "2027-01-10"
+          },
+          {
+            "id": "102",
+            "title": "Return books",
+            "description": "Return library books",
+            "completed": true,
+            "dateDue": "2027-01-08"
+          },
+          {
+            "id": "103",
+            "title": "Water plants",
+            "description": "Water office plants",
+            "completed": false,
+            "dateDue": null
+          },
+          {
+            "id": "104",
+            "title": "Pay invoice",
+            "description": "Pay office invoice",
+            "completed": false,
+            "dateDue": "2027-01-09"
+          },
+          {
+            "id": "105",
+            "title": "File receipts",
+            "description": "File office receipts",
+            "completed": true,
+            "dateDue": null
+          }
+        ]
+      },
+      "metadata": {
+        "title": "Tasks",
+        "description": "Contains registered tasks.",
+        "properties": {
+          "id": {
+            "title": "Identifier",
+            "description": "Identifies a task."
+          },
+          "title": {
+            "title": "Task title",
+            "description": "Names the task."
+          },
+          "description": {
+            "title": "Task description",
+            "description": "Provides details about the task."
+          },
+          "completed": {
+            "title": "Completion status",
+            "description": "Indicates whether the task is completed."
+          },
+          "dateDue": {
+            "title": "Due date",
+            "description": "Indicates when the task is due, if scheduled."
+          }
+        }
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "description": "Use this safe affordance to retrieve registered tasks.",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks",
+          "title": "Create task",
+          "description": "Use this unsafe affordance to register a new task.",
+          "method": "POST",
+          "inputs": [
+            {
+              "name": "title",
+              "in": "body",
+              "title": "Task title",
+              "description": "Names the task."
+            },
+            {
+              "name": "description",
+              "in": "body",
+              "title": "Task description",
+              "description": "Provides details about the task."
+            },
+            {
+              "name": "completed",
+              "in": "body",
+              "title": "Completion status",
+              "description": "Indicates whether the task is completed."
+            },
+            {
+              "name": "dateDue",
+              "in": "body",
+              "title": "Due date",
+              "description": "Indicates when the task is due, if scheduled."
+            }
+          ],
+          "mediaType": "application/json"
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks",
+          "title": "Filter tasks",
+          "description": "Use this safe affordance to retrieve matching tasks.",
+          "method": "GET",
+          "inputs": [
+            {
+              "name": "title",
+              "in": "query",
+              "title": "Task title",
+              "description": "Names the task."
+            },
+            {
+              "name": "completed",
+              "in": "query",
+              "title": "Completion status",
+              "description": "Indicates whether the task is completed."
+            },
+            {
+              "name": "dueBefore",
+              "in": "query",
+              "title": "Due before",
+              "description": "Selects tasks due strictly before the supplied date."
+            }
+          ]
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/102",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/103",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/104",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/105",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET",
+          "inputs": []
+        }
+      ]
+    },
+    "item": {
+      "type": "application/json",
+      "data": {
+        "id": "101",
+        "title": "Buy Milk",
+        "description": "Purchase two litres of milk",
+        "completed": false,
+        "dateDue": "2027-01-10"
+      },
+      "metadata": {
+        "title": "Task",
+        "description": "Represents a unit of work.",
+        "properties": {
+          "id": {
+            "title": "Identifier",
+            "description": "Identifies a task."
+          },
+          "title": {
+            "title": "Task title",
+            "description": "Names the task."
+          },
+          "description": {
+            "title": "Task description",
+            "description": "Provides details about the task."
+          },
+          "completed": {
+            "title": "Completion status",
+            "description": "Indicates whether the task is completed."
+          },
+          "dateDue": {
+            "title": "Due date",
+            "description": "Indicates when the task is due, if scheduled."
+          }
+        }
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "description": "Use this safe affordance to retrieve registered tasks.",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "updateTask",
+          "href": "/tasks/101",
+          "title": "Update task",
+          "description": "Use this unsafe affordance to change task details.",
+          "method": "PATCH",
+          "inputs": [
+            {
+              "name": "title",
+              "in": "body",
+              "title": "Task title",
+              "description": "Names the task."
+            },
+            {
+              "name": "description",
+              "in": "body",
+              "title": "Task description",
+              "description": "Provides details about the task."
+            },
+            {
+              "name": "completed",
+              "in": "body",
+              "title": "Completion status",
+              "description": "Indicates whether the task is completed."
+            },
+            {
+              "name": "dateDue",
+              "in": "body",
+              "title": "Due date",
+              "description": "Indicates when the task is due, if scheduled."
+            }
+          ],
+          "mediaType": "application/json"
+        },
+        {
+          "rel": "deleteTask",
+          "href": "/tasks/101",
+          "title": "Delete task",
+          "description": "Use this unsafe affordance to remove a task.",
+          "method": "DELETE",
+          "inputs": []
+        },
+        {
+          "rel": "markCompleted",
+          "href": "/tasks/101/markCompleted",
+          "title": "Mark completed",
+          "description": "Use this unsafe affordance to mark a task as completed.",
+          "method": "POST",
+          "inputs": []
+        },
+        {
+          "rel": "markIncomplete",
+          "href": "/tasks/101/markIncomplete",
+          "title": "Mark incomplete",
+          "description": "Use this unsafe affordance to mark a task as incomplete.",
+          "method": "POST",
+          "inputs": []
+        },
+        {
+          "rel": "updateDateDue",
+          "href": "/tasks/101/updateDateDue",
+          "title": "Update due date",
+          "description": "Use this unsafe affordance to change the scheduled completion date.",
+          "method": "POST",
+          "inputs": [
+            {
+              "name": "dateDue",
+              "in": "body",
+              "title": "Due date",
+              "description": "Indicates when the task is due, if scheduled."
+            }
+          ],
+          "mediaType": "application/json"
+        }
+      ]
+    }
+  },
+  "S3A0": {
+    "root": {
+      "type": "application/json",
+      "data": {},
+      "metadata": {
+        "title": "Task management",
+        "description": "Provides access to task management."
+      }
+    },
+    "collection": {
+      "type": "application/json",
+      "data": {
+        "tasks": [
+          {
+            "id": "101",
+            "title": "Buy Milk",
+            "description": "Purchase two litres of milk",
+            "completed": false,
+            "dateDue": "2027-01-10"
+          },
+          {
+            "id": "102",
+            "title": "Return books",
+            "description": "Return library books",
+            "completed": true,
+            "dateDue": "2027-01-08"
+          },
+          {
+            "id": "103",
+            "title": "Water plants",
+            "description": "Water office plants",
+            "completed": false,
+            "dateDue": null
+          },
+          {
+            "id": "104",
+            "title": "Pay invoice",
+            "description": "Pay office invoice",
+            "completed": false,
+            "dateDue": "2027-01-09"
+          },
+          {
+            "id": "105",
+            "title": "File receipts",
+            "description": "File office receipts",
+            "completed": true,
+            "dateDue": null
+          }
+        ]
+      },
+      "metadata": {
+        "title": "Tasks",
+        "description": "Contains registered tasks.",
+        "properties": {
+          "id": {
+            "title": "Identifier",
+            "description": "Identifies a task.",
+            "constraints": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            }
+          },
+          "title": {
+            "title": "Task title",
+            "description": "Names the task.",
+            "constraints": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "description": {
+            "title": "Task description",
+            "description": "Provides details about the task.",
+            "constraints": {
+              "type": "string"
+            }
+          },
+          "completed": {
+            "title": "Completion status",
+            "description": "Indicates whether the task is completed.",
+            "constraints": {
+              "type": "boolean"
+            }
+          },
+          "dateDue": {
+            "title": "Due date",
+            "description": "Indicates when the task is due, if scheduled.",
+            "constraints": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            }
+          }
+        }
+      }
+    },
+    "item": {
+      "type": "application/json",
+      "data": {
+        "id": "101",
+        "title": "Buy Milk",
+        "description": "Purchase two litres of milk",
+        "completed": false,
+        "dateDue": "2027-01-10"
+      },
+      "metadata": {
+        "title": "Task",
+        "description": "Represents a unit of work.",
+        "properties": {
+          "id": {
+            "title": "Identifier",
+            "description": "Identifies a task.",
+            "constraints": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            }
+          },
+          "title": {
+            "title": "Task title",
+            "description": "Names the task.",
+            "constraints": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "description": {
+            "title": "Task description",
+            "description": "Provides details about the task.",
+            "constraints": {
+              "type": "string"
+            }
+          },
+          "completed": {
+            "title": "Completion status",
+            "description": "Indicates whether the task is completed.",
+            "constraints": {
+              "type": "boolean"
+            }
+          },
+          "dateDue": {
+            "title": "Due date",
+            "description": "Indicates when the task is due, if scheduled.",
+            "constraints": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            }
+          }
+        }
+      }
+    }
+  },
+  "S3A1": {
+    "root": {
+      "type": "application/json",
+      "data": {},
+      "metadata": {
+        "title": "Task management",
+        "description": "Provides access to task management."
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "description": "Use this safe affordance to retrieve registered tasks."
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks",
+          "title": "Create task",
+          "description": "Use this unsafe affordance to register a new task."
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks",
+          "title": "Filter tasks",
+          "description": "Use this safe affordance to retrieve matching tasks."
+        }
+      ]
+    },
+    "collection": {
+      "type": "application/json",
+      "data": {
+        "tasks": [
+          {
+            "id": "101",
+            "title": "Buy Milk",
+            "description": "Purchase two litres of milk",
+            "completed": false,
+            "dateDue": "2027-01-10"
+          },
+          {
+            "id": "102",
+            "title": "Return books",
+            "description": "Return library books",
+            "completed": true,
+            "dateDue": "2027-01-08"
+          },
+          {
+            "id": "103",
+            "title": "Water plants",
+            "description": "Water office plants",
+            "completed": false,
+            "dateDue": null
+          },
+          {
+            "id": "104",
+            "title": "Pay invoice",
+            "description": "Pay office invoice",
+            "completed": false,
+            "dateDue": "2027-01-09"
+          },
+          {
+            "id": "105",
+            "title": "File receipts",
+            "description": "File office receipts",
+            "completed": true,
+            "dateDue": null
+          }
+        ]
+      },
+      "metadata": {
+        "title": "Tasks",
+        "description": "Contains registered tasks.",
+        "properties": {
+          "id": {
+            "title": "Identifier",
+            "description": "Identifies a task.",
+            "constraints": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            }
+          },
+          "title": {
+            "title": "Task title",
+            "description": "Names the task.",
+            "constraints": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "description": {
+            "title": "Task description",
+            "description": "Provides details about the task.",
+            "constraints": {
+              "type": "string"
+            }
+          },
+          "completed": {
+            "title": "Completion status",
+            "description": "Indicates whether the task is completed.",
+            "constraints": {
+              "type": "boolean"
+            }
+          },
+          "dateDue": {
+            "title": "Due date",
+            "description": "Indicates when the task is due, if scheduled.",
+            "constraints": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            }
+          }
+        }
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "description": "Use this safe affordance to retrieve registered tasks."
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks",
+          "title": "Create task",
+          "description": "Use this unsafe affordance to register a new task."
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks",
+          "title": "Filter tasks",
+          "description": "Use this safe affordance to retrieve matching tasks."
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task."
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/102",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task."
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/103",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task."
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/104",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task."
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/105",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task."
+        }
+      ]
+    },
+    "item": {
+      "type": "application/json",
+      "data": {
+        "id": "101",
+        "title": "Buy Milk",
+        "description": "Purchase two litres of milk",
+        "completed": false,
+        "dateDue": "2027-01-10"
+      },
+      "metadata": {
+        "title": "Task",
+        "description": "Represents a unit of work.",
+        "properties": {
+          "id": {
+            "title": "Identifier",
+            "description": "Identifies a task.",
+            "constraints": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            }
+          },
+          "title": {
+            "title": "Task title",
+            "description": "Names the task.",
+            "constraints": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "description": {
+            "title": "Task description",
+            "description": "Provides details about the task.",
+            "constraints": {
+              "type": "string"
+            }
+          },
+          "completed": {
+            "title": "Completion status",
+            "description": "Indicates whether the task is completed.",
+            "constraints": {
+              "type": "boolean"
+            }
+          },
+          "dateDue": {
+            "title": "Due date",
+            "description": "Indicates when the task is due, if scheduled.",
+            "constraints": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            }
+          }
+        }
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "description": "Use this safe affordance to retrieve registered tasks."
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task."
+        },
+        {
+          "rel": "updateTask",
+          "href": "/tasks/101",
+          "title": "Update task",
+          "description": "Use this unsafe affordance to change task details."
+        },
+        {
+          "rel": "deleteTask",
+          "href": "/tasks/101",
+          "title": "Delete task",
+          "description": "Use this unsafe affordance to remove a task."
+        },
+        {
+          "rel": "markCompleted",
+          "href": "/tasks/101/markCompleted",
+          "title": "Mark completed",
+          "description": "Use this unsafe affordance to mark a task as completed."
+        },
+        {
+          "rel": "markIncomplete",
+          "href": "/tasks/101/markIncomplete",
+          "title": "Mark incomplete",
+          "description": "Use this unsafe affordance to mark a task as incomplete."
+        },
+        {
+          "rel": "updateDateDue",
+          "href": "/tasks/101/updateDateDue",
+          "title": "Update due date",
+          "description": "Use this unsafe affordance to change the scheduled completion date."
+        }
+      ]
+    }
+  },
+  "S3A2": {
+    "root": {
+      "type": "application/json",
+      "data": {},
+      "metadata": {
+        "title": "Task management",
+        "description": "Provides access to task management."
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "description": "Use this safe affordance to retrieve registered tasks.",
+          "method": "GET"
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks",
+          "title": "Create task",
+          "description": "Use this unsafe affordance to register a new task.",
+          "method": "POST"
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks",
+          "title": "Filter tasks",
+          "description": "Use this safe affordance to retrieve matching tasks.",
+          "method": "GET"
+        }
+      ]
+    },
+    "collection": {
+      "type": "application/json",
+      "data": {
+        "tasks": [
+          {
+            "id": "101",
+            "title": "Buy Milk",
+            "description": "Purchase two litres of milk",
+            "completed": false,
+            "dateDue": "2027-01-10"
+          },
+          {
+            "id": "102",
+            "title": "Return books",
+            "description": "Return library books",
+            "completed": true,
+            "dateDue": "2027-01-08"
+          },
+          {
+            "id": "103",
+            "title": "Water plants",
+            "description": "Water office plants",
+            "completed": false,
+            "dateDue": null
+          },
+          {
+            "id": "104",
+            "title": "Pay invoice",
+            "description": "Pay office invoice",
+            "completed": false,
+            "dateDue": "2027-01-09"
+          },
+          {
+            "id": "105",
+            "title": "File receipts",
+            "description": "File office receipts",
+            "completed": true,
+            "dateDue": null
+          }
+        ]
+      },
+      "metadata": {
+        "title": "Tasks",
+        "description": "Contains registered tasks.",
+        "properties": {
+          "id": {
+            "title": "Identifier",
+            "description": "Identifies a task.",
+            "constraints": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            }
+          },
+          "title": {
+            "title": "Task title",
+            "description": "Names the task.",
+            "constraints": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "description": {
+            "title": "Task description",
+            "description": "Provides details about the task.",
+            "constraints": {
+              "type": "string"
+            }
+          },
+          "completed": {
+            "title": "Completion status",
+            "description": "Indicates whether the task is completed.",
+            "constraints": {
+              "type": "boolean"
+            }
+          },
+          "dateDue": {
+            "title": "Due date",
+            "description": "Indicates when the task is due, if scheduled.",
+            "constraints": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            }
+          }
+        }
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "description": "Use this safe affordance to retrieve registered tasks.",
+          "method": "GET"
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks",
+          "title": "Create task",
+          "description": "Use this unsafe affordance to register a new task.",
+          "method": "POST"
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks",
+          "title": "Filter tasks",
+          "description": "Use this safe affordance to retrieve matching tasks.",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/102",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/103",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/104",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/105",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET"
+        }
+      ]
+    },
+    "item": {
+      "type": "application/json",
+      "data": {
+        "id": "101",
+        "title": "Buy Milk",
+        "description": "Purchase two litres of milk",
+        "completed": false,
+        "dateDue": "2027-01-10"
+      },
+      "metadata": {
+        "title": "Task",
+        "description": "Represents a unit of work.",
+        "properties": {
+          "id": {
+            "title": "Identifier",
+            "description": "Identifies a task.",
+            "constraints": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            }
+          },
+          "title": {
+            "title": "Task title",
+            "description": "Names the task.",
+            "constraints": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "description": {
+            "title": "Task description",
+            "description": "Provides details about the task.",
+            "constraints": {
+              "type": "string"
+            }
+          },
+          "completed": {
+            "title": "Completion status",
+            "description": "Indicates whether the task is completed.",
+            "constraints": {
+              "type": "boolean"
+            }
+          },
+          "dateDue": {
+            "title": "Due date",
+            "description": "Indicates when the task is due, if scheduled.",
+            "constraints": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            }
+          }
+        }
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "description": "Use this safe affordance to retrieve registered tasks.",
+          "method": "GET"
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET"
+        },
+        {
+          "rel": "updateTask",
+          "href": "/tasks/101",
+          "title": "Update task",
+          "description": "Use this unsafe affordance to change task details.",
+          "method": "PATCH"
+        },
+        {
+          "rel": "deleteTask",
+          "href": "/tasks/101",
+          "title": "Delete task",
+          "description": "Use this unsafe affordance to remove a task.",
+          "method": "DELETE"
+        },
+        {
+          "rel": "markCompleted",
+          "href": "/tasks/101/markCompleted",
+          "title": "Mark completed",
+          "description": "Use this unsafe affordance to mark a task as completed.",
+          "method": "POST"
+        },
+        {
+          "rel": "markIncomplete",
+          "href": "/tasks/101/markIncomplete",
+          "title": "Mark incomplete",
+          "description": "Use this unsafe affordance to mark a task as incomplete.",
+          "method": "POST"
+        },
+        {
+          "rel": "updateDateDue",
+          "href": "/tasks/101/updateDateDue",
+          "title": "Update due date",
+          "description": "Use this unsafe affordance to change the scheduled completion date.",
+          "method": "POST"
+        }
+      ]
+    }
+  },
+  "S3A3": {
+    "root": {
+      "type": "application/json",
+      "data": {},
+      "metadata": {
+        "title": "Task management",
+        "description": "Provides access to task management."
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "description": "Use this safe affordance to retrieve registered tasks.",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks",
+          "title": "Create task",
+          "description": "Use this unsafe affordance to register a new task.",
+          "method": "POST",
+          "inputs": [
+            {
+              "name": "title",
+              "in": "body",
+              "title": "Task title",
+              "description": "Names the task.",
+              "constraints": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "required": true
+              }
+            },
+            {
+              "name": "description",
+              "in": "body",
+              "title": "Task description",
+              "description": "Provides details about the task.",
+              "constraints": {
+                "type": "string",
+                "required": false
+              }
+            },
+            {
+              "name": "completed",
+              "in": "body",
+              "title": "Completion status",
+              "description": "Indicates whether the task is completed.",
+              "constraints": {
+                "type": "boolean",
+                "required": false
+              }
+            },
+            {
+              "name": "dateDue",
+              "in": "body",
+              "title": "Due date",
+              "description": "Indicates when the task is due, if scheduled.",
+              "constraints": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date",
+                "required": false
+              }
+            }
+          ],
+          "mediaType": "application/json"
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks",
+          "title": "Filter tasks",
+          "description": "Use this safe affordance to retrieve matching tasks.",
+          "method": "GET",
+          "inputs": [
+            {
+              "name": "title",
+              "in": "query",
+              "title": "Task title",
+              "description": "Names the task.",
+              "constraints": {
+                "type": "string",
+                "required": false
+              }
+            },
+            {
+              "name": "completed",
+              "in": "query",
+              "title": "Completion status",
+              "description": "Indicates whether the task is completed.",
+              "constraints": {
+                "type": "string",
+                "enum": [
+                  "true",
+                  "false"
+                ],
+                "required": false
+              }
+            },
+            {
+              "name": "dueBefore",
+              "in": "query",
+              "title": "Due before",
+              "description": "Selects tasks due strictly before the supplied date.",
+              "constraints": {
+                "type": "string",
+                "format": "date",
+                "required": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "collection": {
+      "type": "application/json",
+      "data": {
+        "tasks": [
+          {
+            "id": "101",
+            "title": "Buy Milk",
+            "description": "Purchase two litres of milk",
+            "completed": false,
+            "dateDue": "2027-01-10"
+          },
+          {
+            "id": "102",
+            "title": "Return books",
+            "description": "Return library books",
+            "completed": true,
+            "dateDue": "2027-01-08"
+          },
+          {
+            "id": "103",
+            "title": "Water plants",
+            "description": "Water office plants",
+            "completed": false,
+            "dateDue": null
+          },
+          {
+            "id": "104",
+            "title": "Pay invoice",
+            "description": "Pay office invoice",
+            "completed": false,
+            "dateDue": "2027-01-09"
+          },
+          {
+            "id": "105",
+            "title": "File receipts",
+            "description": "File office receipts",
+            "completed": true,
+            "dateDue": null
+          }
+        ]
+      },
+      "metadata": {
+        "title": "Tasks",
+        "description": "Contains registered tasks.",
+        "properties": {
+          "id": {
+            "title": "Identifier",
+            "description": "Identifies a task.",
+            "constraints": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            }
+          },
+          "title": {
+            "title": "Task title",
+            "description": "Names the task.",
+            "constraints": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "description": {
+            "title": "Task description",
+            "description": "Provides details about the task.",
+            "constraints": {
+              "type": "string"
+            }
+          },
+          "completed": {
+            "title": "Completion status",
+            "description": "Indicates whether the task is completed.",
+            "constraints": {
+              "type": "boolean"
+            }
+          },
+          "dateDue": {
+            "title": "Due date",
+            "description": "Indicates when the task is due, if scheduled.",
+            "constraints": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            }
+          }
+        }
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "description": "Use this safe affordance to retrieve registered tasks.",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "createTask",
+          "href": "/tasks",
+          "title": "Create task",
+          "description": "Use this unsafe affordance to register a new task.",
+          "method": "POST",
+          "inputs": [
+            {
+              "name": "title",
+              "in": "body",
+              "title": "Task title",
+              "description": "Names the task.",
+              "constraints": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "required": true
+              }
+            },
+            {
+              "name": "description",
+              "in": "body",
+              "title": "Task description",
+              "description": "Provides details about the task.",
+              "constraints": {
+                "type": "string",
+                "required": false
+              }
+            },
+            {
+              "name": "completed",
+              "in": "body",
+              "title": "Completion status",
+              "description": "Indicates whether the task is completed.",
+              "constraints": {
+                "type": "boolean",
+                "required": false
+              }
+            },
+            {
+              "name": "dateDue",
+              "in": "body",
+              "title": "Due date",
+              "description": "Indicates when the task is due, if scheduled.",
+              "constraints": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date",
+                "required": false
+              }
+            }
+          ],
+          "mediaType": "application/json"
+        },
+        {
+          "rel": "filterTasks",
+          "href": "/tasks",
+          "title": "Filter tasks",
+          "description": "Use this safe affordance to retrieve matching tasks.",
+          "method": "GET",
+          "inputs": [
+            {
+              "name": "title",
+              "in": "query",
+              "title": "Task title",
+              "description": "Names the task.",
+              "constraints": {
+                "type": "string",
+                "required": false
+              }
+            },
+            {
+              "name": "completed",
+              "in": "query",
+              "title": "Completion status",
+              "description": "Indicates whether the task is completed.",
+              "constraints": {
+                "type": "string",
+                "enum": [
+                  "true",
+                  "false"
+                ],
+                "required": false
+              }
+            },
+            {
+              "name": "dueBefore",
+              "in": "query",
+              "title": "Due before",
+              "description": "Selects tasks due strictly before the supplied date.",
+              "constraints": {
+                "type": "string",
+                "format": "date",
+                "required": false
+              }
+            }
+          ]
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/102",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/103",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/104",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/105",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET",
+          "inputs": []
+        }
+      ]
+    },
+    "item": {
+      "type": "application/json",
+      "data": {
+        "id": "101",
+        "title": "Buy Milk",
+        "description": "Purchase two litres of milk",
+        "completed": false,
+        "dateDue": "2027-01-10"
+      },
+      "metadata": {
+        "title": "Task",
+        "description": "Represents a unit of work.",
+        "properties": {
+          "id": {
+            "title": "Identifier",
+            "description": "Identifies a task.",
+            "constraints": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            }
+          },
+          "title": {
+            "title": "Task title",
+            "description": "Names the task.",
+            "constraints": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "description": {
+            "title": "Task description",
+            "description": "Provides details about the task.",
+            "constraints": {
+              "type": "string"
+            }
+          },
+          "completed": {
+            "title": "Completion status",
+            "description": "Indicates whether the task is completed.",
+            "constraints": {
+              "type": "boolean"
+            }
+          },
+          "dateDue": {
+            "title": "Due date",
+            "description": "Indicates when the task is due, if scheduled.",
+            "constraints": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            }
+          }
+        }
+      },
+      "affordances": [
+        {
+          "rel": "listTasks",
+          "href": "/tasks",
+          "title": "List tasks",
+          "description": "Use this safe affordance to retrieve registered tasks.",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "readTask",
+          "href": "/tasks/101",
+          "title": "Read task",
+          "description": "Use this safe affordance to retrieve a task.",
+          "method": "GET",
+          "inputs": []
+        },
+        {
+          "rel": "updateTask",
+          "href": "/tasks/101",
+          "title": "Update task",
+          "description": "Use this unsafe affordance to change task details.",
+          "method": "PATCH",
+          "inputs": [
+            {
+              "name": "title",
+              "in": "body",
+              "title": "Task title",
+              "description": "Names the task.",
+              "constraints": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "required": false
+              }
+            },
+            {
+              "name": "description",
+              "in": "body",
+              "title": "Task description",
+              "description": "Provides details about the task.",
+              "constraints": {
+                "type": "string",
+                "required": false
+              }
+            },
+            {
+              "name": "completed",
+              "in": "body",
+              "title": "Completion status",
+              "description": "Indicates whether the task is completed.",
+              "constraints": {
+                "type": "boolean",
+                "required": false
+              }
+            },
+            {
+              "name": "dateDue",
+              "in": "body",
+              "title": "Due date",
+              "description": "Indicates when the task is due, if scheduled.",
+              "constraints": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date",
+                "required": false
+              }
+            }
+          ],
+          "mediaType": "application/json",
+          "bodyConstraints": {
+            "minProperties": 1
+          }
+        },
+        {
+          "rel": "deleteTask",
+          "href": "/tasks/101",
+          "title": "Delete task",
+          "description": "Use this unsafe affordance to remove a task.",
+          "method": "DELETE",
+          "inputs": []
+        },
+        {
+          "rel": "markCompleted",
+          "href": "/tasks/101/markCompleted",
+          "title": "Mark completed",
+          "description": "Use this unsafe affordance to mark a task as completed.",
+          "method": "POST",
+          "inputs": []
+        },
+        {
+          "rel": "markIncomplete",
+          "href": "/tasks/101/markIncomplete",
+          "title": "Mark incomplete",
+          "description": "Use this unsafe affordance to mark a task as incomplete.",
+          "method": "POST",
+          "inputs": []
+        },
+        {
+          "rel": "updateDateDue",
+          "href": "/tasks/101/updateDateDue",
+          "title": "Update due date",
+          "description": "Use this unsafe affordance to change the scheduled completion date.",
+          "method": "POST",
+          "inputs": [
+            {
+              "name": "dateDue",
+              "in": "body",
+              "title": "Due date",
+              "description": "Indicates when the task is due, if scheduled.",
+              "constraints": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date",
+                "required": true
+              }
+            }
+          ],
+          "mediaType": "application/json"
+        }
+      ]
+    }
+  }
+}

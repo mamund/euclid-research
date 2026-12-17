@@ -12,7 +12,7 @@
     "model": {
       "provider": "ollama",
       "endpoint": "https://ollama.com",
-      "name": "gpt-oss:120b",
+      "name": "glm-5.3",
       "options": {
         "temperature": 0,
         "seed": 42,

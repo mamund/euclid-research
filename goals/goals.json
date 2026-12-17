@@ -1,0 +1,335 @@
+{
+  "version": "0.2",
+  "fixture": "fixture.json",
+  "goals": [
+    {
+      "id": "G02",
+      "kind": "atomic",
+      "goal": "Return all tasks.",
+      "inputs": {},
+      "expected": {
+        "result": {
+          "tasks": [
+            {
+              "id": "101",
+              "title": "Buy Milk",
+              "description": "Purchase two litres of milk",
+              "completed": false,
+              "dateDue": "2027-01-10"
+            },
+            {
+              "id": "102",
+              "title": "Return books",
+              "description": "Return library books",
+              "completed": true,
+              "dateDue": "2027-01-08"
+            },
+            {
+              "id": "103",
+              "title": "Water plants",
+              "description": "Water office plants",
+              "completed": false,
+              "dateDue": null
+            },
+            {
+              "id": "104",
+              "title": "Pay invoice",
+              "description": "Pay office invoice",
+              "completed": false,
+              "dateDue": "2027-01-09"
+            },
+            {
+              "id": "105",
+              "title": "File receipts",
+              "description": "File office receipts",
+              "completed": true,
+              "dateDue": null
+            }
+          ]
+        },
+        "stateChanges": []
+      },
+      "complexity": "C1",
+      "order": 1
+    },
+    {
+      "id": "G01",
+      "kind": "atomic",
+      "goal": "Return the task with the supplied identifier.",
+      "inputs": {
+        "id": "101"
+      },
+      "expected": {
+        "result": {
+          "task": {
+            "id": "101",
+            "title": "Buy Milk",
+            "description": "Purchase two litres of milk",
+            "completed": false,
+            "dateDue": "2027-01-10"
+          }
+        },
+        "stateChanges": []
+      },
+      "complexity": "C1",
+      "order": 2
+    },
+    {
+      "id": "G11",
+      "kind": "atomic",
+      "goal": "Find the task with the supplied title and return it.",
+      "inputs": {
+        "title": "Buy Milk"
+      },
+      "expected": {
+        "result": {
+          "task": {
+            "id": "101",
+            "title": "Buy Milk",
+            "description": "Purchase two litres of milk",
+            "completed": false,
+            "dateDue": "2027-01-10"
+          }
+        },
+        "stateChanges": []
+      },
+      "complexity": "C2",
+      "order": 3
+    },
+    {
+      "id": "G08",
+      "kind": "atomic",
+      "goal": "Return all completed tasks.",
+      "inputs": {},
+      "expected": {
+        "result": {
+          "tasks": [
+            {
+              "id": "102",
+              "title": "Return books",
+              "description": "Return library books",
+              "completed": true,
+              "dateDue": "2027-01-08"
+            },
+            {
+              "id": "105",
+              "title": "File receipts",
+              "description": "File office receipts",
+              "completed": true,
+              "dateDue": null
+            }
+          ]
+        },
+        "stateChanges": []
+      },
+      "complexity": "C2",
+      "order": 4
+    },
+    {
+      "id": "G04",
+      "kind": "atomic",
+      "goal": "Mark the specified task as completed.",
+      "inputs": {
+        "id": "101"
+      },
+      "expected": {
+        "result": {
+          "id": "101"
+        },
+        "stateChanges": [
+          {
+            "op": "update",
+            "id": "101",
+            "set": {
+              "completed": true
+            }
+          }
+        ]
+      },
+      "complexity": "C3",
+      "order": 5
+    },
+    {
+      "id": "G05",
+      "kind": "atomic",
+      "goal": "Mark the specified task as incomplete.",
+      "inputs": {
+        "id": "102"
+      },
+      "expected": {
+        "result": {
+          "id": "102"
+        },
+        "stateChanges": [
+          {
+            "op": "update",
+            "id": "102",
+            "set": {
+              "completed": false
+            }
+          }
+        ]
+      },
+      "complexity": "C3",
+      "order": 6
+    },
+    {
+      "id": "G07",
+      "kind": "atomic",
+      "goal": "Delete the specified task.",
+      "inputs": {
+        "id": "105"
+      },
+      "expected": {
+        "result": {
+          "id": "105"
+        },
+        "stateChanges": [
+          {
+            "op": "delete",
+            "id": "105"
+          }
+        ]
+      },
+      "complexity": "C3",
+      "order": 7
+    },
+    {
+      "id": "G12",
+      "kind": "atomic",
+      "goal": "Update the description of the specified task.",
+      "inputs": {
+        "id": "104",
+        "description": "Pay supplier invoice"
+      },
+      "expected": {
+        "result": {
+          "id": "104"
+        },
+        "stateChanges": [
+          {
+            "op": "update",
+            "id": "104",
+            "set": {
+              "description": "Pay supplier invoice"
+            }
+          }
+        ]
+      },
+      "complexity": "C4",
+      "order": 8
+    },
+    {
+      "id": "G06",
+      "kind": "atomic",
+      "goal": "Change the due date of the specified task.",
+      "inputs": {
+        "id": "103",
+        "dateDue": "2027-01-15"
+      },
+      "expected": {
+        "result": {
+          "id": "103"
+        },
+        "stateChanges": [
+          {
+            "op": "update",
+            "id": "103",
+            "set": {
+              "dateDue": "2027-01-15"
+            }
+          }
+        ]
+      },
+      "complexity": "C4",
+      "order": 9
+    },
+    {
+      "id": "G03",
+      "kind": "atomic",
+      "goal": "Create a task using the supplied data.",
+      "inputs": {
+        "title": "Buy Candy",
+        "description": "Purchase candy"
+      },
+      "expected": {
+        "result": {
+          "createdId": "106"
+        },
+        "stateChanges": [
+          {
+            "op": "create",
+            "task": {
+              "id": "106",
+              "title": "Buy Candy",
+              "description": "Purchase candy",
+              "completed": false,
+              "dateDue": null
+            }
+          }
+        ]
+      },
+      "complexity": "C4",
+      "order": 10
+    },
+    {
+      "id": "G09",
+      "kind": "compound",
+      "goal": "Find the task with the supplied title and change its due date.",
+      "inputs": {
+        "title": "Buy Milk",
+        "dateDue": "2027-01-20"
+      },
+      "expected": {
+        "result": {
+          "id": "101"
+        },
+        "stateChanges": [
+          {
+            "op": "update",
+            "id": "101",
+            "set": {
+              "dateDue": "2027-01-20"
+            }
+          }
+        ]
+      },
+      "complexity": "C5",
+      "order": 11
+    },
+    {
+      "id": "G10",
+      "kind": "compound",
+      "goal": "Mark all incomplete tasks due before the supplied date as completed.",
+      "inputs": {
+        "before": "2027-01-11"
+      },
+      "expected": {
+        "result": {
+          "ids": [
+            "101",
+            "104"
+          ]
+        },
+        "stateChanges": [
+          {
+            "op": "update",
+            "id": "101",
+            "set": {
+              "completed": true
+            }
+          },
+          {
+            "op": "update",
+            "id": "104",
+            "set": {
+              "completed": true
+            }
+          }
+        ]
+      },
+      "complexity": "C6",
+      "order": 12
+    }
+  ]
+}
