@@ -21,3 +21,6 @@ Thumbs.db
 *.gguf
 *.safetensors
 *~
+
+# Working evidence collections
+/review/

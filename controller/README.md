@@ -46,3 +46,22 @@ Run `npm test` for regression and scripted controller tests. Scripted models
 exercise all twelve goals twice, without contacting an inference provider.
 They verify integration, not autonomous discovery. The separate curl reference
 consumer remains the affordance sufficiency check.
+
+## Collect evidence for review
+
+Add `--collect DIR` to copy finalized JSONL evidence into a working directory:
+
+```bash
+npm run experiment -- experiments/reference/G01.json --progress --collect ./review/s3a3
+```
+
+The directory is created automatically. Filenames contain goal (or pilot ID),
+treatment (or pilot condition), model and full run UUID. Unsafe filename
+characters are replaced with underscores. Existing files are never overwritten.
+The canonical evidence remains unchanged; the CLI summary adds `collectedPath`.
+Failed and incomplete runs with finalized evidence are collected too. Errors
+before evidence creation cannot be collected. A copy failure reports
+`collectionError` and exits nonzero without changing the evaluation or canonical
+record. Collection is optional and occurs after the evidence recorder closes.
+The default `review/` directory is ignored by Git; other destinations may need
+local ignore rules. Review evidence for sensitive content before sharing.

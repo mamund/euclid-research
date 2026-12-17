@@ -11,7 +11,10 @@
  * Runtime: Node.js 22+ (ES modules).
  */
 
-import { readFile, mkdir } from 'node:fs/promises';
+import { readFile, mkdir, copyFile } from 'node:fs/promises';
+import { constants } from 'node:fs';
+import { join } from 'node:path';
+import { parseArgs } from 'node:util';
 import { createHash, randomUUID } from 'node:crypto';
 import { once } from 'node:events';
 import { pathToFileURL } from 'node:url';
@@ -29,7 +32,7 @@ const hash = value => createHash('sha256').update(value).digest('hex');
 const fixtureUrl = new URL('../apis/tasks-siren/fixtures/baseline.json', import.meta.url);
 const expectedFixture = '7501adce3505d0f4e90fc8b93b7a66027f1852c0dedc208f9ee50b3a43bbe7dd';
 
-export async function experiment(manifest, { modelFactory = createModel, evidenceDir = 'evidence/local/development', progress = false } = {}) {
+export async function experiment(manifest, { modelFactory = createModel, evidenceDir = 'evidence/local/development', progress = false, collectDir } = {}) {
     // Validate the pilot manifest before creating the run evidence.
     const config = manifest.harness;
     validateConfig(config);
@@ -157,18 +160,37 @@ export async function experiment(manifest, { modelFactory = createModel, evidenc
             await recorder.close();
         }
     }
+    // Collection is a post-run export; canonical evidence is already closed.
+    if (collectDir !== undefined) {
+        try {
+            const safe = value => String(value).replace(/[^a-zA-Z0-9._-]/g, '_');
+            const name = [manifest.goalId ?? manifest.id,
+                manifest.environment.treatment ?? manifest.environment.condition,
+                config.model.name, id].map(safe).join('-') + '.jsonl';
+            await mkdir(collectDir, { recursive: true });
+            const collectedPath = join(collectDir, name);
+            await copyFile(path, collectedPath, constants.COPYFILE_EXCL);
+            summary = { ...summary, collectedPath };
+        } catch (error) {
+            summary = { ...summary, collectionError: error.message };
+        }
+    }
     return summary;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
     try {
-        const args = process.argv.slice(2);
-        const paths = args.filter(a => a !== '--progress');
-        if (paths.length !== 1 || paths[0].startsWith('-'))
-            throw Error('Usage: npm run experiment -- experiments/EXP-001.json [--progress]');
-        const result = await experiment(JSON.parse(await readFile(paths[0], 'utf8')), { progress: args.includes('--progress') });
+        const { values, positionals } = parseArgs({
+            options: { progress: { type: 'boolean' }, collect: { type: 'string' } },
+            allowPositionals: true
+        });
+        if (positionals.length !== 1 || values.collect === '')
+            throw Error('Usage: npm run experiment -- experiments/EXP-001.json [--progress] [--collect DIR]');
+        const result = await experiment(JSON.parse(await readFile(positionals[0], 'utf8')), {
+            progress: values.progress, collectDir: values.collect
+        });
         console.log(JSON.stringify(result, null, 2));
-        if (result.validity === 'incomplete')
+        if (result.validity === 'incomplete' || result.collectionError)
             process.exitCode = 1;
     }
     catch (e) {

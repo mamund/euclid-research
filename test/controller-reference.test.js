@@ -8,7 +8,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, mkdtemp, rm } from 'node:fs/promises';
+import { readFile, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createServer } from 'node:net';
@@ -54,7 +54,10 @@ for (const goal of goals) {
         };
         try {
             for (let repetition = 0; repetition < 2; repetition++) {
-                const result = await experiment(manifest, { modelFactory, evidenceDir: dir });
+                const collectDir = join(dir, 'review');
+                const result = await experiment(manifest, { modelFactory, evidenceDir: dir, collectDir });
+                assert.ok(result.collectedPath.startsWith(join(collectDir, `${goal.id}-S3A3-glm-5.3-`)));
+                assert.deepEqual(await readFile(result.collectedPath), await readFile(result.path));
                 assert.equal(result.evaluation, 'success');
                 assert.equal(result.reason, 'agent-stop');
                 assert.equal(result.validity, 'development-only');
@@ -62,6 +65,20 @@ for (const goal of goals) {
                 assert.deepEqual(events.find(e => e.type === 'environment.verified').data.before, before);
                 assert.equal(events.find(e => e.type === 'evaluation.completed').data.stateMatches, true);
                 assert.equal(events.at(-1).type, 'run.completed');
+            }
+            if (goal.id === 'G01') {
+                const incomplete = await experiment(manifest, { evidenceDir: dir,
+                    collectDir: join(dir, 'review'), modelFactory: () => { throw Error('test failure'); } });
+                assert.equal(incomplete.validity, 'incomplete');
+                assert.deepEqual(await readFile(incomplete.collectedPath), await readFile(incomplete.path));
+                const blocked = join(dir, 'blocked');
+                await writeFile(blocked, 'not a directory');
+                const result = await experiment(manifest, { modelFactory, evidenceDir: dir, collectDir: blocked });
+                assert.equal(result.evaluation, 'success');
+                assert.ok(result.collectionError);
+                assert.ok((await readFile(result.path)).length);
+                const ordinary = await experiment(manifest, { modelFactory, evidenceDir: dir });
+                assert.equal(ordinary.collectedPath, undefined);
             }
             await assert.rejects(experiment({ ...manifest, harness: { ...manifest.harness, goal: 'Wrong' } }), /mismatch/);
         } finally { await rm(dir, { recursive: true, force: true }); }
