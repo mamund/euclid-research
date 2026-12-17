@@ -5,8 +5,8 @@
 *Empirical research into autonomous API consumption.*
 
 **Project plan and research notes**  
-Version: 0.4 (implementation planning draft)  
-Date: 2026-12-10
+Version: 0.5 (methodology update)  
+Date: 2026-12-17
 
 ## 1. Purpose
 
@@ -19,8 +19,8 @@ The practical objective is to help API designers build interfaces that agents ca
 ## 2. Project commitments
 
 - Maintain a standalone GitHub repository and independent architecture. No dependencies on GRAIL, TRAM, or previous experimental platforms.
-- Use genuinely open-source language models for formal baseline research, not merely downloadable weights. Verify eligibility and licensing before formal selection. Existing local models may be used for harness development; label that evidence separately.
-- Run experiments locally, using programmatic model interaction rather than interactive chat sessions.
+- Use remotely hosted models without licensing restrictions; prefer explicitly version-identified releases. See [model provenance policy](research/model-provenance.md).
+- Run the experimental apparatus locally with remote programmatic inference rather than interactive chat sessions.
 - Use a generic, model-independent and domain-independent harness. Keep API interpretation and action selection in the model.
 - Preserve immutable, verifiable starting conditions and strict isolation between runs.
 - Establish controls and independent outcome verification.
@@ -35,7 +35,7 @@ A fresh inference context eliminates prior session history, but cannot eliminate
 
 Non-chat execution does not mean eliminating model conditioning. The goal, generic action schema, and execution protocol must be supplied to the model in a reproducible form. Any model-specific serialization or chat template used internally must be recorded.
 
-The study concerns local language models operating through a controlled harness. Findings cannot automatically be generalized to the ChatGPT application or other commercial agent products.
+The study concerns remotely hosted language models operating through a controlled harness. Findings cannot automatically be generalized to the ChatGPT application or other commercial agent products.
 
 ## 4. Research questions and provisional hypotheses
 
@@ -53,7 +53,7 @@ These hypotheses remain provisional until the research charter and experimental 
 ```mermaid
 flowchart TD
     S[Versioned experiment specification] --> R[Generic run controller]
-    R <--> M[Replaceable model adapter and local model]
+    R <--> M[Replaceable model adapter and remote model]
     R <--> H[Generic HTTP executor]
     H <--> A[Controlled API environment]
     B[Baseline fixture and reset adapter] --> A
@@ -70,7 +70,7 @@ flowchart TD
 |---|---|
 | Experiment specification | Declare goal, entry point, inputs, prompt, treatment, model/provider/settings, baseline and limits |
 | Run controller | Manage lifecycle, enforce limits, dispatch actions and terminate runs |
-| Model adapter | Serialize inputs, invoke local inference, decode structured decisions |
+| Model adapter | Serialize inputs, invoke remote inference, decode structured decisions |
 | Context manager | Maintain within-run observations and isolate successive runs |
 | HTTP executor | Execute generic requests and return status, headers, body and timing |
 | Environment adapter | Restore and verify API fixtures; isolate domain-specific setup |
@@ -81,11 +81,11 @@ The core harness must not embed resource names, URI conventions, hypermedia pars
 
 ### Model selection
 
-Use the existing Qwen installation through Ollama for development. OLMo is the intended formal baseline candidate, pending installation and eligibility verification. Model and inference provider are independently configurable; record exact revisions, quantization, effective prompt/template and settings. No model has been verified for formal research. Assess model weights, inference and training code, training data information, methodology, licenses, local hardware requirements, and structured-output capability. Use the Open Source AI Definition as a starting point and document any gaps against the project's stricter transparency requirements.
+Ollama Cloud is the initial provider. Select models according to the model provenance policy; formal model selection remains pending. Local inference and artifact-controlled replication are future research.
 
 ### Initial implementation decisions
 
-Use plain Node.js with ES modules and native HTTP fetch, targeting zero external npm dependencies. The initial model adapter uses the local Ollama HTTP API. Keep the inference provider, endpoint, model identifier and inference options configurable. The exact endpoint and prompt serialization must be validated against the installed model; record any template applied.
+Use plain Node.js with ES modules and native HTTP fetch, targeting zero external npm dependencies. The Ollama HTTP adapter supports local and remote inference; initial research uses remote inference. Keep the inference provider, endpoint, model identifier and inference options configurable. The exact endpoint and prompt serialization must be validated against the selected model; record any template applied.
 
 Use a versioned external plain-text prompt, explicit goal and entry URI, and separate JSON inputs. Inputs are task data, not API-specific operating instructions. Start with inline inputs; external fixtures can follow. The harness passes data without semantic mapping. The model selects generic HTTP request or stop actions; the exact schema is deferred to the next delivery. Enforce network boundaries and execution budgets, and retain complete within-run observations. Record raw model outputs and HTTP interactions in JSON Lines; keep independent Node.js evaluators outside the agent context.
 
@@ -93,13 +93,13 @@ Use a versioned external plain-text prompt, explicit goal and entry URI, and sep
 
 Each independent run must begin from a verified baseline:
 
-- Frozen model artifact and tokenizer, with checksums and inference configuration.
+- Recorded remote model identity and requested inference configuration; available artifact and tokenizer evidence and limitations.
 - Fresh model context; no retained conversation, agent memory, or cross-run retrieval.
 - Versioned initial conditioning, action schema, experiment manifest and resolved input data, with recorded hashes.
 - Restored API fixture, including relevant persistent state, clocks and generated identifiers where controllable.
 - Fresh HTTP session and credentials where applicable.
 - Fresh run-scoped harness state; evidence from earlier runs unavailable to the agent.
-- Recorded seeds, sampling settings, inference engine, hardware and software versions.
+- Recorded requested seeds, sampling settings and available inference engine, hardware and software versions.
 
 Proposed lifecycle: load manifest; restore baseline; verify configuration and fixture; initialize context; execute bounded interaction loop; independently evaluate; archive evidence; destroy run context. Abort or mark invalid any run whose baseline cannot be verified.
 
@@ -124,7 +124,7 @@ Later, compare conventional versus opaque URIs to examine reliance on learned co
 
 ## 8. Early win: minimal vertical slice
 
-Start development with Qwen, then repeat with a verified open-source model for formal baseline work. Use one controlled hypermedia API, one generic HTTP executor, one manifest format, one reset adapter and one independent evaluator. Add the plain-JSON control using the same underlying service.
+Historical development began with local Qwen and OLMo; remote development is now operational. Select remote models for formal baseline work. Use one controlled hypermedia API, one generic HTTP executor, one manifest format, one reset adapter and one independent evaluator. Add the plain-JSON control using the same underlying service.
 
 | Experiment | Goal | Evidence |
 |---|---|---|
@@ -138,7 +138,7 @@ Goal wording and fixtures will be finalized before implementation. Run a small f
 
 ### Initial acceptance criteria
 
-- [ ] Model runs locally and its open-source eligibility is verified.
+- [ ] Remote model execution and provenance classification are verified to the extent observable.
 - [ ] Harness contains no API-specific interpretation logic.
 - [ ] Runs require no interactive chat or human intervention.
 - [ ] Baseline is restored and verified before each run.
@@ -224,7 +224,7 @@ Training design is explicitly deferred. Candidate design qualities (discoverabil
 
 - Approve the research charter, scope and initial hypotheses.
 - Select the initial API and verify the feasibility of matched representation variants and fixture resets.
-- Verify model openness and local hardware suitability.
+- Select remote models and approve provenance and validity criteria.
 - Validate the agreed Node.js implementation and Ollama inference adapter.
 - Specify the generic action/observation protocol, baseline verification and independent evaluator.
 - Define pilot goals, limits, trial counts and acceptance criteria.
@@ -232,7 +232,7 @@ Training design is explicitly deferred. Candidate design qualities (discoverabil
 
 ## 14. Current status
 
-The EUCLID repository has been created and its scaffold reviewed. Implementation planning has resumed. Node.js, Ollama and Qwen for development are agreed; OLMo remains the intended formal baseline candidate. No executable harness, controlled API variant or experimental result has been established. Charter and protocol approval remain pending. Earlier informal ChatGPT/tunnel attempts motivated the work but do not constitute validated experimental evidence. All proposed architecture, filenames, model candidates, metrics and phase boundaries remain subject to charter review.
+The EUCLID repository has been created and its scaffold reviewed. Implementation planning has resumed. The Node.js harness, Tasks API and Ollama adapter are operational. A remote EXP-005 development run achieved independently verified success; formal trials remain pending. Charter and protocol approval remain pending. Earlier informal ChatGPT/tunnel attempts motivated the work but do not constitute validated experimental evidence. All proposed architecture, filenames, model candidates, metrics and phase boundaries remain subject to charter review.
 
 ### Incremental implementation deliveries
 

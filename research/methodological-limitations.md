@@ -1,15 +1,15 @@
 # Methodological limitations register
 
-2026-12-11 | Open issues; no fixes implemented in EUCLID-013.
+2026-12-17 | Updated for remote inference; historical observations retained.
 
 | Issue | Evidence or risk | Required mitigation |
 |---|---|---|
-| Model eligibility | Qwen development license does not meet formal open-source requirement | Verify license, training artifacts, checkpoint and inference implementation for OLMo or another qualifying model |
-| Between-run isolation | S1/S2 initial cache hits 186 of 200 tokens; runner fresh history does not imply fresh provider state | Define and test provider reset, record initial cache counters and reject isolation failures under predeclared rules |
+| Model provenance | Hosted release may have unverified artifact and runtime | Apply [model provenance policy](model-provenance.md); licensing is not an eligibility gate |
+| Between-run isolation | S1/S2 initial cache hits 186 of 200 tokens; runner fresh history does not imply fresh provider state | Assess available reset controls and cache counters; disclose unavailable evidence and apply predeclared isolation rules |
 | Context verification | Byte estimates and 128-token template allowance are unverified; earlier runs stopped at local guard | Validate exact rendered prompt/tokenizer and truncation behavior; preserve full history |
-| Provider conditioning | Native template/system recorded, exact rendered input not independently captured | Capture or reconstruct and verify effective conditioning; pin versions and model digest |
-| Timing | Cache, loading, CPU scheduling and thermal state vary | Standardize warm/cold policy and hardware; report inference and wall time separately |
-| Reproducibility | Temperature zero and seed 42 do not guarantee deterministic execution | Repeat and randomize order; record seeds, versions and hardware |
+| Provider conditioning | Native template/system recorded, exact rendered input not independently captured | Record available conditioning and version evidence; disclose unavailable digest or template |
+| Timing | Cache, loading, CPU scheduling and thermal state vary | Standardize observable conditions; interleave trials and report inference and wall time separately |
+| Reproducibility | Temperature zero and seed 42 do not guarantee deterministic execution | Repeat and randomize order; record requested seeds, versions and available runtime metadata |
 | Treatment verification | Controller verifies selected level and fixture, not independent representation fingerprint | Independently compare expected canonical representations, including nested controls, against actual responses |
 | Manifest selection | Second intended S0 was actually S3 | Explicit levels, immutable trial manifests, startup progress and evidence verification |
 | Goal scope | EXP-004 answer appears in collection; conventional URI guessed | Add goals requiring multiple discovered controls and opaque URI variants as separate treatments |

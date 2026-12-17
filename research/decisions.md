@@ -38,7 +38,7 @@ Record future decisions with date, rationale, status and superseded decision whe
 | D012 | Generic HTTP request and stop actions; JSON Lines evidence; independent Node.js evaluators | Minimal inspectable execution and verification |
 | D013 | Incremental ZIPs of added/modified files only; user applies and commits locally | Preserve repository ownership and reviewability |
 
-D010 clarifies D003. Exact schemas, model prompt serialization and formal approval remain pending.
+D010 historically clarified D003; both are superseded for initial research by D018 below. Exact schemas, model prompt serialization and formal approval remain pending.
 
 ## 2026-12-10 — Experimental contracts
 
@@ -59,3 +59,13 @@ business API. Use a separate manifest; historical manifests remain unchanged.
 Cloud provenance is explicitly unverified. Formal eligibility and remote
 reproducibility require separate review. No live cloud run has been verified
 by this patch.
+
+## 2026-12-17 — Approved remote research scope
+
+| ID | Decision | Rationale |
+|---|---|---|
+| D018 | Remote-only initial inference; no licensing restriction; Ollama Cloud initial provider | Operational feasibility; supersedes D003 and D010 |
+| D019 | P1 artifact-identified, P2 version-identified preferred, P3 provider-selected permitted with disclosure | Separate model provenance from overall experimental reproducibility |
+| D020 | Remote inference alone does not disqualify formal evidence | Preserve controlled experimental design while disclosing inference uncertainty |
+
+See [model provenance policy](model-provenance.md). Existing development evidence remains unchanged. Formal validity implementation is pending.

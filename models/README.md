@@ -158,4 +158,4 @@ the run. Inference still uses `/api/generate`; no automatic retries, prompt
 changes or context-budget relaxation are introduced. HTTP errors (including
 401, 429 and 5xx) remain explicit; existing timeout signals apply.
 
-Cloud runs remain development-only because immutable model provenance and effective inference parameters cannot be independently verified. Local Ollama execution does not require an API key and remains supported.
+Current runs remain development-only pending formal validity implementation. Remote inference alone is not a methodological exclusion; see the [model provenance policy](../research/model-provenance.md). Local Ollama execution does not require an API key and remains supported.

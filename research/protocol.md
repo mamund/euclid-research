@@ -15,7 +15,7 @@ Start with A and C. Hold underlying behavior, initial state, goal, supplied inpu
 
 ## Run procedure
 
-1. Load versioned manifest, resolve and hash prompt and inputs, and verify model, tokenizer and configuration. Record provider, model digest, quantization, effective prompt/template and inference settings.
+1. Load versioned manifest, resolve and hash prompt and inputs, and verify requested model and available configuration. Record provenance and limitations according to the [model provenance policy](model-provenance.md).
 2. Restore fixture and verify baseline fingerprint; abort or invalidate on mismatch.
 3. Initialize fresh model context, HTTP session and run-scoped state.
 4. Supply goal, entry point, task inputs, generic action protocol; enforce limits outside model context. Add documentation only for designated conditions in later trials using an explicitly recorded context variant.
@@ -33,7 +33,7 @@ Specify fixture, treatment differences, model eligibility, exact conditioning, a
 
 ## Development runs
 
-Use the existing Qwen model through Ollama to validate the Node.js harness. Model and provider are configuration variables. OLMo is the intended formal baseline candidate, subject to eligibility verification. Keep development, pilot and confirmatory evidence separately classified. Development success does not establish a treatment effect. Exact manifest and action schemas, fixture fingerprints and budgets remain pending.
+Use remotely hosted models for initial research; Ollama Cloud is the initial provider. Model and provider are configuration variables. Historical local development runs remain unchanged. Keep development, pilot and confirmatory evidence separately classified. Development success does not establish a treatment effect. Exact manifest and action schemas, fixture fingerprints and budgets remain pending.
 
 ## Contract boundary
 

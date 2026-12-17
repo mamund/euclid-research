@@ -1,18 +1,18 @@
 # Research roadmap
 
-2026-12-11 | Proposed priorities after EUCLID-013.
+2026-12-17 | Updated remote inference priorities.
 
 ## Next implementation checkpoint (proposed EUCLID-014)
 
-- Validate between-run provider reset and cache isolation; record reset and initial cache evidence.
+- Assess observable provider reset and cache isolation; record evidence and disclose unavailable controls.
 - Add independent representation verification and explicit treatment configuration for new trials.
 - Display experiment ID, model and verified semantic level in progress and summary output.
 - Preserve treatment-independent harness behavior and existing raw evidence. Add regression tests for each integrity change.
 
 ## Before formal experiments
 
-- Resolve exact tokenizer, effective template and truncation verification.
-- Establish practical inference for a genuinely open-source model; local OLMo CPU runs encountered context, latency and malformed-output limitations. Evaluate hosted or GPU execution without relaxing provenance requirements.
+- Assess tokenizer, effective template and truncation verification; predeclare acceptable uncertainty.
+- Select remote version-identified models and implement formal validity gates under the [model provenance policy](model-provenance.md). Remote development inference has succeeded. Local and artifact-controlled replication are future research.
 - Implement balanced repeated trials, recorded randomization, immutable manifests and offline process metrics.
 - Approve protocol, sample size, exclusions and analysis before formal collection.
 
@@ -24,4 +24,4 @@
 4. Investigate consumer-driven interface design: advertised title search, naming and placement of affordances. Keep capability changes separate from semantic enrichment.
 5. Evaluate model and representation generality, then prepare the research paper and training program using reproducible examples.
 
-All items pending. EUCLID-013 is documentation and analysis only. EUCLID remains independent of TRAM and GRAIL.
+Formal research items remain pending. Remote development infrastructure is operational. EUCLID remains independent of TRAM and GRAIL.

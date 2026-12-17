@@ -13,7 +13,7 @@ What information must an API expose at runtime to support reliable, autonomous c
 ## Commitments
 
 - Standalone project and generic harness, independent of prior platforms.
-- Verified genuinely open-source models for formal baseline research, local programmatic inference. Development may use Qwen through Ollama; classify development evidence separately.
+- Remote programmatic inference for initial research, without model licensing restrictions; prefer version-identified releases. See [model provenance policy](model-provenance.md). Local and artifact-controlled inference are future research.
 - Cold-start context containing only generic execution instructions, goal, entry point, supplied task inputs and limits in undocumented conditions.
 - Verified baseline restoration and isolation for each run.
 - Matched controls, bounded exploration and independent evaluation.
