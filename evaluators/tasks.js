@@ -49,12 +49,15 @@ export function evaluateGoal(goal, { before, after, events }) {
 
     // Accept records gathered across multiple successful observations.
     const records = [];
+    const responseGroups = [];
     for (const event of events) {
         if (event.type !== 'http.response' || event.data.status !== 200) continue;
         try {
             const { data } = JSON.parse(event.data.body);
-            if (Array.isArray(data?.tasks)) records.push(...data.tasks);
-            else if (data?.id) records.push(data);
+            const group = Array.isArray(data?.tasks) ? data.tasks
+                : data?.id ? [data] : [];
+            records.push(...group);
+            responseGroups.push(group);
         } catch { /* Non-JSON observations provide no record evidence. */ }
     }
     const wanted = expected.tasks ?? [expected.task];
@@ -64,7 +67,8 @@ export function evaluateGoal(goal, { before, after, events }) {
         if (claim.outcome !== 'success') claimAssessment = 'non-success';
         else {
             try {
-                const value = JSON.parse(claim.result);
+                const value = typeof claim.result === 'string'
+                    ? JSON.parse(claim.result) : claim.result;
                 const matches = expected.tasks
                     ? sameRecords(value?.tasks ?? value, wanted)
                     : equal(value?.task ?? value, expected.task);
@@ -72,8 +76,12 @@ export function evaluateGoal(goal, { before, after, events }) {
             } catch { claimAssessment = 'review-required'; }
         }
     }
-    const status = !stateMatches || !observed ? 'failure'
-        : claimAssessment === 'matches' ? 'success'
-        : claimAssessment === 'review-required' ? 'review-required' : 'failure';
-    return { status, stateMatches, observed, claim, claimAssessment };
+    // Exact response sets provide selection evidence, independently of claims.
+    // A superset still establishes acquisition, but not selection.
+    const selectionEvidence = goal.complexity !== 'C2' ? 'not-applicable'
+        : !observed ? 'not-acquired'
+        : responseGroups.some(group => sameRecords(group, wanted))
+            ? 'exact-response-set' : 'acquisition-only';
+    const status = stateMatches && observed ? 'success' : 'failure';
+    return { status, stateMatches, observed, selectionEvidence, claim, claimAssessment };
 }

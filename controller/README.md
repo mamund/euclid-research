@@ -35,15 +35,12 @@ Only S3A3 is enabled for reference manifests in this increment. Historical
 pilot manifests retain their existing behavior. No treatment or expected
 outcome is added to the model context. All runs remain development-only.
 
-Retrieval goals require both observed expected records and a correct returned
-result, with unchanged final state. A JSON result string containing the task
-object or task array (optionally wrapped in `task` or `tasks`) is checked
-exactly; order of task arrays is immaterial. Non-JSON success reports with
-adequate observations require human review; absent, negative or incorrect
-structured reports fail. Mutation goals are evaluated by net state including
-allocator and unaffected records, regardless of the completion claim. Claim
-content for mutations is recorded but not independently verified. These are
-provisional evaluation policies for review before formal experiments.
+Retrieval goals require observed expected records and unchanged final state.
+Completion claims are secondary evidence and never gate primary success.
+For C2, an exact matching response set is recorded separately from acquisition
+through a broader collection. Neither proves internal comprehension. Mutation
+goals require the expected net state, including allocator and unaffected records.
+See `evaluators/README.md` for the evaluation policy.
 
 Run `npm test` for regression and scripted controller tests. Scripted models
 exercise all twelve goals twice, without contacting an inference provider.

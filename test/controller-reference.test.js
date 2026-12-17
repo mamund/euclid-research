@@ -73,10 +73,15 @@ test('Retrieval evaluation separates observations from claims and state', () => 
     const observation = { type: 'http.response', data: { status: 200, body: JSON.stringify({ data: { tasks: before.tasks } }) } };
     const stop = result => ({ type: 'run.terminated', data: { claim: { outcome: 'success', result } } });
     const check = (events, after = before) => evaluateGoal(goal, { before, after, events });
-    assert.equal(check([observation]).status, 'failure');
+    assert.equal(check([observation]).status, 'success');
+    assert.equal(check([observation]).claimAssessment, 'absent');
     assert.equal(check([observation]).observed, true);
-    assert.equal(check([observation, stop('All tasks returned')]).status, 'review-required');
-    assert.equal(check([observation, stop('[]')]).status, 'failure');
+    assert.equal(check([observation, stop('All tasks returned')]).status, 'success');
+    assert.equal(check([observation, stop('All tasks returned')]).claimAssessment, 'review-required');
+    assert.equal(check([observation, stop('[]')]).status, 'success');
+    assert.equal(check([observation, stop('[]')]).claimAssessment, 'mismatch');
+    assert.equal(check([observation, stop(before.tasks)]).claimAssessment, 'matches');
+    assert.equal(check([observation, { type: 'run.terminated', data: { claim: { outcome: 'failure' } } }]).status, 'success');
     assert.equal(check([stop(JSON.stringify(before.tasks))]).status, 'failure');
     assert.equal(check([observation, stop(JSON.stringify(before.tasks))], { ...before, nextId: 999 }).status, 'failure');
 });
@@ -88,4 +93,21 @@ test('Mutation evaluation accepts achieved state without a claim and rejects col
     assert.equal(evaluateGoal(goal, { before, after, events: [] }).status, 'success');
     after.tasks[1].title = 'Changed';
     assert.equal(evaluateGoal(goal, { before, after, events: [] }).status, 'failure');
+});
+
+
+test('Selective retrieval distinguishes exact response sets from incidental acquisition', () => {
+    for (const goal of [goals[2], goals[3]]) {
+        const wanted = goal.expected.tasks ?? [goal.expected.task];
+        const observation = tasks => ({ type: 'http.response', data: {
+            status: 200, body: JSON.stringify({ data: { tasks } })
+        } });
+        const check = tasks => evaluateGoal(goal, { before, after: before,
+            events: [observation(tasks)] });
+        assert.equal(check(before.tasks).status, 'success');
+        assert.equal(check(before.tasks).selectionEvidence, 'acquisition-only');
+        assert.equal(check(wanted).selectionEvidence, 'exact-response-set');
+        assert.equal(check([]).status, 'failure');
+        assert.equal(check([]).selectionEvidence, 'not-acquired');
+    }
 });

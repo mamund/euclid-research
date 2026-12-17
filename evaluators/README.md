@@ -10,9 +10,18 @@ Status: planning only.
 
 `tasks.js` consumes the selected goal from `research/goals/goals.json` v0.4,
 initial and final snapshots, and recorded HTTP observations and termination.
-It derives expected net state independently of the store and renderer. For
-retrieval, it checks complete expected records in successful observations and
-checks the returned claim separately. Unstructured success claims require
-human review; a missing claim does not satisfy a return goal. Mutation claims
-are retained without semantic grading; the complete final state determines
-success. See `controller/README.md` for the provisional policy.
+It derives expected net state independently of the store and renderer.
+
+Retrieval success requires all expected complete records in successful HTTP
+observations and an unchanged final snapshot. Mutation success requires the
+expected complete final snapshot, including the allocator. Completion claims
+are secondary evidence; absent, textual, incorrect or negative claims do not
+change primary goal achievement. Structured claims can be compared directly;
+unstructured claims remain review-required for claim assessment only.
+
+For C2 goals, `selectionEvidence` distinguishes `exact-response-set` (one
+response contains exactly the expected records), `acquisition-only` (all
+expected records were observed but no exact response set), and `not-acquired`.
+Other retrieval goals use `not-applicable`. This conservative indicator does
+not establish comprehension or rule out valid client-side filtering. It does
+not affect primary success. Historical pilot evaluators remain unchanged.

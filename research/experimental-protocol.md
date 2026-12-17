@@ -28,3 +28,16 @@ Proposed groundedness rule: a request is grounded if it uses the supplied entry 
 After integrity and repeatability are established, vary goals (lookup, discovery, create), model and URI opacity in separately controlled comparisons. Test advertised title search versus unchanged capability as a separate experiment. Evaluate safety wording using goals where safe and unsafe choices have consequences in disposable fixtures. Do not change the baseline prompt in response to individual failures; prompt variants are explicit treatments.
 
 The S-only design above is a historical pilot proposal; the revised S/A factorial specification will supersede it for initial formal comparisons once approved.
+
+## Reference goal evaluation policy (2026-12-17)
+
+The initial S/A study measures information acquisition and business task
+execution through unfamiliar APIs. Retrieval success requires expected records
+in successful observations and unchanged final state. Mutation success requires
+the expected complete final state. Completion claims, reporting fidelity and
+termination are secondary evidence; prescribed reporting formats are outside
+the initial scope. For selective retrieval, record exact response-set evidence
+separately from acquisition through broader responses. This is an observable
+indicator, not proof of comprehension or a requirement to use server filtering.
+Preserve original evidence when reevaluating historical development runs;
+record revised assessments separately.

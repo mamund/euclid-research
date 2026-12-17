@@ -69,3 +69,11 @@ by this patch.
 | D020 | Remote inference alone does not disqualify formal evidence | Preserve controlled experimental design while disclosing inference uncertainty |
 
 See [model provenance policy](model-provenance.md). Existing development evidence remains unchanged. Formal validity implementation is pending.
+
+## 2026-12-17 — Reference goal evaluation
+
+Primary evaluation concerns observed information acquisition and independently
+verified business state. Completion claims and reporting accuracy are secondary;
+no prescribed reporting format is required. Record exact response-set evidence
+for selective retrieval separately from acquisition. Preserve original evidence
+and historical pilot evaluation policies.
