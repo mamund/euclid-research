@@ -52,6 +52,67 @@ if ($env:OLLAMA_API_KEY) { "API key is set" }
 
 These checks confirm that the variable is populated without displaying its value. They do not validate the key with Ollama.
 
+### Optional persistent authentication (Bash)
+
+For regular use on Linux or macOS with Bash, store the key outside the repository. The following commands create a private directory and file before opening the editor:
+
+```bash
+mkdir -p ~/.config/euclid
+chmod 700 ~/.config/euclid
+(umask 077; touch ~/.config/euclid/credentials)
+chmod 600 ~/.config/euclid/credentials
+nano ~/.config/euclid/credentials
+```
+
+Enter this single line in the file, replacing the placeholder with your actual key:
+
+```bash
+export OLLAMA_API_KEY='your-actual-key'
+```
+
+Paste only the key between the quotes. Do not include `echo`, `Bearer`, or any other command as part of the value. Save and close the editor.
+
+Load the file in your current shell:
+
+```bash
+source ~/.config/euclid/credentials
+```
+
+For automatic loading in new interactive Bash terminals, add the following block once to `~/.bashrc` (after any early return that applies to your interactive shell):
+
+```bash
+# EUCLID Ollama Cloud credentials
+if [ -f "$HOME/.config/euclid/credentials" ]; then
+  source "$HOME/.config/euclid/credentials"
+fi
+```
+
+Alternatively, omit the startup block and source the file manually when returning to EUCLID. Login shells may need to source `.bashrc` from their login startup file.
+
+Open a new terminal and verify that Node.js inherits the key without printing it:
+
+```bash
+node -e 'console.log(process.env.OLLAMA_API_KEY ? "Key available" : "Key missing")'
+```
+
+The file stores the key in plaintext; permissions restrict ordinary access by other users but do not encrypt it. Automatic loading makes the key available to child processes of the shell, including programs unrelated to EUCLID. Use manual loading if you prefer narrower exposure. The key remains subject to provider expiration or revocation.
+
+### Troubleshoot authentication
+
+If EUCLID reports `OLLAMA_API_KEY required for Ollama Cloud`, check that the file exists and source it explicitly, then repeat the Node.js check above. If manual loading works but a new terminal does not, check the active shell and its startup configuration.
+
+To verify authentication independently of EUCLID, use a cloud model available to your account (replace the example model if necessary):
+
+```bash
+curl -sS -w '\nHTTP status: %{http_code}\n' \
+  https://ollama.com/api/generate \
+  -H "Authorization: Bearer $OLLAMA_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"gpt-oss:120b","prompt":"Return 42.","stream":false}'
+```
+
+HTTP 200 with a generated response confirms inference access. HTTP 401 indicates rejected authentication; check the stored value privately for an incorrect key, accidental prefixes or extra characters. Edit the file, source it again, and repeat the test. A populated environment variable alone does not establish valid authentication. Avoid verbose shell tracing or sharing credentials or screenshots containing them. If a key is exposed, revoke it through Ollama and replace it in the credentials file.
+
 ### Run a cloud experiment
 
 From the repository root, ensure port 8080 is free (the controller starts its own Tasks API), then run:
@@ -76,6 +137,8 @@ PowerShell:
 ```powershell
 Remove-Item Env:OLLAMA_API_KEY
 ```
+
+To disable persistent authentication, also remove the startup block from `~/.bashrc` and delete the credentials file if it is no longer needed. Unsetting the variable alone does not remove the stored key.
 
 ### Security considerations
 
