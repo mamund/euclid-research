@@ -13,3 +13,39 @@ The controller accepts development manifests for the baseline Tasks Siren condit
 Evidence is stored in ignored `evidence/local/development/`. Preserve failed runs too. Share the JSONL file for review; do not commit raw logs by default. The model adapter retains raw prompting and the conservative context guard; these may need investigation after live runs. Formal trial eligibility, full hardware/software provenance and isolation from other local clients remain pending.
 
 Optional progress: `npm run experiment -- experiments/EXP-001.json --progress`. Events and elapsed time go to stderr; JSON summary stays on stdout. Progress does not modify model context.
+
+## Reference Tasks development runs (manifest v0.2)
+
+From the repository root, with hosted inference credentials configured:
+
+```bash
+npm run experiment -- experiments/reference/G01.json --progress
+```
+
+There is one manifest for each G01–G12. The controller starts and closes a fresh
+loopback service for each run; leave port 8080 free. Run sequentially. The
+manifests use `glm-5.3`, requested context 32768 and output 1024, with 30 steps,
+30 requests and 300000 ms timeout. These are provisional development settings.
+The goal text and inputs must match the versioned goal suite exactly.
+
+The controller checks pinned SHA-256 digests of the fixture, goal suite and
+representation registry, verifies the initial state including the allocator,
+and records versions, digests, treatment, observations and final state in JSONL.
+Only S3A3 is enabled for reference manifests in this increment. Historical
+pilot manifests retain their existing behavior. No treatment or expected
+outcome is added to the model context. All runs remain development-only.
+
+Retrieval goals require both observed expected records and a correct returned
+result, with unchanged final state. A JSON result string containing the task
+object or task array (optionally wrapped in `task` or `tasks`) is checked
+exactly; order of task arrays is immaterial. Non-JSON success reports with
+adequate observations require human review; absent, negative or incorrect
+structured reports fail. Mutation goals are evaluated by net state including
+allocator and unaffected records, regardless of the completion claim. Claim
+content for mutations is recorded but not independently verified. These are
+provisional evaluation policies for review before formal experiments.
+
+Run `npm test` for regression and scripted controller tests. Scripted models
+exercise all twelve goals twice, without contacting an inference provider.
+They verify integration, not autonomous discovery. The separate curl reference
+consumer remains the affordance sufficiency check.

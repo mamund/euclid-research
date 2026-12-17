@@ -1,0 +1,41 @@
+{
+  "version": "0.2",
+  "id": "DEV-S3A3-G09",
+  "classification": "development",
+  "environment": {
+    "id": "tasks",
+    "fixture": "reference",
+    "treatment": "S3A3",
+    "goalVersion": "0.4",
+    "representationVersion": "0.3"
+  },
+  "evaluator": "G09",
+  "harness": {
+    "model": {
+      "provider": "ollama",
+      "endpoint": "https://ollama.com",
+      "name": "glm-5.3",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 32768,
+        "num_predict": 1024
+      },
+      "raw": false
+    },
+    "prompt": "prompts/baseline.txt",
+    "goal": "Change the due date of the specified task.",
+    "entryUri": "http://127.0.0.1:8080/",
+    "inputs": {
+      "id": "103",
+      "dateDue": "2027-01-15"
+    },
+    "limits": {
+      "maxSteps": 30,
+      "maxRequests": 30,
+      "timeoutMs": 300000
+    },
+    "outputInstruction": "Return only your next JSON action."
+  },
+  "goalId": "G09"
+}

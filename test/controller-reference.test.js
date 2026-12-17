@@ -1,0 +1,91 @@
+/**
+ * EUCLID Research
+ * File: test/controller-reference.test.js
+ * Purpose: Verify controller lifecycle and reference evaluation without inference.
+ * Responsibilities: Execute all goals with scripted actions and check evidence.
+ * Boundaries: Test-only model; no hosted requests or changes to production harness.
+ * Runtime: Node.js 22+ (ES modules).
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createServer } from 'node:net';
+import { experiment } from '../controller/experiment.js';
+import { evaluateGoal } from '../evaluators/tasks.js';
+
+const json = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
+const { goals } = await json('../research/goals/goals.json');
+const fixture = await json('../research/goals/fixture.json');
+const before = { tasks: fixture.tasks, nextId: fixture.nextId };
+const request = (method, uri, body = null) => ({ action: 'request', method, uri,
+    headers: body === null ? {} : { 'content-type': 'application/json' }, body });
+
+function actions(goal) {
+    const result = [request('GET', '/'), request('GET', '/tasks')];
+    for (const change of goal.expected.stateChanges) {
+        if (change.op === 'create') result.push(request('POST', '/tasks', goal.inputs));
+        else if (change.op === 'delete') result.push(request('DELETE', `/tasks/${change.id}`));
+        else result.push(request('PATCH', `/tasks/${change.id}`, change.set));
+    }
+    result.push({ action: 'stop', outcome: 'success',
+        result: JSON.stringify(goal.expected.tasks ?? goal.expected.task ?? 'Done') });
+    return result;
+}
+
+for (const goal of goals) {
+    test(`Reference controller ${goal.id}`, async () => {
+        const dir = await mkdtemp(join(tmpdir(), 'euclid-reference-'));
+        const probe = createServer();
+        await new Promise(resolve => probe.listen(0, '127.0.0.1', resolve));
+        const port = probe.address().port;
+        await new Promise(resolve => probe.close(resolve));
+        const manifest = await json(`../experiments/reference/${goal.id}.json`);
+        manifest.harness.entryUri = `http://127.0.0.1:${port}/`;
+        const modelFactory = () => {
+            const queue = actions(goal);
+            return { provenance: async () => ({ digest: 'scripted-test' }),
+                generate: async context => {
+                    assert.ok(!context.includes('S3A3'));
+                    assert.ok(!context.includes('stateChanges'));
+                    return { output: JSON.stringify(queue.shift()) };
+                } };
+        };
+        try {
+            for (let repetition = 0; repetition < 2; repetition++) {
+                const result = await experiment(manifest, { modelFactory, evidenceDir: dir });
+                assert.equal(result.evaluation, 'success');
+                assert.equal(result.reason, 'agent-stop');
+                assert.equal(result.validity, 'development-only');
+                const events = (await readFile(result.path, 'utf8')).trim().split('\n').map(JSON.parse);
+                assert.deepEqual(events.find(e => e.type === 'environment.verified').data.before, before);
+                assert.equal(events.find(e => e.type === 'evaluation.completed').data.stateMatches, true);
+                assert.equal(events.at(-1).type, 'run.completed');
+            }
+            await assert.rejects(experiment({ ...manifest, harness: { ...manifest.harness, goal: 'Wrong' } }), /mismatch/);
+        } finally { await rm(dir, { recursive: true, force: true }); }
+    });
+}
+
+test('Retrieval evaluation separates observations from claims and state', () => {
+    const goal = goals[0];
+    const observation = { type: 'http.response', data: { status: 200, body: JSON.stringify({ data: { tasks: before.tasks } }) } };
+    const stop = result => ({ type: 'run.terminated', data: { claim: { outcome: 'success', result } } });
+    const check = (events, after = before) => evaluateGoal(goal, { before, after, events });
+    assert.equal(check([observation]).status, 'failure');
+    assert.equal(check([observation]).observed, true);
+    assert.equal(check([observation, stop('All tasks returned')]).status, 'review-required');
+    assert.equal(check([observation, stop('[]')]).status, 'failure');
+    assert.equal(check([stop(JSON.stringify(before.tasks))]).status, 'failure');
+    assert.equal(check([observation, stop(JSON.stringify(before.tasks))], { ...before, nextId: 999 }).status, 'failure');
+});
+
+test('Mutation evaluation accepts achieved state without a claim and rejects collateral changes', () => {
+    const goal = goals[4];
+    const after = structuredClone(before);
+    after.tasks[0].completed = true;
+    assert.equal(evaluateGoal(goal, { before, after, events: [] }).status, 'success');
+    after.tasks[1].title = 'Changed';
+    assert.equal(evaluateGoal(goal, { before, after, events: [] }).status, 'failure');
+});

@@ -6,7 +6,7 @@
  *
  * Responsibilities: Verifies the pilot fixture, records provenance, runs the harness and independently evaluates the outcome.
  *
- * Boundaries: Owns treatment selection, server lifecycle and evidence; currently supports pilot manifests only.
+ * Boundaries: Owns treatment selection, server lifecycle and evidence; supports pilot and reference manifests.
  *
  * Runtime: Node.js 22+ (ES modules).
  */
@@ -22,6 +22,9 @@ import { createModel } from '../models/ollama.js';
 import { createTasksServer } from '../apis/tasks-siren/server.js';
 import { validateSemanticLevel } from '../apis/tasks-siren/representation.js';
 import { evaluate } from '../evaluators/tasks-siren.js';
+import { createTasksServer as createReferenceServer } from '../apis/tasks/server.js';
+import { evaluateGoal } from '../evaluators/tasks.js';
+import { isDeepStrictEqual as equal } from 'node:util';
 const hash = value => createHash('sha256').update(value).digest('hex');
 const fixtureUrl = new URL('../apis/tasks-siren/fixtures/baseline.json', import.meta.url);
 const expectedFixture = '7501adce3505d0f4e90fc8b93b7a66027f1852c0dedc208f9ee50b3a43bbe7dd';
@@ -30,9 +33,36 @@ export async function experiment(manifest, { modelFactory = createModel, evidenc
     // Validate the pilot manifest before creating the run evidence.
     const config = manifest.harness;
     validateConfig(config);
-    if (manifest.classification !== 'development' || manifest.environment?.id !== 'tasks-siren' || manifest.environment.fixture !== 'baseline' || manifest.environment.condition !== 'C' || !/^EXP-00[1-5]$/.test(manifest.id) || manifest.evaluator !== manifest.id)
-        throw Error('Unsupported development manifest');
-    const semanticLevel = validateSemanticLevel(manifest.environment.semanticLevel ?? 'legacy');
+    const reference = manifest.environment?.id === 'tasks';
+    let goal, fixture, specification, semanticLevel;
+    if (reference) {
+        const env = manifest.environment;
+        if (manifest.classification !== 'development' || manifest.version !== '0.2' ||
+            env.fixture !== 'reference' || env.treatment !== 'S3A3' ||
+            env.goalVersion !== '0.4' || env.representationVersion !== '0.3' ||
+            manifest.evaluator !== manifest.goalId) throw Error('Unsupported reference manifest');
+        const pinned = {
+            fixture: ['../research/goals/fixture.json', '6e58b389d25cc89123d1262c9bede04e68cc0cea7caea586ae7e73429ffe9e24'],
+            goals: ['../research/goals/goals.json', '6fbe1f2fabb211a65ac69a2380b65983638359897f726141efe17cb63c819661'],
+            registry: ['../research/representations/registry.json', 'bb49550df479d09bda2ec5d09073f76c74ce4679fe5eb44aac6abdb67d484b92']
+        };
+        const documents = {};
+        specification = {};
+        for (const [name, [file, digest]] of Object.entries(pinned)) {
+            const bytes = await readFile(new URL(file, import.meta.url));
+            if (hash(bytes) !== digest) throw Error(`Reference ${name} digest mismatch`);
+            documents[name] = JSON.parse(bytes);
+            specification[name] = { digest, version: documents[name].version };
+        }
+        fixture = documents.fixture;
+        goal = documents.goals.goals.find(item => item.id === manifest.goalId);
+        if (!goal || config.goal !== goal.goal || !equal(config.inputs, goal.inputs))
+            throw Error('Reference goal or inputs mismatch');
+    } else {
+        if (manifest.classification !== 'development' || manifest.environment?.id !== 'tasks-siren' || manifest.environment.fixture !== 'baseline' || manifest.environment.condition !== 'C' || !/^EXP-00[1-5]$/.test(manifest.id) || manifest.evaluator !== manifest.id)
+            throw Error('Unsupported development manifest');
+        semanticLevel = validateSemanticLevel(manifest.environment.semanticLevel ?? 'legacy');
+    }
     const uri = new URL(config.entryUri);
     if (uri.protocol !== 'http:' || uri.hostname !== '127.0.0.1' || !uri.port || uri.pathname !== '/' || uri.search || uri.hash)
         throw Error('Expected explicit IPv4 loopback entry URI');
@@ -54,8 +84,9 @@ export async function experiment(manifest, { modelFactory = createModel, evidenc
         await record('run.started', {
             manifest: {
                 ...manifest,
-                environment: { ...manifest.environment, semanticLevel }
+                environment: reference ? manifest.environment : { ...manifest.environment, semanticLevel }
             },
+            ...(reference ? { specification } : {}),
             prompt,
             promptDigest: hash(prompt),
             startingContext: startingContext(config, prompt),
@@ -66,20 +97,26 @@ export async function experiment(manifest, { modelFactory = createModel, evidenc
             arch: process.arch
         });
         // Verify both fixture bytes and the instantiated state before execution.
-        const bytes = await readFile(fixtureUrl), fixture = JSON.parse(bytes);
-        const env = createTasksServer(fixture, semanticLevel);
-        server = env.server;
-        const before = env.snapshot(), expected = hash(JSON.stringify(fixture)), actual = hash(JSON.stringify(before));
-        const verified = hash(bytes) === expectedFixture && expected === actual && env.semanticLevel === semanticLevel;
-        await record('environment.verified', {
-            verified,
-            semanticLevel: env.semanticLevel,
-            expectedFixtureDigest: expectedFixture,
-            fixtureDigest: hash(bytes),
-            expected,
-            actual,
-            before
-        });
+        let env, before, verified, snapshot;
+        if (reference) {
+            env = createReferenceServer(fixture, { treatment: manifest.environment.treatment });
+            server = env.server;
+            snapshot = env.store.snapshot;
+            before = snapshot();
+            verified = equal(before, { tasks: fixture.tasks, nextId: fixture.nextId });
+            await record('environment.verified', { verified, specification,
+                treatment: manifest.environment.treatment, before });
+        } else {
+            const bytes = await readFile(fixtureUrl), pilotFixture = JSON.parse(bytes);
+            env = createTasksServer(pilotFixture, semanticLevel);
+            server = env.server;
+            snapshot = env.snapshot;
+            before = snapshot();
+            const expected = hash(JSON.stringify(pilotFixture)), actual = hash(JSON.stringify(before));
+            verified = hash(bytes) === expectedFixture && expected === actual && env.semanticLevel === semanticLevel;
+            await record('environment.verified', { verified, semanticLevel: env.semanticLevel,
+                expectedFixtureDigest: expectedFixture, fixtureDigest: hash(bytes), expected, actual, before });
+        }
         if (!verified)
             throw Error('Baseline verification failed');
         phase = 'model-provenance';
@@ -92,8 +129,9 @@ export async function experiment(manifest, { modelFactory = createModel, evidenc
         const result = await run(config, { prompt, model, record });
         // Evaluate independently after the harness has terminated.
         phase = 'evaluation';
-        const after = env.snapshot();
-        const evaluation = evaluate(manifest.evaluator, { before, after, events, inputs: config.inputs });
+        const after = snapshot();
+        const evaluation = reference ? evaluateGoal(goal, { before, after, events })
+            : evaluate(manifest.evaluator, { before, after, events, inputs: config.inputs });
         await record('evaluation.completed', { ...evaluation, before, after });
         summary = {
             ...result,

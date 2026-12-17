@@ -1,0 +1,40 @@
+{
+  "version": "0.2",
+  "id": "DEV-S3A3-G07",
+  "classification": "development",
+  "environment": {
+    "id": "tasks",
+    "fixture": "reference",
+    "treatment": "S3A3",
+    "goalVersion": "0.4",
+    "representationVersion": "0.3"
+  },
+  "evaluator": "G07",
+  "harness": {
+    "model": {
+      "provider": "ollama",
+      "endpoint": "https://ollama.com",
+      "name": "glm-5.3",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 32768,
+        "num_predict": 1024
+      },
+      "raw": false
+    },
+    "prompt": "prompts/baseline.txt",
+    "goal": "Delete the specified task.",
+    "entryUri": "http://127.0.0.1:8080/",
+    "inputs": {
+      "id": "105"
+    },
+    "limits": {
+      "maxSteps": 30,
+      "maxRequests": 30,
+      "timeoutMs": 300000
+    },
+    "outputInstruction": "Return only your next JSON action."
+  },
+  "goalId": "G07"
+}
