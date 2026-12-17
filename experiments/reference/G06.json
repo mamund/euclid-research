@@ -18,7 +18,7 @@
       "options": {
         "temperature": 0,
         "seed": 42,
-        "num_ctx": 32768,
+        "num_ctx": 65536,
         "num_predict": 1024
       },
       "raw": false
