@@ -1,0 +1,72 @@
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import { createStore, InputError, validDate } from './store.js';
+export const loadFixture = async () => JSON.parse(await readFile(new URL('../../research/goals/fixture.json', import.meta.url), 'utf8'));
+class HttpError extends Error { constructor(status) { super(); this.status = status; } }
+async function body(req, required = true) {
+    const chunks = []; let size = 0;
+    for await (const chunk of req) {
+        size += chunk.length;
+        if (size > 65536) throw new HttpError(413);
+        chunks.push(chunk);
+    }
+    if (!required) { if (size) throw new InputError(); return; }
+    if (req.headers['content-type']?.split(';')[0].trim().toLowerCase() !== 'application/json') throw new HttpError(415);
+    try { return JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { throw new InputError(); }
+}
+function filters(params) {
+    const result = {};
+    for (const [key,value] of params) {
+        if (Object.hasOwn(result,key)) throw new InputError();
+        switch (key) {
+            case 'title': result.title = value; break;
+            case 'completed': if (!['true','false'].includes(value)) throw new InputError(); result.completed = value === 'true'; break;
+            case 'dueBefore': if (!validDate(value)) throw new InputError(); result.dueBefore = value; break;
+            default: throw new InputError();
+        }
+    }
+    return result;
+}
+export function createTasksServer(fixture) {
+    const store = createStore(fixture);
+    const server = createServer(async (req,res) => {
+        const send = (status,data,headers={}) => {
+            res.writeHead(status, {...(status === 204 ? {} : {'content-type':'application/json'}), ...headers});
+            res.end(status === 204 ? undefined : JSON.stringify(data));
+        };
+        const ok = (status,data,headers) => send(status,{type:'application/json',data},headers);
+        const fail = (status,headers) => send(status,{error:({400:'Invalid input',404:'Not found',405:'Method not allowed',413:'Body too large',415:'Unsupported media type',500:'Internal error'})[status]},headers);
+        try {
+            const url = new URL(req.url,'http://localhost');
+            const path = url.pathname;
+            const item = /^\/tasks\/(\d+)(?:\/(markCompleted|markIncomplete|updateDateDue))?$/.exec(path);
+            const allowed = path === '/' ? ['GET'] : path === '/tasks' ? ['GET','POST'] : item ? (item[2] ? ['POST'] : ['GET','PATCH','DELETE']) : null;
+            if (!allowed) return fail(404);
+            if (!allowed.includes(req.method)) return fail(405,{allow:allowed.join(', ')});
+            if (!(path === '/tasks' && req.method === 'GET') && url.search) throw new InputError();
+            if (path === '/') return ok(200,{});
+            if (path === '/tasks') {
+                if (req.method === 'GET') return ok(200,{tasks:store.list(filters(url.searchParams))});
+                const task = store.create(await body(req));
+                return ok(201,task,{location:`/tasks/${task.id}`});
+            }
+            const [,id,action] = item;
+            if (!store.read(id)) return fail(404);
+            if (req.method === 'GET') return ok(200,store.read(id));
+            if (req.method === 'DELETE') { await body(req,false); store.delete(id); return send(204); }
+            let task;
+            if (req.method === 'PATCH') task = store.update(id,await body(req));
+            else if (action === 'updateDateDue') task = store.updateDateDue(id,await body(req));
+            else { await body(req,false); task = store[action](id); }
+            return task ? ok(200,task) : fail(404);
+        } catch (error) {
+            return fail(error instanceof InputError ? 400 : error instanceof HttpError ? error.status : 500);
+        }
+    });
+    return {server,store};
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+    const {server} = createTasksServer(await loadFixture());
+    server.listen(Number(process.env.PORT ?? 8080),'127.0.0.1',() => console.log(`Tasks API listening on http://127.0.0.1:${server.address().port}`));
+}
