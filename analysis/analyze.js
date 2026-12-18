@@ -6,6 +6,7 @@ import { measureRepresentation, representationTotals } from './representation.js
  * Interface assessment uses only advertised fields; descriptive comparisons are generated separately.
  */
 import fs from 'node:fs';
+import { cohortIdentity, registryIndex } from './cohort.js';
 import { measureBehavior } from './behavior.js';
 import { referenceState } from './state.js';
 import { validateEvent, validateManifest } from './integrity.js';
@@ -118,6 +119,10 @@ function analyze(events, digest, historicalU0) {
     const codes = Object.fromEntries([... 'EARDMI'].map(c=>[c,requests.filter(r=>r.code===c).length]));
     const paired = calls.filter(c=>c.cached!==null);
     const run = {runId:first.runId,digest,treatment:m.environment.treatment,uriMode:u,uriModeDerived:!m.environment.uriMode,goal:m.goalId,model:m.harness.model.name,configuration:m.harness.model.options,specification:start.data.specification,validity:end.data.validity,outcome:evaluation.status,stateMatches:evaluation.stateMatches,termination:end.data.reason,modelCalls,requests:requests.length,errors:requests.filter(r=>r.status>=400&&r.status<600).length,...codes,inputTokens:calls.length===modelCalls?sum(calls.map(c=>c.input)):null,outputTokens:calls.length===modelCalls?sum(calls.map(c=>c.output)):null,cachedTokens:sum(paired.map(c=>c.cached)),cacheCovered:paired.length,cachePairedInput:sum(paired.map(c=>c.input)),initialCached:calls[0]?.cached??null,invalidCache:calls.filter(c=>c.invalidCache).length,elapsedMs:Date.parse(end.timestamp)-Date.parse(start.timestamp)};
+    run.classification = m.classification ?? null;
+    run.promptDigest = start.data.promptDigest ?? null;
+    run.apparatus = m.environment.uriMode ? 'routed' : historicalU0 ? 'historical' : 'unknown';
+    run.modelProvenanceVerified = events.find(e => e.type === 'model.provenance')?.data.provenanceVerified === true;
     Object.assign(run, referenceState(start.data, verified.data, evaluation));
     run.transportFailures = requests.filter(r => r.transportFailure).length;
     run.controls = {model:m.harness.model,limits:m.harness.limits,evaluator:m.evaluator===m.goalId?'reference-goal':m.evaluator,environment:m.environment.id};
@@ -141,7 +146,10 @@ function main(args) {
     const manifestBytes=manifestIndex<0?null:fs.readFileSync(args[manifestIndex+1]);
     const manifest=manifestBytes?JSON.parse(manifestBytes):null;
     const expected=manifest?validateManifest(manifest):null;
-    const paths=args.filter((a,i)=>i!==outIndex&&i!==outIndex+1&&(manifestIndex<0||(i!==manifestIndex&&i!==manifestIndex+1))&&a!=='--historical-u0').flatMap(files).sort();
+    const cohortIndex = args.indexOf('--cohort-registry');
+    const cohortBytes = cohortIndex < 0 ? null : fs.readFileSync(args[cohortIndex+1]);
+    const declarations = cohortBytes ? registryIndex(JSON.parse(cohortBytes)) : new Map();
+    const paths=args.filter((a,i)=>i!==outIndex&&i!==outIndex+1&&(manifestIndex<0||(i!==manifestIndex&&i!==manifestIndex+1))&&(cohortIndex<0||(i!==cohortIndex&&i!==cohortIndex+1))&&a!=='--historical-u0').flatMap(files).sort();
     const runs=[], requests=[], responses=[], calls=[], issues=[], seen=new Map(), inputs=[];
     for(const p of paths) {
         const bytes=fs.readFileSync(p), digest=hash(bytes);
@@ -164,12 +172,14 @@ function main(args) {
         fs.writeFileSync(out+'.rejected.json',JSON.stringify({issues,inputs},null,2),{flag:'wx'});
         throw Error('Corpus rejected; see rejection ledger');
     }
+    for (const r of runs) r.cohort = cohortIdentity(r,declarations.get(r.runId));
+    const cohortAudit = {registryDigest:cohortBytes?hash(cohortBytes):null, runs:runs.map(r=>({runId:r.runId,...r.cohort})), unmatchedDeclarations:[...declarations.keys()].filter(id=>!runs.some(r=>r.runId===id)).sort()};
     const groups={};
-    for(const r of runs) { const key=JSON.stringify([r.uriMode,r.treatment,r.model,r.configuration,r.specification]); (groups[key]??=[]).push(r); }
+    for(const r of runs) { const key=JSON.stringify([r.uriMode,r.treatment,r.cohort.identity,r.model,r.configuration,r.specification]); (groups[key]??=[]).push(r); }
     const summary=Object.values(groups).map(rs=>{ const complete=rs.filter(r=>r.inputTokens!==null&&r.outputTokens!==null), successes=rs.filter(r=>r.outcome==='success').length, total=complete.reduce((n,r)=>n+r.inputTokens+r.outputTokens,0); return {stateCoverage:rs.filter(r=>r.stateMeasurement==='measured').length,...Object.fromEntries(['intendedChanges','fulfilledChanges','missingChanges','unintendedChanges','actualChanges'].map(k=>[k,sum(rs.map(r=>r[k]))])),...costSummary(rs,calls.filter(c=>rs.some(r=>r.runId===c.runId))),opaqueRequests:sum(rs.map(r=>r.opaqueRequests)),opaqueVerified:sum(rs.map(r=>r.opaqueVerified)),uriMode:rs[0].uriMode,treatment:rs[0].treatment,model:rs[0].model,attempts:rs.length,successes,requests:sum(rs.map(r=>r.requests)),errors:sum(rs.map(r=>r.errors)),transportFailures:sum(rs.map(r=>r.transportFailures)),...Object.fromEntries([... 'EARDMI'].map(c=>[c,sum(rs.map(r=>r[c]))])),inputTokens:sum(rs.map(r=>r.inputTokens)),outputTokens:sum(rs.map(r=>r.outputTokens)),tokenCoverage:complete.length,tokensPerAttempt:complete.length?total/complete.length:null,tokensPerAchievement:complete.length===rs.length&&successes?total/successes:null}; });
     const comparisons = compare(runs);
     fs.mkdirSync(out,{recursive:false});
-    for(const [name,data] of Object.entries({'comparisons.json':JSON.stringify(comparisons,null,2),'report.md':report(comparisons),'calls.csv':csv(calls),'runs.csv':csv(runs),'requests.csv':csv(requests),'responses.csv':csv(responses),'summary.json':JSON.stringify(summary,null,2),'issues.json':JSON.stringify(issues,null,2),'provenance.json':JSON.stringify({version:'0.10-fr05c',manifestDigest:manifestBytes?hash(manifestBytes):null,historicalU0:historical,inputs,inclusionCriteria:manifest?.inclusionCriteria??'All enumerated JSONL inputs; identical run IDs and digests deduplicated; invalid runs excluded and recorded in issues.json',acceptedRunIds:runs.map(r=>r.runId),rejected:issues.map(({runId,digest})=>({runId,digest}))},null,2)})) fs.writeFileSync(path.join(out,name),data);
+    for(const [name,data] of Object.entries({'cohorts.json':JSON.stringify(cohortAudit,null,2),'comparisons.json':JSON.stringify(comparisons,null,2),'report.md':report(comparisons),'calls.csv':csv(calls),'runs.csv':csv(runs),'requests.csv':csv(requests),'responses.csv':csv(responses),'summary.json':JSON.stringify(summary,null,2),'issues.json':JSON.stringify(issues,null,2),'provenance.json':JSON.stringify({version:'0.11-fr06a',manifestDigest:manifestBytes?hash(manifestBytes):null,historicalU0:historical,inputs,inclusionCriteria:manifest?.inclusionCriteria??'All enumerated JSONL inputs; identical run IDs and digests deduplicated; invalid runs excluded and recorded in issues.json',acceptedRunIds:runs.map(r=>r.runId),rejected:issues.map(({runId,digest})=>({runId,digest}))},null,2)})) fs.writeFileSync(path.join(out,name),data);
     console.log(JSON.stringify({runs:runs.length,issues:issues.length,summary},null,2));
     if(issues.length) process.exitCode=1;
 }

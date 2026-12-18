@@ -18,7 +18,7 @@ export function dominates(a,b) {
 export function compare(runs) {
     const groups=new Map();
     for(const r of runs) {
-        const key=JSON.stringify([r.model,r.configuration,r.specification,r.controls,r.validity]);
+        const key=JSON.stringify([r.model,r.configuration,r.specification,r.controls,r.validity,r.cohort?.identity??null]);
         if(!groups.has(key)) groups.set(key,[]);
         groups.get(key).push(r);
     }
