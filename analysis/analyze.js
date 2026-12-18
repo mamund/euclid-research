@@ -5,6 +5,7 @@
  * Interface assessment uses only advertised fields; descriptive comparisons are generated separately.
  */
 import fs from 'node:fs';
+import { validateEvent, validateManifest } from './integrity.js';
 import { compare, report } from './comparison.js';
 import { callAccounting, cacheSummary, costSummary } from './accounting.js';
 import { initialAudit, auditTarget } from './disclosure.js';
@@ -67,12 +68,7 @@ function classify(request, entry, prior, input, index) {
 function analyze(events, digest, historicalU0) {
     const first = events[0];
     if (!first?.runId || events.some((e,i) => e?.runId !== first.runId || e.sequence !== i+1)) throw Error('Invalid run identity or sequence');
-    for (const e of events) {
-        if (!e || typeof e.type !== 'string' || !Number.isFinite(Date.parse(e.timestamp)) || !e.data || typeof e.data !== 'object' || Array.isArray(e.data)) throw Error('Invalid event envelope');
-        if (e.type === 'model.request' && typeof e.data.input !== 'string') throw Error('Invalid model input');
-        if (e.type === 'http.request' && (typeof e.data.method !== 'string' || typeof e.data.uri !== 'string')) throw Error('Invalid HTTP request');
-        if (e.type === 'http.response' && (!Number.isInteger(e.data.status) || e.data.status < 100 || e.data.status > 599 || typeof e.data.uri !== 'string' || typeof e.data.body !== 'string')) throw Error('Invalid HTTP response');
-    }
+    for (const e of events) validateEvent(e);
 
     const one = type => { const a = events.filter(e => e.type === type); if (a.length !== 1) throw Error(`Expected one ${type}`); return a[0]; };
     const start = one('run.started'), end = one('run.completed'), evaluation = one('evaluation.completed').data;
@@ -102,11 +98,11 @@ function analyze(events, digest, historicalU0) {
             requests.push(pending);
         }
         if (e.type === 'http.error') {
-            if (!pending) throw Error('Unmatched HTTP error');
+            if (!pending || pending.uri !== d.uri) throw Error('Unmatched HTTP error');
             pending.transportFailure = true; pending = null;
         }
         if (e.type === 'http.response') {
-            if (!pending) throw Error('Unmatched HTTP response');
+            if (!pending || pending.uri !== d.uri) throw Error('Unmatched HTTP response');
             pending.status = d.status; pending = null; prior.push(e);
             let b; try { b=JSON.parse(d.body); } catch { b=null; }
             responses.push({runId:first.runId,sequence:e.sequence,status:d.status,bytes:Buffer.byteLength(d.body||''),affordances:b?.affordances?.length||0,metadata:!!b?.metadata});
@@ -119,6 +115,7 @@ function analyze(events, digest, historicalU0) {
     const codes = Object.fromEntries([... 'EARDMI'].map(c=>[c,requests.filter(r=>r.code===c).length]));
     const paired = calls.filter(c=>c.cached!==null);
     const run = {runId:first.runId,digest,treatment:m.environment.treatment,uriMode:u,uriModeDerived:!m.environment.uriMode,goal:m.goalId,model:m.harness.model.name,configuration:m.harness.model.options,specification:start.data.specification,validity:end.data.validity,outcome:evaluation.status,stateMatches:evaluation.stateMatches,termination:end.data.reason,modelCalls,requests:requests.length,errors:requests.filter(r=>r.status>=400&&r.status<600).length,...codes,inputTokens:calls.length===modelCalls?sum(calls.map(c=>c.input)):null,outputTokens:calls.length===modelCalls?sum(calls.map(c=>c.output)):null,cachedTokens:sum(paired.map(c=>c.cached)),cacheCovered:paired.length,cachePairedInput:sum(paired.map(c=>c.input)),initialCached:calls[0]?.cached??null,invalidCache:calls.filter(c=>c.invalidCache).length,elapsedMs:Date.parse(end.timestamp)-Date.parse(start.timestamp)};
+    run.transportFailures = requests.filter(r => r.transportFailure).length;
     run.controls = {model:m.harness.model,limits:m.harness.limits,evaluator:m.evaluator===m.goalId?'reference-goal':m.evaluator,environment:m.environment.id};
     Object.assign(run,cacheSummary(calls,modelCalls));
     if(u==='U1') Object.assign(run,initialAudit(initialInput,mapping,finalMapping),{opaqueRequests:requests.filter(r=>r.opaqueAudit).length,opaqueVerified:requests.filter(r=>r.opaqueAudit?.status==='verified').length});
@@ -133,7 +130,11 @@ function csv(rows) {
 function main(args) {
     const outIndex=args.indexOf('--out'); if(outIndex<0||!args[outIndex+1]) throw Error('Use: node analysis/analyze.js INPUT... --out NEW_DIRECTORY [--historical-u0]');
     const out=args[outIndex+1], historical=args.includes('--historical-u0');
-    const paths=args.filter((a,i)=>i!==outIndex&&i!==outIndex+1&&a!=='--historical-u0').flatMap(files).sort();
+    const manifestIndex=args.indexOf('--manifest');
+    const manifestBytes=manifestIndex<0?null:fs.readFileSync(args[manifestIndex+1]);
+    const manifest=manifestBytes?JSON.parse(manifestBytes):null;
+    const expected=manifest?validateManifest(manifest):null;
+    const paths=args.filter((a,i)=>i!==outIndex&&i!==outIndex+1&&(manifestIndex<0||(i!==manifestIndex&&i!==manifestIndex+1))&&a!=='--historical-u0').flatMap(files).sort();
     const runs=[], requests=[], responses=[], calls=[], issues=[], seen=new Map(), inputs=[];
     for(const p of paths) {
         const bytes=fs.readFileSync(p), digest=hash(bytes);
@@ -147,13 +148,21 @@ function main(args) {
             const a=analyze(events,digest,historical); runs.push(a.run); requests.push(...a.requests); responses.push(...a.responses); calls.push(...a.calls);
         } catch(e) { issues.push({runId:id,digest,message:e.message}); }
     }
-    if(issues.some(i=>i.message==='Conflicting duplicate run ID')) throw Error('Conflicting duplicate evidence; analysis rejected');
+    if (expected) {
+        for (const r of runs) if (expected.get(r.runId)!==r.digest) issues.push({runId:r.runId,digest:r.digest,message:'Unexpected run or digest mismatch'});
+        for (const [runId,digest] of expected) if (!runs.some(r=>r.runId===runId&&r.digest===digest)) issues.push({runId,digest,message:'Manifest run missing or rejected'});
+    }
+    if (issues.some(i=>i.message==='Conflicting duplicate run ID') || (expected && issues.length)) {
+        // Keep fatal diagnostics outside the output directory; never publish partial results.
+        fs.writeFileSync(out+'.rejected.json',JSON.stringify({issues,inputs},null,2),{flag:'wx'});
+        throw Error('Corpus rejected; see rejection ledger');
+    }
     const groups={};
     for(const r of runs) { const key=JSON.stringify([r.uriMode,r.treatment,r.model,r.configuration,r.specification]); (groups[key]??=[]).push(r); }
-    const summary=Object.values(groups).map(rs=>{ const complete=rs.filter(r=>r.inputTokens!==null&&r.outputTokens!==null), successes=rs.filter(r=>r.outcome==='success').length, total=complete.reduce((n,r)=>n+r.inputTokens+r.outputTokens,0); return {...costSummary(rs,calls.filter(c=>rs.some(r=>r.runId===c.runId))),opaqueRequests:sum(rs.map(r=>r.opaqueRequests)),opaqueVerified:sum(rs.map(r=>r.opaqueVerified)),uriMode:rs[0].uriMode,treatment:rs[0].treatment,model:rs[0].model,attempts:rs.length,successes,requests:sum(rs.map(r=>r.requests)),errors:sum(rs.map(r=>r.errors)),...Object.fromEntries([... 'EARDMI'].map(c=>[c,sum(rs.map(r=>r[c]))])),inputTokens:sum(rs.map(r=>r.inputTokens)),outputTokens:sum(rs.map(r=>r.outputTokens)),tokenCoverage:complete.length,tokensPerAttempt:complete.length?total/complete.length:null,tokensPerAchievement:complete.length===rs.length&&successes?total/successes:null}; });
+    const summary=Object.values(groups).map(rs=>{ const complete=rs.filter(r=>r.inputTokens!==null&&r.outputTokens!==null), successes=rs.filter(r=>r.outcome==='success').length, total=complete.reduce((n,r)=>n+r.inputTokens+r.outputTokens,0); return {...costSummary(rs,calls.filter(c=>rs.some(r=>r.runId===c.runId))),opaqueRequests:sum(rs.map(r=>r.opaqueRequests)),opaqueVerified:sum(rs.map(r=>r.opaqueVerified)),uriMode:rs[0].uriMode,treatment:rs[0].treatment,model:rs[0].model,attempts:rs.length,successes,requests:sum(rs.map(r=>r.requests)),errors:sum(rs.map(r=>r.errors)),transportFailures:sum(rs.map(r=>r.transportFailures)),...Object.fromEntries([... 'EARDMI'].map(c=>[c,sum(rs.map(r=>r[c]))])),inputTokens:sum(rs.map(r=>r.inputTokens)),outputTokens:sum(rs.map(r=>r.outputTokens)),tokenCoverage:complete.length,tokensPerAttempt:complete.length?total/complete.length:null,tokensPerAchievement:complete.length===rs.length&&successes?total/successes:null}; });
     const comparisons = compare(runs);
     fs.mkdirSync(out,{recursive:false});
-    for(const [name,data] of Object.entries({'comparisons.json':JSON.stringify(comparisons,null,2),'report.md':report(comparisons),'calls.csv':csv(calls),'runs.csv':csv(runs),'requests.csv':csv(requests),'responses.csv':csv(responses),'summary.json':JSON.stringify(summary,null,2),'issues.json':JSON.stringify(issues,null,2),'provenance.json':JSON.stringify({version:'0.6-fr04b',historicalU0:historical,inputs,inclusionCriteria:'All enumerated JSONL inputs; identical run IDs and digests deduplicated; invalid runs excluded and recorded in issues.json',acceptedRunIds:runs.map(r=>r.runId),rejected:issues.map(({runId,digest})=>({runId,digest}))},null,2)})) fs.writeFileSync(path.join(out,name),data);
+    for(const [name,data] of Object.entries({'comparisons.json':JSON.stringify(comparisons,null,2),'report.md':report(comparisons),'calls.csv':csv(calls),'runs.csv':csv(runs),'requests.csv':csv(requests),'responses.csv':csv(responses),'summary.json':JSON.stringify(summary,null,2),'issues.json':JSON.stringify(issues,null,2),'provenance.json':JSON.stringify({version:'0.7-fr04c',manifestDigest:manifestBytes?hash(manifestBytes):null,historicalU0:historical,inputs,inclusionCriteria:manifest?.inclusionCriteria??'All enumerated JSONL inputs; identical run IDs and digests deduplicated; invalid runs excluded and recorded in issues.json',acceptedRunIds:runs.map(r=>r.runId),rejected:issues.map(({runId,digest})=>({runId,digest}))},null,2)})) fs.writeFileSync(path.join(out,name),data);
     console.log(JSON.stringify({runs:runs.length,issues:issues.length,summary},null,2));
     if(issues.length) process.exitCode=1;
 }

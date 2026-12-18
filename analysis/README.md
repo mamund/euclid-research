@@ -81,3 +81,19 @@ and routed U1 differ in apparatus generation; contrasts are descriptive. No adja
 S/A comparisons exist in the four-corner corpus. No optimality threshold is inferred.
 The complexity lookup is limited to goal suite v0.4. Formal repetition matching,
 full independent classification audit and apparatus revision pinning remain pending.
+
+### Explicit corpus selection (FR-04c)
+
+For a frozen corpus, supply `--manifest FILE` alongside the input paths and
+`--out NEW_DIRECTORY`. The manifest is JSON with `version: 1`, a nonempty
+`inclusionCriteria` string and `runs`, an array of `{runId, digest}` entries
+(SHA-256 of raw JSONL bytes). Every accepted run must match exactly and every
+manifest entry must be present. Identical copies are deduplicated. Any ingestion
+issue in manifest mode rejects the corpus. Conflicting duplicates also reject
+unmanifested analysis. Fatal diagnostics are written to `NEW_DIRECTORY.rejected.json`
+without creating the analytical output directory; use a fresh destination.
+Manifest preparation and approval must precede publication analysis.
+
+Transport failures are counted separately in runs and summaries; HTTP status
+errors retain their existing definition. Structural event validation covers the
+reference trace event types, with optional measurement fields kept nullable.
