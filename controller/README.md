@@ -65,3 +65,5 @@ before evidence creation cannot be collected. A copy failure reports
 record. Collection is optional and occurs after the evidence recorder closes.
 The default `review/` directory is ignored by Git; other destinations may need
 local ignore rules. Review evidence for sensitive content before sharing.
+
+Reference experiments accept `--uri-mode U0` or `--uri-mode U1`. U1 records the private mapping and seed in evidence, outside model context. See `research/uri-predictability.md`.

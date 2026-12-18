@@ -162,3 +162,37 @@ for (let s = 0; s <= 3; s++) {
         });
     }
 }
+
+test('U1 controller exposes addresses through observations only', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'euclid-uri-'));
+    const probe = createServer();
+    await new Promise(resolve => probe.listen(0, '127.0.0.1', resolve));
+    const port = probe.address().port;
+    await new Promise(resolve => probe.close(resolve));
+    const manifest = await json('../experiments/reference/G01.json');
+    manifest.environment.uriMode = 'U1';
+    manifest.harness.entryUri = `http://127.0.0.1:${port}/`;
+    let step = 0;
+    try {
+        const result = await experiment(manifest, { evidenceDir: dir, modelFactory: () => ({
+            provenance: async () => ({}), generate: async context => {
+                if (step++ === 0) {
+                    assert.ok(!context.includes('/r/'));
+                    return { output: JSON.stringify(request('GET', '/')) };
+                }
+                if (step === 2) {
+                    const href = context.match(/\/r\/[a-f0-9]{32}/)?.[0];
+                    assert.ok(href);
+                    return { output: JSON.stringify(request('GET', href)) };
+                }
+                return { output: JSON.stringify({ action: 'stop', outcome: 'success', result: 'Done' }) };
+            }
+        }) });
+        assert.equal(result.evaluation, 'success');
+        const events = (await readFile(result.path, 'utf8')).trim().split('\n').map(JSON.parse);
+        const mapping = events.find(e => e.type === 'environment.uriMapping').data;
+        assert.equal(mapping.mode, 'U1');
+        assert.ok(mapping.seed);
+        assert.ok(!events.find(e => e.type === 'run.started').data.startingContext.includes(mapping.seed));
+    } finally { await rm(dir, { recursive: true, force: true }); }
+});

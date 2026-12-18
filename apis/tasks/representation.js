@@ -8,6 +8,7 @@
  * Runtime: Node.js 22+ (ES modules).
  */
 
+import { createUriMap } from './uri-map.js';
 import { readFileSync } from 'node:fs';
 
 const registry = JSON.parse(readFileSync(
@@ -43,19 +44,14 @@ function renderInput(relation, input, semanticLevel) {
     };
 }
 
-function renderAffordance(relation, id, semanticLevel, affordanceLevel) {
+function renderAffordance(relation, id, semanticLevel, affordanceLevel, uriMap) {
     const operation = registry.operations[relation];
-    const href = operation.href.replace('{id}', () => {
-        if (id === undefined) {
-            throw new Error(`Missing identifier for ${relation}`);
-        }
-        return encodeURIComponent(id);
-    });
+    const { href, method } = uriMap.binding(relation, id);
     return {
         rel: relation,
         href,
         ...annotations(operation, semanticLevel),
-        ...(affordanceLevel >= 2 ? { method: operation.method } : {}),
+        ...(affordanceLevel >= 2 ? { method } : {}),
         ...(affordanceLevel >= 3 ? {
             inputs: operation.inputs.map(input => renderInput(relation, input, semanticLevel)),
             ...(operation.mediaType ? { mediaType: operation.mediaType } : {}),
@@ -64,7 +60,7 @@ function renderAffordance(relation, id, semanticLevel, affordanceLevel) {
     };
 }
 
-export function createRenderer(treatment = 'S0A0') {
+export function createRenderer(treatment = 'S0A0', uriMap = createUriMap()) {
     if (!validTreatment(treatment)) {
         throw new Error(`Unsupported representation treatment: ${treatment}`);
     }
@@ -88,9 +84,9 @@ export function createRenderer(treatment = 'S0A0') {
             // Collection links correspond only to records returned by this request.
             envelope.affordances = registry.placements[kind].flatMap(relation => {
                 if (relation === 'readTask (each returned record)') {
-                    return data.tasks.map(task => renderAffordance('readTask', task.id, semanticLevel, affordanceLevel));
+                    return data.tasks.map(task => renderAffordance('readTask', task.id, semanticLevel, affordanceLevel, uriMap));
                 }
-                return [renderAffordance(relation, kind === 'item' ? data.id : undefined, semanticLevel, affordanceLevel)];
+                return [renderAffordance(relation, kind === 'item' ? data.id : undefined, semanticLevel, affordanceLevel, uriMap)];
             });
         }
         return envelope;

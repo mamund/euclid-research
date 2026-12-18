@@ -15,6 +15,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { createStore, InputError, validDate } from './store.js';
+import { createUriMap } from './uri-map.js';
 import { createRenderer } from './representation.js';
 
 export const loadFixture = async () => JSON.parse(await readFile(new URL('../../research/goals/fixture.json', import.meta.url), 'utf8'));
@@ -75,9 +76,11 @@ function filters(params) {
     return result;
 }
 
-export function createTasksServer(fixture, { treatment = 'S0A0' } = {}) {
-    const render = createRenderer(treatment);
+export function createTasksServer(fixture, { treatment = 'S0A0', uriMode = 'U0', uriSeed }  = {}) {
+    const uriMap = createUriMap(uriMode, uriSeed);
+    const render = createRenderer(treatment, uriMap);
     const store = createStore(fixture);
+    for (const task of fixture.tasks) uriMap.register(task.id);
     const server = createServer(async (req, res) => {
         const send = (status, data, headers = {}) => {
             res.writeHead(status, { ...(status === 204 ? {} : { 'content-type': 'application/json' }), ...headers });
@@ -88,24 +91,22 @@ export function createTasksServer(fixture, { treatment = 'S0A0' } = {}) {
         try {
             // Resolve the route and allowed methods before dispatching to the store.
             const url = new URL(req.url, 'http://localhost');
-            const path = url.pathname;
-            const item = /^\/tasks\/(\d+)(?:\/(markCompleted|markIncomplete|updateDateDue))?$/.exec(path);
-            const allowed = path === '/' ? ['GET'] : path === '/tasks' ? ['GET', 'POST'] : item ? (item[2] ? ['POST'] : ['GET', 'PATCH', 'DELETE']) : null;
-            if (!allowed)
-                return fail(404);
-            if (!allowed.includes(req.method))
-                return fail(405, { allow: allowed.join(', ') });
-            if (!(path === '/tasks' && req.method === 'GET') && url.search)
+            const routes = uriMap.resolve(url.pathname);
+            if (!routes) return fail(404);
+            const allowed = [...new Set(routes.map(route => route.method))];
+            const route = routes.find(route => route.method === req.method);
+            if (!route) return fail(405, { allow: allowed.join(', ') });
+            const { operation, id } = route;
+            if (!['listTasks', 'filterTasks'].includes(operation) && url.search)
                 throw new InputError();
-            if (path === '/')
-                return ok(200, 'root', {});
-            if (path === '/tasks') {
-                if (req.method === 'GET')
-                    return ok(200, 'collection', { tasks: store.list(filters(url.searchParams)) });
+            if (operation === 'discover') return ok(200, 'root', {});
+            if (['listTasks', 'filterTasks'].includes(operation))
+                return ok(200, 'collection', { tasks: store.list(filters(url.searchParams)) });
+            if (operation === 'createTask') {
                 const task = store.create(await body(req));
-                return ok(201, 'item', task, { location: `/tasks/${task.id}` });
+                uriMap.register(task.id);
+                return ok(201, 'item', task, { location: uriMap.binding('readTask', task.id).href });
             }
-            const [, id, action] = item;
             if (!store.read(id))
                 return fail(404);
             if (req.method === 'GET')
@@ -118,11 +119,11 @@ export function createTasksServer(fixture, { treatment = 'S0A0' } = {}) {
             let task;
             if (req.method === 'PATCH')
                 task = store.update(id, await body(req));
-            else if (action === 'updateDateDue')
+            else if (operation === 'updateDateDue')
                 task = store.updateDateDue(id, await body(req));
             else {
                 await body(req, false);
-                task = store[action](id);
+                task = store[operation](id);
             }
             return task ? ok(200, 'item', task) : fail(404);
         }
@@ -130,10 +131,10 @@ export function createTasksServer(fixture, { treatment = 'S0A0' } = {}) {
             return fail(error instanceof InputError ? 400 : error instanceof HttpError ? error.status : 500);
         }
     });
-    return { server, store };
+    return { server, store, uriMap };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-    const { server } = createTasksServer(await loadFixture(), { treatment: process.env.EUCLID_TREATMENT ?? 'S0A0' });
+    const { server } = createTasksServer(await loadFixture(), { treatment: process.env.EUCLID_TREATMENT ?? 'S0A0', uriMode: process.env.EUCLID_URI_MODE ?? 'U0', uriSeed: process.env.EUCLID_URI_SEED });
     server.listen(Number(process.env.PORT ?? 8080), '127.0.0.1', () => console.log(`Tasks API listening on http://127.0.0.1:${server.address().port}`));
 }

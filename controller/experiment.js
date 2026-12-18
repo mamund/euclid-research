@@ -26,6 +26,7 @@ import { createTasksServer } from '../apis/tasks-siren/server.js';
 import { validateSemanticLevel } from '../apis/tasks-siren/representation.js';
 import { evaluate } from '../evaluators/tasks-siren.js';
 import { createTasksServer as createReferenceServer } from '../apis/tasks/server.js';
+import { validUriMode } from '../apis/tasks/uri-map.js';
 import { validTreatment } from '../apis/tasks/representation.js';
 import { evaluateGoal } from '../evaluators/tasks.js';
 import { isDeepStrictEqual as equal } from 'node:util';
@@ -39,6 +40,8 @@ export async function experiment(manifest, { modelFactory = createModel, evidenc
     validateConfig(config);
     const reference = manifest.environment?.id === 'tasks';
     let goal, fixture, specification, semanticLevel;
+    const uriMode = manifest.environment?.uriMode ?? 'U0';
+    if (!validUriMode(uriMode) || (!reference && uriMode !== 'U0')) throw Error('Unsupported URI mode');
     if (reference) {
         const env = manifest.environment;
         if (manifest.classification !== 'development' || manifest.version !== '0.2' ||
@@ -82,7 +85,7 @@ export async function experiment(manifest, { modelFactory = createModel, evidenc
             console.error(`[${((performance.now() - started) / 1000).toFixed(1)}s] ${type}${detail}`);
         }
     };
-    let server, summary, phase = 'initialization';
+    let server, summary, uriMap, phase = 'initialization';
     try {
         const prompt = await readFile(config.prompt, 'utf8');
         const model = modelFactory(config.model);
@@ -104,13 +107,14 @@ export async function experiment(manifest, { modelFactory = createModel, evidenc
         // Verify both fixture bytes and the instantiated state before execution.
         let env, before, verified, snapshot;
         if (reference) {
-            env = createReferenceServer(fixture, { treatment: manifest.environment.treatment });
+            env = createReferenceServer(fixture, { treatment: manifest.environment.treatment, uriMode });
+            uriMap = env.uriMap;
             server = env.server;
             snapshot = env.store.snapshot;
             before = snapshot();
             verified = equal(before, { tasks: fixture.tasks, nextId: fixture.nextId });
             await record('environment.verified', { verified, specification,
-                treatment: manifest.environment.treatment, before });
+                treatment: manifest.environment.treatment, uriMode, uriMapping: uriMap.evidence(), before });
         } else {
             const bytes = await readFile(fixtureUrl), pilotFixture = JSON.parse(bytes);
             env = createTasksServer(pilotFixture, semanticLevel);
@@ -156,6 +160,7 @@ export async function experiment(manifest, { modelFactory = createModel, evidenc
             await new Promise((resolve, reject) => server.close(e => e ? reject(e) : resolve()));
         }
         try {
+            if (uriMap) await record('environment.uriMapping', uriMap.evidence());
             await record('run.completed', summary);
         }
         finally {
@@ -168,7 +173,7 @@ export async function experiment(manifest, { modelFactory = createModel, evidenc
             const safe = value => String(value).replace(/[^a-zA-Z0-9._-]/g, '_');
             const name = [manifest.goalId ?? manifest.id,
                 manifest.environment.treatment ?? manifest.environment.condition,
-                config.model.name, id].map(safe).join('-') + '.jsonl';
+                ...(uriMode === 'U1' ? [uriMode] : []), config.model.name, id].map(safe).join('-') + '.jsonl';
             await mkdir(collectDir, { recursive: true });
             const collectedPath = join(collectDir, name);
             await copyFile(path, collectedPath, constants.COPYFILE_EXCL);
@@ -183,17 +188,22 @@ export async function experiment(manifest, { modelFactory = createModel, evidenc
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
     try {
         const { values, positionals } = parseArgs({
-            options: { progress: { type: 'boolean' }, collect: { type: 'string' }, treatment: { type: 'string' } },
+            options: { progress: { type: 'boolean' }, collect: { type: 'string' }, treatment: { type: 'string' }, 'uri-mode': { type: 'string' } },
             allowPositionals: true
         });
         if (positionals.length !== 1 || values.collect === '')
-            throw Error('Usage: npm run experiment -- experiments/EXP-001.json [--progress] [--collect DIR] [--treatment S0A0]');
+            throw Error('Usage: npm run experiment -- experiments/EXP-001.json [--progress] [--collect DIR] [--treatment S0A0] [--uri-mode U1]');
         const manifest = JSON.parse(await readFile(positionals[0], 'utf8'));
         if (values.treatment !== undefined) {
             if (manifest.environment?.id !== 'tasks' || !validTreatment(values.treatment))
                 throw Error('Treatment override requires a reference manifest and valid S/A treatment');
             manifest.environment.treatment = values.treatment;
             manifest.id = `DEV-${values.treatment}-${manifest.goalId}`;
+        }
+        if (values['uri-mode'] !== undefined) {
+            if (manifest.environment?.id !== 'tasks' || !validUriMode(values['uri-mode']))
+                throw Error('URI mode requires a reference manifest and U0 or U1');
+            manifest.environment.uriMode = values['uri-mode'];
         }
         const result = await experiment(manifest, {
             progress: values.progress, collectDir: values.collect

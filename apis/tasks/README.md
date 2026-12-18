@@ -18,3 +18,7 @@ Restart the process to reset the fixture and ID allocator. Programmatic consumer
 The HTTP interface defaults to S0A0. Start the complete S3A3 reference with `EUCLID_TREATMENT=S3A3 node apis/tasks/server.js`, or use `createTasksServer(fixture, { treatment: 'S3A3' })`. Unsupported treatments fail at startup. The renderer reads representation registry v0.3; selection is not exposed in the response. The business store is independent of HTTP and representation metadata. All sixteen treatments are implemented; select any S0A0–S3A3 identifier. Run `node --test test/tasks-matrix.test.js` for matrix contract tests. Run `node --test test/tasks-s3a3.test.js` for deterministic S3A3 acceptance tests. Reference manifests target this service; historical pilot manifests retain the legacy service. Do not use this baseline as formal experimental evidence yet.
 
 Implementation choices: request bodies are capped at 64 KiB (413); parameterless mutation requests reject nonempty bodies (400); query parameters outside collection retrieval are rejected (400). Error messages are generic. This is a local laboratory service, not a production multi-user API.
+
+### URI predictability
+
+Set `EUCLID_URI_MODE=U1` to use opaque addresses. U0 is the default. See `research/uri-predictability.md` for mapping and replay details.
