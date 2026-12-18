@@ -1,0 +1,48 @@
+[
+  {
+    "id": "D01",
+    "mode": "identical",
+    "expected": {
+      "exit": 0,
+      "runs": 1,
+      "issues": 0,
+      "inputs": 1
+    }
+  },
+  {
+    "id": "D02",
+    "mode": "conflicting",
+    "expected": {
+      "exit": 1,
+      "output": false
+    }
+  },
+  {
+    "id": "D03",
+    "mode": "incomplete",
+    "expected": {
+      "exit": 1,
+      "runs": 1,
+      "issues": 1,
+      "issueDigest": true
+    }
+  },
+  {
+    "id": "D04",
+    "mode": "malformed",
+    "expected": {
+      "exit": 1,
+      "runs": 1,
+      "issues": 1,
+      "issueDigest": true
+    }
+  },
+  {
+    "id": "D05",
+    "mode": "incomplete-first",
+    "expected": {
+      "exit": 1,
+      "output": false
+    }
+  }
+]
