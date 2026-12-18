@@ -116,3 +116,16 @@ test('unknown costs cannot dominate',()=>{
 test('different controls are not pooled',()=>{
     assert.equal(compare([sampleRun('S0A0','G01',10,{controls:{limit:1}}),sampleRun('S0A3','G01',20,{controls:{limit:2}})]).cohorts.length,2);
 });
+
+// FR-04: Regression checks for exposure recency and unsupported structures.
+test('latest exposed response determines recency', () => {
+    const a = response(1, [{href:'/tasks'}]);
+    const b = response(2, []);
+    assert.equal(classify(req('/tasks'), entry, [a,b], input([a]), 2).code, 'A');
+});
+test('unsupported affordance containers and entries are indeterminate', () => {
+    for (const shape of [{href:'/tasks'}, null, [null], [{}]]) {
+        const a = response(1, shape);
+        assert.equal(classify(req('/tasks'), entry, [a], input([a]), 1).code, 'I');
+    }
+});

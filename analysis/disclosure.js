@@ -17,7 +17,7 @@ export function auditTarget(request, entry, prior, seen, mapping, final, matches
         const r=event.data;
         const exposed=seen.some(o=>JSON.stringify(o)===JSON.stringify(r));
         let body; try {body=JSON.parse(r.body);} catch {body=null;}
-        for(const a of body?.affordances||[]) if(matches(target,a.href,r.uri)) disclosures.push({sequence:event.sequence,channel:'affordance',exposed});
+        for(const a of Array.isArray(body?.affordances)?body.affordances:[]) if(typeof a?.href==='string' && matches(target,a.href,r.uri)) disclosures.push({sequence:event.sequence,channel:'affordance',exposed});
         const location=Object.entries(r.headers||{}).find(([k])=>k.toLowerCase()==='location')?.[1];
         if(location&&matches(target,location,r.uri)) disclosures.push({sequence:event.sequence,channel:'location',exposed});
     }

@@ -37,22 +37,26 @@ function classify(request, entry, prior, input, index) {
     const seen = observations(input);
     const candidates = [];
     let uncertain = false;
+    let latestAvailable;
     let disclosed = matches(target, entry, entry);
     for (const event of prior) {
         const r = event.data;
         if (!seen.some(o => JSON.stringify(o) === JSON.stringify(r))) { uncertain = true; continue; }
+        latestAvailable = event.sequence;
         const location = Object.entries(r.headers || {}).find(([k]) => k.toLowerCase() === 'location')?.[1];
         if (location && matches(target, location, r.uri)) disclosed = true;
         if (!r.body) continue;
         let body;
         try { body = JSON.parse(r.body); } catch { uncertain = true; continue; }
         if (!body || typeof body !== 'object') { uncertain = true; continue; }
+        if (Object.hasOwn(body, 'affordances') && !Array.isArray(body.affordances)) { uncertain = true; continue; }
         for (const a of body.affordances || []) {
+            if (!a || typeof a.href !== 'string' || !address(a.href, r.uri)) { uncertain = true; continue; }
             if (!matches(target, a.href, r.uri)) continue;
             candidates.push({sequence:event.sequence, rel:a.rel, ...assessInterface(request, target, a)});
         }
     }
-    const code = candidates.some(c => c.sequence === prior.at(-1)?.sequence) ? 'A' : candidates.length ? 'R' : disclosed ? 'D' : uncertain ? 'I' : 'M';
+    const code = candidates.some(c => c.sequence === latestAvailable) ? 'A' : candidates.length ? 'R' : disclosed ? 'D' : uncertain ? 'I' : 'M';
     return {code,candidates};
 }
 function analyze(events, digest, historicalU0) {
@@ -60,25 +64,34 @@ function analyze(events, digest, historicalU0) {
     if (!first?.runId || events.some((e,i) => e.runId !== first.runId || e.sequence !== i+1)) throw Error('Invalid run identity or sequence');
     const one = type => { const a = events.filter(e => e.type === type); if (a.length !== 1) throw Error(`Expected one ${type}`); return a[0]; };
     const start = one('run.started'), end = one('run.completed'), evaluation = one('evaluation.completed').data;
-    const mapping = one('environment.verified').data.uriMapping; one('run.terminated');
+    const verified = one('environment.verified'), terminated = one('run.terminated');
+    if (start !== first || end !== events.at(-1) || !(start.sequence < verified.sequence && verified.sequence < terminated.sequence && terminated.sequence < one('evaluation.completed').sequence)) throw Error('Invalid lifecycle ordering');
+    const mapping = verified.data.uriMapping;
     const finalMapping = events.find(e=>e.type==='environment.uriMapping')?.data;
     const m = start.data.manifest, u = m.environment.uriMode || (historicalU0 ? 'U0' : null);
     if (!u) throw Error('Missing URI mode; explicit historical U0 rule required');
     const requests = [], responses = [], calls = [], prior = [];
-    let input, initialInput, pending, modelCalls = 0;
+    let input, initialInput, pending, modelPending = false, modelCalls = 0;
     for (const e of events) {
         const d = e.data;
-        if (e.type === 'model.request') { input = d.input; if(modelCalls===0) initialInput=input; modelCalls++; }
+        if (['model.request','model.response','http.request','http.response','http.error'].includes(e.type) && !(e.sequence > verified.sequence && e.sequence < terminated.sequence)) throw Error('Execution event outside lifecycle');
+        if (e.type === 'model.request') { if (modelPending || pending) throw Error('Unmatched prior request'); modelPending = true; input = d.input; if(modelCalls===0) initialInput=input; modelCalls++; }
         if (e.type === 'model.response') {
+            if (!modelPending) throw Error('Unmatched model response');
+            modelPending = false;
             calls.push({runId:first.runId,sequence:e.sequence,...callAccounting(d,modelCalls-1)});
         }
         if (e.type === 'http.request') {
-            if (pending) throw Error('Unmatched HTTP request');
+            if (pending || modelPending) throw Error('Unmatched prior request');
             pending = {runId:first.runId, sequence:e.sequence, method:d.method, uri:d.uri, ...classify(d,m.harness.entryUri,prior,input,requests.length)};
             pending.operationMatch = operationMatch(pending.candidates, pending.code);
             pending.historicalMatch = pending.candidates.some(c => c.historicalMatch);
             if(u==='U1') pending.opaqueAudit=auditTarget(d,m.harness.entryUri,prior,observations(input),mapping,finalMapping,matches);
             requests.push(pending);
+        }
+        if (e.type === 'http.error') {
+            if (!pending) throw Error('Unmatched HTTP error');
+            pending.transportFailure = true; pending = null;
         }
         if (e.type === 'http.response') {
             if (!pending) throw Error('Unmatched HTTP response');
@@ -88,6 +101,8 @@ function analyze(events, digest, historicalU0) {
         }
     }
     if (pending) throw Error('Unmatched final HTTP request');
+    if (modelPending && !events.some(e => e.type === 'run.error' && e.data.phase === 'model' && e.sequence > events.findLast(x => x.type === 'model.request').sequence && e.sequence < terminated.sequence)) throw Error('Unmatched final model request');
+    if (modelCalls !== terminated.data.steps || modelCalls !== end.data.steps || requests.length !== terminated.data.requests || terminated.data.reason !== end.data.reason) throw Error('Recorded execution counters disagree');
     if (requests.length !== end.data.requests || evaluation.status !== end.data.evaluation) throw Error('Recorded counters/outcome disagree');
     const codes = Object.fromEntries([... 'EARDMI'].map(c=>[c,requests.filter(r=>r.code===c).length]));
     const paired = calls.filter(c=>c.cached!==null);
@@ -123,7 +138,7 @@ function main(args) {
     const summary=Object.values(groups).map(rs=>{ const complete=rs.filter(r=>r.inputTokens!==null&&r.outputTokens!==null), successes=rs.filter(r=>r.outcome==='success').length, total=complete.reduce((n,r)=>n+r.inputTokens+r.outputTokens,0); return {...costSummary(rs,calls.filter(c=>rs.some(r=>r.runId===c.runId))),opaqueRequests:sum(rs.map(r=>r.opaqueRequests)),opaqueVerified:sum(rs.map(r=>r.opaqueVerified)),uriMode:rs[0].uriMode,treatment:rs[0].treatment,model:rs[0].model,attempts:rs.length,successes,requests:sum(rs.map(r=>r.requests)),errors:sum(rs.map(r=>r.errors)),...Object.fromEntries([... 'EARDMI'].map(c=>[c,sum(rs.map(r=>r[c]))])),inputTokens:sum(rs.map(r=>r.inputTokens)),outputTokens:sum(rs.map(r=>r.outputTokens)),tokenCoverage:complete.length,tokensPerAttempt:complete.length?total/complete.length:null,tokensPerAchievement:complete.length===rs.length&&successes?total/successes:null}; });
     const comparisons = compare(runs);
     fs.mkdirSync(out,{recursive:false});
-    for(const [name,data] of Object.entries({'comparisons.json':JSON.stringify(comparisons,null,2),'report.md':report(comparisons),'calls.csv':csv(calls),'runs.csv':csv(runs),'requests.csv':csv(requests),'responses.csv':csv(responses),'summary.json':JSON.stringify(summary,null,2),'issues.json':JSON.stringify(issues,null,2),'provenance.json':JSON.stringify({version:'0.4-increment',historicalU0:historical,inputs},null,2)})) fs.writeFileSync(path.join(out,name),data);
+    for(const [name,data] of Object.entries({'comparisons.json':JSON.stringify(comparisons,null,2),'report.md':report(comparisons),'calls.csv':csv(calls),'runs.csv':csv(runs),'requests.csv':csv(requests),'responses.csv':csv(responses),'summary.json':JSON.stringify(summary,null,2),'issues.json':JSON.stringify(issues,null,2),'provenance.json':JSON.stringify({version:'0.5-fr04',historicalU0:historical,inputs},null,2)})) fs.writeFileSync(path.join(out,name),data);
     console.log(JSON.stringify({runs:runs.length,issues:issues.length,summary},null,2));
     if(issues.length) process.exitCode=1;
 }
