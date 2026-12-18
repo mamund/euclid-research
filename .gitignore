@@ -26,3 +26,9 @@ Thumbs.db
 /review/
 /analysis-output/
 /analysis/output/
+
+# Legacy local output and configuration
+/analysis-output-02/
+/ollama-env.txt
+/scripts/s3a3-validation.log
+/scripts/tasks-output.txt

@@ -28,6 +28,12 @@ EUCLID investigates this question through controlled experiments with remotely h
 
 Use Node.js 22 or later. For remote inference, follow the [Ollama Cloud setup instructions](models/README.md#ollama-cloud-development-runs), including session-based and optional persistent API key configuration, troubleshooting and a sample experiment command. Local inference remains supported.
 
+## Offline tests
+
+Run `npm test` from the repository root. The default suite is restricted to `test/*.test.js` and does not invoke the live provider isolation script. Invoke `scripts/test-provider-isolation.js` separately when intentionally conducting a provider experiment.
+
+Keep working traces in `review/`, generated analysis in `analysis/output/`, and local diagnostic logs in `evidence/local/`. These directories are ignored by Git; preserve research evidence separately.
+
 ## Repository organization
 
 | Directory | Responsibility |

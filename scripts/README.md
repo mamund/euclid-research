@@ -30,16 +30,22 @@ bash scripts/tasks-s3a3-demo.sh --verbose
 
 Adds shell-escaped `curl` commands, request arguments and bodies, actual and expected HTTP status codes, formatted JSON responses, and detailed validation values. The short option `-v` is equivalent.
 
+Create the ignored local evidence directory before saving transcripts:
+
+```bash
+mkdir -p evidence/local
+```
+
 ### Save standard output to a file
 
 ```bash
-bash scripts/tasks-s3a3-demo.sh > s3a3-summary.log 2>&1
+bash scripts/tasks-s3a3-demo.sh > evidence/local/s3a3-summary.log 2>&1
 ```
 
 ### Save a detailed transcript to a file
 
 ```bash
-bash scripts/tasks-s3a3-demo.sh --verbose > s3a3-validation.log 2>&1
+bash scripts/tasks-s3a3-demo.sh --verbose > evidence/local/s3a3-validation.log 2>&1
 ```
 
 Both commands capture standard output and standard error, including HTTP request diagnostics. Existing log files with the same name are overwritten.
@@ -48,7 +54,7 @@ Both commands capture standard output and standard error, including HTTP request
 
 ```bash
 set -o pipefail
-bash scripts/tasks-s3a3-demo.sh --verbose 2>&1 | tee s3a3-validation.log
+bash scripts/tasks-s3a3-demo.sh --verbose 2>&1 | tee evidence/local/s3a3-validation.log
 ```
 
 `pipefail` preserves a failing script status when output is piped through `tee`.
@@ -56,7 +62,7 @@ bash scripts/tasks-s3a3-demo.sh --verbose 2>&1 | tee s3a3-validation.log
 ### Bash execution trace (debugging)
 
 ```bash
-bash -x scripts/tasks-s3a3-demo.sh > s3a3-debug.log 2>&1
+bash -x scripts/tasks-s3a3-demo.sh > evidence/local/s3a3-debug.log 2>&1
 ```
 
 Includes internal shell commands, variable expansions and validation operations. Use this for debugging rather than routine evidence collection.
