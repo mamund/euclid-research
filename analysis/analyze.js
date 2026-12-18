@@ -38,13 +38,17 @@ function classify(request, entry, prior, input, index) {
     const candidates = [];
     let uncertain = false;
     let latestAvailable;
+    let firstDisclosure = null;
     let disclosed = matches(target, entry, entry);
     for (const event of prior) {
         const r = event.data;
         if (!seen.some(o => JSON.stringify(o) === JSON.stringify(r))) { uncertain = true; continue; }
         latestAvailable = event.sequence;
         const location = Object.entries(r.headers || {}).find(([k]) => k.toLowerCase() === 'location')?.[1];
-        if (location && matches(target, location, r.uri)) disclosed = true;
+        if (location && matches(target, location, r.uri)) {
+            disclosed = true;
+            firstDisclosure ??= {sequence:event.sequence,channel:'location'};
+        }
         if (!r.body) continue;
         let body;
         try { body = JSON.parse(r.body); } catch { uncertain = true; continue; }
@@ -53,15 +57,23 @@ function classify(request, entry, prior, input, index) {
         for (const a of body.affordances || []) {
             if (!a || typeof a.href !== 'string' || !address(a.href, r.uri)) { uncertain = true; continue; }
             if (!matches(target, a.href, r.uri)) continue;
+            firstDisclosure ??= {sequence:event.sequence,channel:'affordance'};
             candidates.push({sequence:event.sequence, rel:a.rel, ...assessInterface(request, target, a)});
         }
     }
     const code = candidates.some(c => c.sequence === latestAvailable) ? 'A' : candidates.length ? 'R' : disclosed ? 'D' : uncertain ? 'I' : 'M';
-    return {code,candidates};
+    return {code,candidates,firstDisclosure};
 }
 function analyze(events, digest, historicalU0) {
     const first = events[0];
-    if (!first?.runId || events.some((e,i) => e.runId !== first.runId || e.sequence !== i+1)) throw Error('Invalid run identity or sequence');
+    if (!first?.runId || events.some((e,i) => e?.runId !== first.runId || e.sequence !== i+1)) throw Error('Invalid run identity or sequence');
+    for (const e of events) {
+        if (!e || typeof e.type !== 'string' || !Number.isFinite(Date.parse(e.timestamp)) || !e.data || typeof e.data !== 'object' || Array.isArray(e.data)) throw Error('Invalid event envelope');
+        if (e.type === 'model.request' && typeof e.data.input !== 'string') throw Error('Invalid model input');
+        if (e.type === 'http.request' && (typeof e.data.method !== 'string' || typeof e.data.uri !== 'string')) throw Error('Invalid HTTP request');
+        if (e.type === 'http.response' && (!Number.isInteger(e.data.status) || e.data.status < 100 || e.data.status > 599 || typeof e.data.uri !== 'string' || typeof e.data.body !== 'string')) throw Error('Invalid HTTP response');
+    }
+
     const one = type => { const a = events.filter(e => e.type === type); if (a.length !== 1) throw Error(`Expected one ${type}`); return a[0]; };
     const start = one('run.started'), end = one('run.completed'), evaluation = one('evaluation.completed').data;
     const verified = one('environment.verified'), terminated = one('run.terminated');
@@ -125,12 +137,15 @@ function main(args) {
     const runs=[], requests=[], responses=[], calls=[], issues=[], seen=new Map(), inputs=[];
     for(const p of paths) {
         const bytes=fs.readFileSync(p), digest=hash(bytes);
+        let id = null;
         try {
-            const events=bytes.toString('utf8').trim().split('\n').map(JSON.parse), id=events[0].runId;
+            try { id = JSON.parse(bytes.toString('utf8').split('\n')[0]).runId ?? null; } catch { /* unknown identity */ }
+            const events=bytes.toString('utf8').trim().split('\n').map(JSON.parse);
+            id = events[0].runId ?? null;
             if(seen.has(id)) { if(seen.get(id)!==digest) throw Error('Conflicting duplicate run ID'); continue; }
             seen.set(id,digest); inputs.push({runId:id,digest});
             const a=analyze(events,digest,historical); runs.push(a.run); requests.push(...a.requests); responses.push(...a.responses); calls.push(...a.calls);
-        } catch(e) { issues.push({digest,message:e.message}); }
+        } catch(e) { issues.push({runId:id,digest,message:e.message}); }
     }
     if(issues.some(i=>i.message==='Conflicting duplicate run ID')) throw Error('Conflicting duplicate evidence; analysis rejected');
     const groups={};
@@ -138,7 +153,7 @@ function main(args) {
     const summary=Object.values(groups).map(rs=>{ const complete=rs.filter(r=>r.inputTokens!==null&&r.outputTokens!==null), successes=rs.filter(r=>r.outcome==='success').length, total=complete.reduce((n,r)=>n+r.inputTokens+r.outputTokens,0); return {...costSummary(rs,calls.filter(c=>rs.some(r=>r.runId===c.runId))),opaqueRequests:sum(rs.map(r=>r.opaqueRequests)),opaqueVerified:sum(rs.map(r=>r.opaqueVerified)),uriMode:rs[0].uriMode,treatment:rs[0].treatment,model:rs[0].model,attempts:rs.length,successes,requests:sum(rs.map(r=>r.requests)),errors:sum(rs.map(r=>r.errors)),...Object.fromEntries([... 'EARDMI'].map(c=>[c,sum(rs.map(r=>r[c]))])),inputTokens:sum(rs.map(r=>r.inputTokens)),outputTokens:sum(rs.map(r=>r.outputTokens)),tokenCoverage:complete.length,tokensPerAttempt:complete.length?total/complete.length:null,tokensPerAchievement:complete.length===rs.length&&successes?total/successes:null}; });
     const comparisons = compare(runs);
     fs.mkdirSync(out,{recursive:false});
-    for(const [name,data] of Object.entries({'comparisons.json':JSON.stringify(comparisons,null,2),'report.md':report(comparisons),'calls.csv':csv(calls),'runs.csv':csv(runs),'requests.csv':csv(requests),'responses.csv':csv(responses),'summary.json':JSON.stringify(summary,null,2),'issues.json':JSON.stringify(issues,null,2),'provenance.json':JSON.stringify({version:'0.5-fr04',historicalU0:historical,inputs},null,2)})) fs.writeFileSync(path.join(out,name),data);
+    for(const [name,data] of Object.entries({'comparisons.json':JSON.stringify(comparisons,null,2),'report.md':report(comparisons),'calls.csv':csv(calls),'runs.csv':csv(runs),'requests.csv':csv(requests),'responses.csv':csv(responses),'summary.json':JSON.stringify(summary,null,2),'issues.json':JSON.stringify(issues,null,2),'provenance.json':JSON.stringify({version:'0.6-fr04b',historicalU0:historical,inputs,inclusionCriteria:'All enumerated JSONL inputs; identical run IDs and digests deduplicated; invalid runs excluded and recorded in issues.json',acceptedRunIds:runs.map(r=>r.runId),rejected:issues.map(({runId,digest})=>({runId,digest}))},null,2)})) fs.writeFileSync(path.join(out,name),data);
     console.log(JSON.stringify({runs:runs.length,issues:issues.length,summary},null,2));
     if(issues.length) process.exitCode=1;
 }

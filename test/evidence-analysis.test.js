@@ -129,3 +129,14 @@ test('unsupported affordance containers and entries are indeterminate', () => {
         assert.equal(classify(req('/tasks'), entry, [a], input([a]), 1).code, 'I');
     }
 });
+
+test('first verified disclosure survives later advertisements', () => {
+    const a = response(1, [], {location:'/tasks'});
+    const b = response(2, [{href:'/tasks'}]);
+    const result = classify(req('/tasks'), entry, [a,b], input([a,b]), 2);
+    assert.equal(result.code, 'A');
+    assert.deepEqual(result.firstDisclosure, {sequence:1,channel:'location'});
+});
+test('invalid event envelope is rejected', () => {
+    assert.throws(() => analyze([{runId:'a',sequence:1,type:'run.started',data:{}}], 'x', true), /envelope/);
+});
