@@ -139,3 +139,14 @@ FR-06b adds `aggregation.json`: per-cohort/condition eligibility strata, observe
 ### FR-06c comparative analysis
 
 Formal-eligible observations are separated from other evidence. Formal contrasts use differences of per-goal means; run IDs are retained without arbitrary pairing. Formal Pareto estimates require all twelve goals and complete objective measurements among included observations. Development comparisons retain the original single-trial rules. `aggregation.json` includes observed cost per achievement and recovery rate; zero denominators or incomplete costs yield null. These are descriptive estimates, not statistical inference. Registry completeness and planned-slot eligibility remain outstanding.
+
+### Prospective plan (FR-06d)
+
+The optional `slots` array in the v0.1 cohort registry contains study, protocol,
+cohort, repetition, condition, goal and order, without runId or digest. The
+existing `runs` array binds executed slots to evidence. Freeze the plan before
+execution. `plan.json` records slot status and comparison eligibility. Formal
+comparisons require all twelve goals in every declared repetition of a cell,
+with valid evidence and compatible recorded controls. Without a plan, formal
+comparisons are suppressed. Development comparisons are unchanged. The analyzer
+cannot authenticate plan creation time or infer undeclared attempts.
