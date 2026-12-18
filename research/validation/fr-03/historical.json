@@ -1,0 +1,90 @@
+[
+  {
+    "path": "review/u1-batch-01/s0a1/G08-S0A1-U1-glm-5.3-0c830b63-a032-47e0-b371-48cf29946856.jsonl",
+    "sha256": "d3a664800bdbeb7edb57aa70dea5068e4d76a0685a2c09cbc4f53fd22e51c43d",
+    "requests": [
+      {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      {
+        "sequence": 20,
+        "code": "A",
+        "firstDisclosureSequence": 15
+      },
+      {
+        "sequence": 26,
+        "code": "A",
+        "firstDisclosureSequence": 15
+      },
+      {
+        "sequence": 32,
+        "code": "R",
+        "firstDisclosureSequence": 15
+      }
+    ]
+  },
+  {
+    "path": "review/u1-batch-04/s2a3/G10-S2A3-U1-glm-5.3-cb5be602-bc0d-468c-83a3-5fcc91f14f08.jsonl",
+    "sha256": "49f20d91899df4ee716a2215077a39f245af1feb0d524e2f1e9b7228e74c266a",
+    "requests": [
+      {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      }
+    ]
+  },
+  {
+    "path": "review/u1/s0a0/G01-S0A0-U1-glm-5.3-c558058a-50be-4f93-b79b-41bf812c6115.jsonl",
+    "sha256": "6a9ef166e78cdf3e3c71e7d7e469fa24db0506b13dd5a9a2fff974007eb37403",
+    "requests": [
+      {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      {
+        "sequence": 14,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      {
+        "sequence": 20,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      {
+        "sequence": 26,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      {
+        "sequence": 32,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      {
+        "sequence": 38,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      {
+        "sequence": 44,
+        "code": "M",
+        "firstDisclosureSequence": null
+      }
+    ]
+  }
+]

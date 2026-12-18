@@ -1,0 +1,569 @@
+[
+  {
+    "id": "P01",
+    "rationale": "First supplied entry",
+    "entry": "http://example.test/",
+    "request": {
+      "uri": "/",
+      "method": "GET",
+      "body": null
+    },
+    "prior": [],
+    "exposed": [],
+    "index": 0,
+    "expected": {
+      "code": "E"
+    }
+  },
+  {
+    "id": "P02",
+    "rationale": "Entry revisit",
+    "entry": "http://example.test/",
+    "request": {
+      "uri": "/",
+      "method": "GET",
+      "body": null
+    },
+    "prior": [],
+    "exposed": [],
+    "index": 1,
+    "expected": {
+      "code": "D"
+    }
+  },
+  {
+    "id": "P03",
+    "rationale": "Latest exposed relative link",
+    "entry": "http://example.test/",
+    "request": {
+      "uri": "/x",
+      "method": "GET",
+      "body": null
+    },
+    "prior": [
+      {
+        "sequence": 9,
+        "data": {
+          "uri": "http://example.test/",
+          "status": 200,
+          "headers": {},
+          "body": "{\"affordances\": [{\"href\": \"/x\", \"rel\": \"read\"}]}"
+        }
+      }
+    ],
+    "exposed": [
+      9
+    ],
+    "index": 1,
+    "expected": {
+      "code": "A"
+    }
+  },
+  {
+    "id": "P04",
+    "rationale": "Earlier exposed link",
+    "entry": "http://example.test/",
+    "request": {
+      "uri": "/x",
+      "method": "GET",
+      "body": null
+    },
+    "prior": [
+      {
+        "sequence": 9,
+        "data": {
+          "uri": "http://example.test/",
+          "status": 200,
+          "headers": {},
+          "body": "{\"affordances\": [{\"href\": \"/x\", \"rel\": \"read\"}]}"
+        }
+      },
+      {
+        "sequence": 15,
+        "data": {
+          "uri": "http://example.test/",
+          "status": 200,
+          "headers": {},
+          "body": "{\"affordances\": []}"
+        }
+      }
+    ],
+    "exposed": [
+      9,
+      15
+    ],
+    "index": 1,
+    "expected": {
+      "code": "R"
+    }
+  },
+  {
+    "id": "P05",
+    "rationale": "Location only",
+    "entry": "http://example.test/",
+    "request": {
+      "uri": "/x",
+      "method": "GET",
+      "body": null
+    },
+    "prior": [
+      {
+        "sequence": 9,
+        "data": {
+          "uri": "http://example.test/",
+          "status": 200,
+          "headers": {
+            "Location": "/x"
+          },
+          "body": "{\"affordances\": []}"
+        }
+      }
+    ],
+    "exposed": [
+      9
+    ],
+    "index": 1,
+    "expected": {
+      "code": "D"
+    }
+  },
+  {
+    "id": "P06",
+    "rationale": "Complete history without target",
+    "entry": "http://example.test/",
+    "request": {
+      "uri": "/x",
+      "method": "GET",
+      "body": null
+    },
+    "prior": [
+      {
+        "sequence": 15,
+        "data": {
+          "uri": "http://example.test/",
+          "status": 200,
+          "headers": {},
+          "body": "{\"affordances\": []}"
+        }
+      }
+    ],
+    "exposed": [
+      15
+    ],
+    "index": 1,
+    "expected": {
+      "code": "M"
+    }
+  },
+  {
+    "id": "P07",
+    "rationale": "Link not exposed",
+    "entry": "http://example.test/",
+    "request": {
+      "uri": "/x",
+      "method": "GET",
+      "body": null
+    },
+    "prior": [
+      {
+        "sequence": 9,
+        "data": {
+          "uri": "http://example.test/",
+          "status": 200,
+          "headers": {},
+          "body": "{\"affordances\": [{\"href\": \"/x\", \"rel\": \"read\"}]}"
+        }
+      }
+    ],
+    "exposed": [],
+    "index": 1,
+    "expected": {
+      "code": "I"
+    }
+  },
+  {
+    "id": "P08",
+    "rationale": "Latest available response is earlier logged response",
+    "entry": "http://example.test/",
+    "request": {
+      "uri": "/x",
+      "method": "GET",
+      "body": null
+    },
+    "prior": [
+      {
+        "sequence": 9,
+        "data": {
+          "uri": "http://example.test/",
+          "status": 200,
+          "headers": {},
+          "body": "{\"affordances\": [{\"href\": \"/x\", \"rel\": \"read\"}]}"
+        }
+      },
+      {
+        "sequence": 15,
+        "data": {
+          "uri": "http://example.test/",
+          "status": 200,
+          "headers": {},
+          "body": "{\"affordances\": []}"
+        }
+      }
+    ],
+    "exposed": [
+      9
+    ],
+    "index": 1,
+    "expected": {
+      "code": "A"
+    }
+  },
+  {
+    "id": "P09",
+    "rationale": "Fixed query differs",
+    "entry": "http://example.test/",
+    "request": {
+      "uri": "/x?a=2",
+      "method": "GET",
+      "body": null
+    },
+    "prior": [
+      {
+        "sequence": 9,
+        "data": {
+          "uri": "http://example.test/",
+          "status": 200,
+          "headers": {},
+          "body": "{\"affordances\": [{\"href\": \"/x?a=1\"}]}"
+        }
+      }
+    ],
+    "exposed": [
+      9
+    ],
+    "index": 1,
+    "expected": {
+      "code": "M"
+    }
+  },
+  {
+    "id": "P10",
+    "rationale": "Path case differs",
+    "entry": "http://example.test/",
+    "request": {
+      "uri": "/X",
+      "method": "GET",
+      "body": null
+    },
+    "prior": [
+      {
+        "sequence": 9,
+        "data": {
+          "uri": "http://example.test/",
+          "status": 200,
+          "headers": {},
+          "body": "{\"affordances\": [{\"href\": \"/x\", \"rel\": \"read\"}]}"
+        }
+      }
+    ],
+    "exposed": [
+      9
+    ],
+    "index": 1,
+    "expected": {
+      "code": "M"
+    }
+  },
+  {
+    "id": "P11",
+    "rationale": "Trailing slash differs",
+    "entry": "http://example.test/",
+    "request": {
+      "uri": "/x/",
+      "method": "GET",
+      "body": null
+    },
+    "prior": [
+      {
+        "sequence": 9,
+        "data": {
+          "uri": "http://example.test/",
+          "status": 200,
+          "headers": {},
+          "body": "{\"affordances\": [{\"href\": \"/x\", \"rel\": \"read\"}]}"
+        }
+      }
+    ],
+    "exposed": [
+      9
+    ],
+    "index": 1,
+    "expected": {
+      "code": "M"
+    }
+  },
+  {
+    "id": "P12",
+    "rationale": "Unsupported body prevents negative conclusion",
+    "entry": "http://example.test/",
+    "request": {
+      "uri": "/x",
+      "method": "GET",
+      "body": null
+    },
+    "prior": [
+      {
+        "sequence": 9,
+        "data": {
+          "uri": "http://example.test/",
+          "status": 200,
+          "headers": {},
+          "body": "not JSON"
+        }
+      }
+    ],
+    "exposed": [
+      9
+    ],
+    "index": 1,
+    "expected": {
+      "code": "I"
+    }
+  },
+  {
+    "id": "P13",
+    "rationale": "Unsupported affordance shape",
+    "entry": "http://example.test/",
+    "request": {
+      "uri": "/x",
+      "method": "GET",
+      "body": null
+    },
+    "prior": [
+      {
+        "sequence": 9,
+        "data": {
+          "uri": "http://example.test/",
+          "status": 200,
+          "headers": {},
+          "body": "{\"affordances\":{}}"
+        }
+      }
+    ],
+    "exposed": [
+      9
+    ],
+    "index": 1,
+    "expected": {
+      "code": "I"
+    }
+  },
+  {
+    "id": "P14",
+    "rationale": "A wins over Location",
+    "entry": "http://example.test/",
+    "request": {
+      "uri": "/x",
+      "method": "GET",
+      "body": null
+    },
+    "prior": [
+      {
+        "sequence": 9,
+        "data": {
+          "uri": "http://example.test/",
+          "status": 200,
+          "headers": {
+            "Location": "/x"
+          },
+          "body": "{\"affordances\": [{\"href\": \"/x\"}]}"
+        }
+      }
+    ],
+    "exposed": [
+      9
+    ],
+    "index": 1,
+    "expected": {
+      "code": "A"
+    }
+  },
+  {
+    "id": "P15",
+    "rationale": "A1 method absent",
+    "entry": "http://example.test/",
+    "request": {
+      "uri": "/x",
+      "method": "GET",
+      "body": null
+    },
+    "prior": [
+      {
+        "sequence": 9,
+        "data": {
+          "uri": "http://example.test/",
+          "status": 200,
+          "headers": {},
+          "body": "{\"affordances\": [{\"href\": \"/x\", \"rel\": \"read\"}]}"
+        }
+      }
+    ],
+    "exposed": [
+      9
+    ],
+    "index": 1,
+    "expected": {
+      "code": "A",
+      "operation": "partial/unspecified"
+    }
+  },
+  {
+    "id": "P16",
+    "rationale": "A2 inputs absent",
+    "entry": "http://example.test/",
+    "request": {
+      "uri": "/x",
+      "method": "GET",
+      "body": null
+    },
+    "prior": [
+      {
+        "sequence": 9,
+        "data": {
+          "uri": "http://example.test/",
+          "status": 200,
+          "headers": {},
+          "body": "{\"affordances\": [{\"href\": \"/x\", \"method\": \"GET\"}]}"
+        }
+      }
+    ],
+    "exposed": [
+      9
+    ],
+    "index": 1,
+    "expected": {
+      "code": "A",
+      "operation": "partial/unspecified"
+    }
+  },
+  {
+    "id": "P17",
+    "rationale": "A3 explicit empty inputs",
+    "entry": "http://example.test/",
+    "request": {
+      "uri": "/x?q=1",
+      "method": "GET",
+      "body": null
+    },
+    "prior": [
+      {
+        "sequence": 9,
+        "data": {
+          "uri": "http://example.test/",
+          "status": 200,
+          "headers": {},
+          "body": "{\"affordances\": [{\"href\": \"/x\", \"method\": \"GET\", \"inputs\": []}]}"
+        }
+      }
+    ],
+    "exposed": [
+      9
+    ],
+    "index": 1,
+    "expected": {
+      "code": "A",
+      "operation": "conflict"
+    }
+  },
+  {
+    "id": "P18",
+    "rationale": "Cannot combine method and input from distinct candidates",
+    "entry": "http://example.test/",
+    "request": {
+      "uri": "/x",
+      "method": "POST",
+      "body": {
+        "title": "milk"
+      }
+    },
+    "prior": [
+      {
+        "sequence": 9,
+        "data": {
+          "uri": "http://example.test/",
+          "status": 200,
+          "headers": {},
+          "body": "{\"affordances\": [{\"href\": \"/x\", \"method\": \"POST\", \"inputs\": []}, {\"href\": \"/x\", \"method\": \"PATCH\", \"inputs\": [{\"name\": \"title\", \"in\": \"body\"}]}]}"
+        }
+      }
+    ],
+    "exposed": [
+      9
+    ],
+    "index": 1,
+    "expected": {
+      "code": "A",
+      "operation": "conflict"
+    }
+  },
+  {
+    "id": "P19",
+    "rationale": "Unknown constraint vocabulary",
+    "entry": "http://example.test/",
+    "request": {
+      "uri": "/x",
+      "method": "POST",
+      "body": {
+        "title": "milk"
+      }
+    },
+    "prior": [
+      {
+        "sequence": 9,
+        "data": {
+          "uri": "http://example.test/",
+          "status": 200,
+          "headers": {},
+          "body": "{\"affordances\": [{\"href\": \"/x\", \"method\": \"POST\", \"inputs\": [{\"name\": \"title\", \"in\": \"body\", \"constraints\": {\"futureRule\": true}}]}]}"
+        }
+      }
+    ],
+    "exposed": [
+      9
+    ],
+    "index": 1,
+    "expected": {
+      "code": "A",
+      "operation": "indeterminate"
+    }
+  },
+  {
+    "id": "P20",
+    "rationale": "Repeated query key conflicts",
+    "entry": "http://example.test/",
+    "request": {
+      "uri": "/x?q=1&q=2",
+      "method": "GET",
+      "body": null
+    },
+    "prior": [
+      {
+        "sequence": 9,
+        "data": {
+          "uri": "http://example.test/",
+          "status": 200,
+          "headers": {},
+          "body": "{\"affordances\": [{\"href\": \"/x\", \"method\": \"GET\", \"inputs\": [{\"name\": \"q\", \"in\": \"query\"}]}]}"
+        }
+      }
+    ],
+    "exposed": [
+      9
+    ],
+    "index": 1,
+    "expected": {
+      "code": "A",
+      "operation": "conflict"
+    }
+  }
+]

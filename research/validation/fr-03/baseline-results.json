@@ -1,0 +1,395 @@
+{
+  "total": 34,
+  "passed": 32,
+  "results": [
+    {
+      "id": "P01",
+      "expected": {
+        "code": "E"
+      },
+      "actual": {
+        "code": "E"
+      },
+      "pass": true
+    },
+    {
+      "id": "P02",
+      "expected": {
+        "code": "D"
+      },
+      "actual": {
+        "code": "D"
+      },
+      "pass": true
+    },
+    {
+      "id": "P03",
+      "expected": {
+        "code": "A"
+      },
+      "actual": {
+        "code": "A"
+      },
+      "pass": true
+    },
+    {
+      "id": "P04",
+      "expected": {
+        "code": "R"
+      },
+      "actual": {
+        "code": "R"
+      },
+      "pass": true
+    },
+    {
+      "id": "P05",
+      "expected": {
+        "code": "D"
+      },
+      "actual": {
+        "code": "D"
+      },
+      "pass": true
+    },
+    {
+      "id": "P06",
+      "expected": {
+        "code": "M"
+      },
+      "actual": {
+        "code": "M"
+      },
+      "pass": true
+    },
+    {
+      "id": "P07",
+      "expected": {
+        "code": "I"
+      },
+      "actual": {
+        "code": "I"
+      },
+      "pass": true
+    },
+    {
+      "id": "P08",
+      "expected": {
+        "code": "A"
+      },
+      "actual": {
+        "code": "R"
+      },
+      "pass": false
+    },
+    {
+      "id": "P09",
+      "expected": {
+        "code": "M"
+      },
+      "actual": {
+        "code": "M"
+      },
+      "pass": true
+    },
+    {
+      "id": "P10",
+      "expected": {
+        "code": "M"
+      },
+      "actual": {
+        "code": "M"
+      },
+      "pass": true
+    },
+    {
+      "id": "P11",
+      "expected": {
+        "code": "M"
+      },
+      "actual": {
+        "code": "M"
+      },
+      "pass": true
+    },
+    {
+      "id": "P12",
+      "expected": {
+        "code": "I"
+      },
+      "actual": {
+        "code": "I"
+      },
+      "pass": true
+    },
+    {
+      "id": "P13",
+      "pass": false,
+      "error": "object is not iterable (cannot read property Symbol(Symbol.iterator))"
+    },
+    {
+      "id": "P14",
+      "expected": {
+        "code": "A"
+      },
+      "actual": {
+        "code": "A"
+      },
+      "pass": true
+    },
+    {
+      "id": "P15",
+      "expected": {
+        "code": "A",
+        "operation": "partial/unspecified"
+      },
+      "actual": {
+        "code": "A",
+        "operation": "partial/unspecified"
+      },
+      "pass": true
+    },
+    {
+      "id": "P16",
+      "expected": {
+        "code": "A",
+        "operation": "partial/unspecified"
+      },
+      "actual": {
+        "code": "A",
+        "operation": "partial/unspecified"
+      },
+      "pass": true
+    },
+    {
+      "id": "P17",
+      "expected": {
+        "code": "A",
+        "operation": "conflict"
+      },
+      "actual": {
+        "code": "A",
+        "operation": "conflict"
+      },
+      "pass": true
+    },
+    {
+      "id": "P18",
+      "expected": {
+        "code": "A",
+        "operation": "conflict"
+      },
+      "actual": {
+        "code": "A",
+        "operation": "conflict"
+      },
+      "pass": true
+    },
+    {
+      "id": "P19",
+      "expected": {
+        "code": "A",
+        "operation": "indeterminate"
+      },
+      "actual": {
+        "code": "A",
+        "operation": "indeterminate"
+      },
+      "pass": true
+    },
+    {
+      "id": "P20",
+      "expected": {
+        "code": "A",
+        "operation": "conflict"
+      },
+      "actual": {
+        "code": "A",
+        "operation": "conflict"
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-01/s0a1/G08-S0A1-U1-glm-5.3-0c830b63-a032-47e0-b371-48cf29946856.jsonl:8",
+      "expected": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-01/s0a1/G08-S0A1-U1-glm-5.3-0c830b63-a032-47e0-b371-48cf29946856.jsonl:14",
+      "expected": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "actual": {
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-01/s0a1/G08-S0A1-U1-glm-5.3-0c830b63-a032-47e0-b371-48cf29946856.jsonl:20",
+      "expected": {
+        "sequence": 20,
+        "code": "A",
+        "firstDisclosureSequence": 15
+      },
+      "actual": {
+        "code": "A",
+        "firstDisclosureSequence": 15
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-01/s0a1/G08-S0A1-U1-glm-5.3-0c830b63-a032-47e0-b371-48cf29946856.jsonl:26",
+      "expected": {
+        "sequence": 26,
+        "code": "A",
+        "firstDisclosureSequence": 15
+      },
+      "actual": {
+        "code": "A",
+        "firstDisclosureSequence": 15
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-01/s0a1/G08-S0A1-U1-glm-5.3-0c830b63-a032-47e0-b371-48cf29946856.jsonl:32",
+      "expected": {
+        "sequence": 32,
+        "code": "R",
+        "firstDisclosureSequence": 15
+      },
+      "actual": {
+        "code": "R",
+        "firstDisclosureSequence": 15
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-04/s2a3/G10-S2A3-U1-glm-5.3-cb5be602-bc0d-468c-83a3-5fcc91f14f08.jsonl:8",
+      "expected": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-04/s2a3/G10-S2A3-U1-glm-5.3-cb5be602-bc0d-468c-83a3-5fcc91f14f08.jsonl:14",
+      "expected": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "actual": {
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s0a0/G01-S0A0-U1-glm-5.3-c558058a-50be-4f93-b79b-41bf812c6115.jsonl:8",
+      "expected": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s0a0/G01-S0A0-U1-glm-5.3-c558058a-50be-4f93-b79b-41bf812c6115.jsonl:14",
+      "expected": {
+        "sequence": 14,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s0a0/G01-S0A0-U1-glm-5.3-c558058a-50be-4f93-b79b-41bf812c6115.jsonl:20",
+      "expected": {
+        "sequence": 20,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s0a0/G01-S0A0-U1-glm-5.3-c558058a-50be-4f93-b79b-41bf812c6115.jsonl:26",
+      "expected": {
+        "sequence": 26,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s0a0/G01-S0A0-U1-glm-5.3-c558058a-50be-4f93-b79b-41bf812c6115.jsonl:32",
+      "expected": {
+        "sequence": 32,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s0a0/G01-S0A0-U1-glm-5.3-c558058a-50be-4f93-b79b-41bf812c6115.jsonl:38",
+      "expected": {
+        "sequence": 38,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s0a0/G01-S0A0-U1-glm-5.3-c558058a-50be-4f93-b79b-41bf812c6115.jsonl:44",
+      "expected": {
+        "sequence": 44,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    }
+  ]
+}
