@@ -24,14 +24,14 @@ npm run experiment -- experiments/reference/G01.json --progress
 
 There is one manifest for each G01–G12. The controller starts and closes a fresh
 loopback service for each run; leave port 8080 free. Run sequentially. The
-manifests use `glm-5.3`, requested context 32768 and output 1024, with 30 steps,
+manifests use `glm-5.3`, requested context 65536 and output 1024, with 30 steps,
 30 requests and 300000 ms timeout. These are provisional development settings.
 The goal text and inputs must match the versioned goal suite exactly.
 
 The controller checks pinned SHA-256 digests of the fixture, goal suite and
-representation registry, verifies the initial state including the allocator,
+representation registry and normative examples, verifies the initial state including the allocator,
 and records versions, digests, treatment, observations and final state in JSONL.
-Only S3A3 is enabled for reference manifests in this increment. Historical
+All sixteen treatments are enabled for reference manifests. Use `--treatment S0A0` (or any valid S/A identifier) to override the manifest treatment and derive the corresponding development run identifier. The effective manifest is recorded in evidence. Historical
 pilot manifests retain their existing behavior. No treatment or expected
 outcome is added to the model context. All runs remain development-only.
 

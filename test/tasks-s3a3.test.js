@@ -181,7 +181,7 @@ for (const goal of goals) {
 }
 
 test('Unsupported treatment selection fails before server startup', () => {
-    assert.throws(() => createTasksServer(fixture, { treatment: 'S2A2' }), /Unsupported representation/);
+    assert.throws(() => createTasksServer(fixture, { treatment: 'S4A2' }), /Unsupported representation/);
 });
 
 

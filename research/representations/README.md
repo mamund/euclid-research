@@ -1,6 +1,6 @@
 # EUCLID Representation Specification v0.3
 
-2026-12-17 | S0A0 and S3A3 implemented; other treatments remain normative examples.
+2026-12-17 | All sixteen treatments implemented; normative registry and examples unchanged.
 
 ## Scope
 
@@ -31,7 +31,7 @@ All responses use HTTP Content-Type application/json. The body `type` discrimina
 
 ## Validation requirements
 
-1. Require explicit semanticLevel and affordanceLevel in new manifests; reject unknown or missing values. Keep legacy manifests on the legacy server.
+1. Require explicit treatment selection encoding both levels (the existing `SxAy` manifest field); reject unknown or missing values. Keep legacy manifests on the legacy server.
 2. Verify all sixteen combinations against independent expected representations, including exact allowed keys, value types, nesting, metadata text and absence of higher-level fields. Compare parsed JSON structurally; separately hash actual wire bytes for evidence.
 3. Project each response onto data and verify equality across all treatments for identical requests and state. Compare available business routes, validation, status codes and resulting state independently of representation rendering. Do not disable unadvertised operations.
 4. Verify cumulative additions by projecting higher levels down to lower levels. Check every advertised target resolves to the intended route and every advertised method and input matches the business contract.
@@ -41,7 +41,7 @@ All responses use HTTP Content-Type application/json. The body `type` discrimina
 
 ## Boundaries and outstanding decisions
 
-No state-dependent affordance availability or lifecycle rules in the initial suite. Conventional names remain fixed; opaque vocabulary and OpenAPI-assisted controls are separate future comparisons. The envelope, property annotation layout, relation spelling, input locations and placement of request media type are proposed design choices for review. A constant discriminator is proposed to remove this confound. Implementation of S0A0 and S3A3 does not establish formal experimental validity. Independent verification and review of the enriched registry are required before formal evidence collection.
+No state-dependent affordance availability or lifecycle rules in the initial suite. Conventional names remain fixed; opaque vocabulary and OpenAPI-assisted controls are separate future comparisons. The envelope, property annotation layout, relation spelling, input locations and placement of request media type are proposed design choices for review. A constant discriminator is proposed to remove this confound. Implementation of the matrix does not establish formal experimental validity. Independent verification and review of the enriched registry are required before formal evidence collection.
 
 ## Enriched contract details
 

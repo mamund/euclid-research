@@ -26,6 +26,7 @@ import { createTasksServer } from '../apis/tasks-siren/server.js';
 import { validateSemanticLevel } from '../apis/tasks-siren/representation.js';
 import { evaluate } from '../evaluators/tasks-siren.js';
 import { createTasksServer as createReferenceServer } from '../apis/tasks/server.js';
+import { validTreatment } from '../apis/tasks/representation.js';
 import { evaluateGoal } from '../evaluators/tasks.js';
 import { isDeepStrictEqual as equal } from 'node:util';
 const hash = value => createHash('sha256').update(value).digest('hex');
@@ -41,13 +42,14 @@ export async function experiment(manifest, { modelFactory = createModel, evidenc
     if (reference) {
         const env = manifest.environment;
         if (manifest.classification !== 'development' || manifest.version !== '0.2' ||
-            env.fixture !== 'reference' || env.treatment !== 'S3A3' ||
+            env.fixture !== 'reference' || !validTreatment(env.treatment) ||
             env.goalVersion !== '0.4' || env.representationVersion !== '0.3' ||
             manifest.evaluator !== manifest.goalId) throw Error('Unsupported reference manifest');
         const pinned = {
             fixture: ['../research/goals/fixture.json', '6e58b389d25cc89123d1262c9bede04e68cc0cea7caea586ae7e73429ffe9e24'],
             goals: ['../research/goals/goals.json', '6fbe1f2fabb211a65ac69a2380b65983638359897f726141efe17cb63c819661'],
-            registry: ['../research/representations/registry.json', 'bb49550df479d09bda2ec5d09073f76c74ce4679fe5eb44aac6abdb67d484b92']
+            registry: ['../research/representations/registry.json', 'bb49550df479d09bda2ec5d09073f76c74ce4679fe5eb44aac6abdb67d484b92'],
+            examples: ['../research/representations/examples.json', '1fc46ced42da3f79a935ce87bfc7de7f4aa63363c974af3e5ccf979d471a5816']
         };
         const documents = {};
         specification = {};
@@ -181,12 +183,19 @@ export async function experiment(manifest, { modelFactory = createModel, evidenc
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
     try {
         const { values, positionals } = parseArgs({
-            options: { progress: { type: 'boolean' }, collect: { type: 'string' } },
+            options: { progress: { type: 'boolean' }, collect: { type: 'string' }, treatment: { type: 'string' } },
             allowPositionals: true
         });
         if (positionals.length !== 1 || values.collect === '')
-            throw Error('Usage: npm run experiment -- experiments/EXP-001.json [--progress] [--collect DIR]');
-        const result = await experiment(JSON.parse(await readFile(positionals[0], 'utf8')), {
+            throw Error('Usage: npm run experiment -- experiments/EXP-001.json [--progress] [--collect DIR] [--treatment S0A0]');
+        const manifest = JSON.parse(await readFile(positionals[0], 'utf8'));
+        if (values.treatment !== undefined) {
+            if (manifest.environment?.id !== 'tasks' || !validTreatment(values.treatment))
+                throw Error('Treatment override requires a reference manifest and valid S/A treatment');
+            manifest.environment.treatment = values.treatment;
+            manifest.id = `DEV-${values.treatment}-${manifest.goalId}`;
+        }
+        const result = await experiment(manifest, {
             progress: values.progress, collectDir: values.collect
         });
         console.log(JSON.stringify(result, null, 2));

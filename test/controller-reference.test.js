@@ -128,3 +128,37 @@ test('Selective retrieval distinguishes exact response sets from incidental acqu
         assert.equal(check([]).selectionEvidence, 'not-acquired');
     }
 });
+
+for (let s = 0; s <= 3; s++) {
+    for (let a = 0; a <= 3; a++) {
+        const treatment = `S${s}A${a}`;
+        test(`Controller selects ${treatment}`, async () => {
+            const dir = await mkdtemp(join(tmpdir(), 'euclid-matrix-'));
+            const probe = createServer();
+            await new Promise(resolve => probe.listen(0, '127.0.0.1', resolve));
+            const port = probe.address().port;
+            await new Promise(resolve => probe.close(resolve));
+            const manifest = await json('../experiments/reference/G01.json');
+            manifest.environment.treatment = treatment;
+            manifest.id = `DEV-${treatment}-G01`;
+            manifest.harness.entryUri = `http://127.0.0.1:${port}/`;
+            const queue = actions(goals[0]);
+            try {
+                const result = await experiment(manifest, { evidenceDir: dir, modelFactory: () => ({
+                    provenance: async () => ({ digest: 'scripted-test' }),
+                    generate: async context => {
+                        assert.ok(!context.includes(treatment));
+                        return { output: JSON.stringify(queue.shift()) };
+                    }
+                }) });
+                assert.equal(result.evaluation, 'success');
+                const events = (await readFile(result.path, 'utf8')).trim().split('\n').map(JSON.parse);
+                assert.equal(events.find(e => e.type === 'environment.verified').data.treatment, treatment);
+                const expected = (await json('../research/representations/examples.json'))[treatment];
+                const responses = events.filter(e => e.type === 'http.response');
+                assert.deepEqual(JSON.parse(responses[0].data.body), expected.root);
+                assert.deepEqual(JSON.parse(responses[1].data.body), expected.collection);
+            } finally { await rm(dir, { recursive: true, force: true }); }
+        });
+    }
+}
