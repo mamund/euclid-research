@@ -18,7 +18,7 @@ export function dominates(a,b) {
 export function compare(runs) {
     const groups=new Map();
     for(const r of runs) {
-        const key=JSON.stringify([r.model,r.configuration,r.specification,r.controls,r.validity,r.cohort?.identity??null]);
+        const key=JSON.stringify([r.model,r.configuration,r.specification,r.controls,r.validity,r.cohort?.identity??null,r.cohort?.formalEligible===true]);
         if(!groups.has(key)) groups.set(key,[]);
         groups.get(key).push(r);
     }
@@ -27,7 +27,9 @@ export function compare(runs) {
         const cells=new Map();
         for(const r of rs) { const c=condition(r); if(!cells.has(c)) cells.set(c,new Map()); const g=cells.get(c); if(!g.has(r.goal)) g.set(r.goal,[]); g.get(r.goal).push(r); }
         const names=[...cells.keys()].sort(), contrasts=[], strata=[], frontier=[];
-        const goals=[...new Set(rs.map(r=>r.goal))].sort();
+        const formal=rs[0].cohort?.formalEligible===true;
+        const goals=formal?Array.from({length:12},(_,i)=>`G${String(i+1).padStart(2,"0")}`):[...new Set(rs.map(r=>r.goal))].sort();
+        const meanValues=rows=>Object.fromEntries(objectives.map(k=>[k,rows.length&&rows.every(r=>Number.isFinite(values(r)[k]))?stats(rows.map(r=>values(r)[k])).mean:null]));
         const goalComplexity = g => rs[0].specification?.goals?.version==='0.4'?complexity(g):null;
         for(const c of names) for(const level of ['all',...new Set(goals.map(goalComplexity).filter(Boolean))]) {
             const subset=rs.filter(r=>condition(r)===c&&(level==='all'||(r.specification?.goals?.version==='0.4'?complexity(r.goal):null)===level));
@@ -40,9 +42,9 @@ export function compare(runs) {
             const pairs=[],excluded=[];
             for(const goal of goals) {
                 const x=cells.get(a).get(goal)||[],y=cells.get(b).get(goal)||[];
-                if(x.length!==1||y.length!==1) {excluded.push({goal,left:x.length,right:y.length});continue;}
-                const v=values(x[0]),w=values(y[0]);
-                pairs.push({goal,complexity:goalComplexity(goal),leftRun:x[0].runId,rightRun:y[0].runId,delta:Object.fromEntries(objectives.map(k=>[k,Number.isFinite(v[k])&&Number.isFinite(w[k])?w[k]-v[k]:null]))});
+                if(formal?(!x.length||!y.length):(x.length!==1||y.length!==1)) {excluded.push({goal,left:x.length,right:y.length});continue;}
+                const v=meanValues(x),w=meanValues(y);
+                pairs.push({goal,complexity:goalComplexity(goal),leftRun:x.length===1?x[0].runId:null,rightRun:y.length===1?y[0].runId:null,leftRuns:x.map(r=>r.runId),rightRuns:y.map(r=>r.runId),delta:Object.fromEntries(objectives.map(k=>[k,Number.isFinite(v[k])&&Number.isFinite(w[k])?w[k]-v[k]:null]))});
             }
             contrasts.push({left:a,right:b,axis,adjacent,pairs,excluded,byComplexity:Object.fromEntries([...new Set(pairs.map(p=>p.complexity).filter(Boolean))].map(c=>[c,Object.fromEntries(objectives.map(k=>[k,stats(pairs.filter(p=>p.complexity===c).map(p=>p.delta[k]))]))])),delta:Object.fromEntries(objectives.map(k=>[k,stats(pairs.map(p=>p.delta[k]))]))});
         }
@@ -52,17 +54,17 @@ export function compare(runs) {
             const eligible=[],excluded=[];
             for(const c of ns) {
                 const g=cells.get(c), rows=goals.flatMap(id=>g.get(id)||[]);
-                if(goals.some(id=>g.get(id)?.length!==1)||rows.some(r=>objectives.some(k=>!Number.isFinite(values(r)[k])))) {excluded.push(c);continue;}
-                eligible.push({condition:c,...Object.fromEntries(objectives.map(k=>[k,stats(rows.map(r=>values(r)[k])).mean]))});
+                if(goals.some(id=>formal?!g.get(id)?.length:g.get(id)?.length!==1)||rows.some(r=>objectives.some(k=>!Number.isFinite(values(r)[k])))) {excluded.push(c);continue;}
+                eligible.push({condition:c,...Object.fromEntries(objectives.map(k=>[k,stats(goals.map(id=>meanValues(g.get(id))[k])).mean]))});
             }
             frontier.push({uriMode:mode,goals,excluded,conditions:eligible.map(a=>({...a,dominatedBy:eligible.filter(b=>dominates(b,a)).map(b=>b.condition)}))});
         }
-        cohorts.push({identity:JSON.parse(key),strata,contrasts,frontier});
+        cohorts.push({identity:JSON.parse(key),formal,strata,contrasts,frontier});
     }
-    return {limitations:['Descriptive single-trial comparisons; repeated or missing goal cells excluded from pairing.','State objective counts unintended net business changes; unknown measurements exclude conditions from Pareto comparison.','Apparatus revision is not recorded; historical U0 and routed U1 comparisons are descriptive only.','Complexity mapping applies to reference goal suite v0.4 only.'],cohorts};
+    return {limitations:['Development contrasts retain single-trial rules; formal contrasts use equal-weight goal means without arbitrary run pairing.','State objective counts unintended net business changes; unknown measurements exclude conditions from Pareto comparison.','Development apparatus provenance is incomplete; all comparisons are descriptive.','Complexity mapping applies to reference goal suite v0.4 only.'],cohorts};
 }
 export function report(result) {
-    const lines=['# EUCLID descriptive comparison report','','Development evidence; no causal or inferential claims.','',...result.limitations.map(x=>`- ${x}`)];
+    const lines=['# EUCLID descriptive comparison report','','Descriptive evidence; no causal or inferential claims.','',...result.limitations.map(x=>`- ${x}`)];
     for(const [i,c] of result.cohorts.entries()) {
         lines.push('',`## Cohort ${i+1}`,'','### RQ1 and RQ2: matched contrasts','','Right minus left; means across matched goals. Nonadjacent contrasts are not marginal level effects.','','| Left | Right | Axis | Adjacent | Pairs | Δ success | Δ tokens | Δ requests | Δ errors |','|---|---|---|---|---:|---:|---:|---:|---:|');
         const fmt=x=>x===null?'unknown':x.toFixed(2);
