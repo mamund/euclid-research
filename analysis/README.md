@@ -150,3 +150,15 @@ comparisons require all twelve goals in every declared repetition of a cell,
 with valid evidence and compatible recorded controls. Without a plan, formal
 comparisons are suppressed. Development comparisons are unchanged. The analyzer
 cannot authenticate plan creation time or infer undeclared attempts.
+
+### FR-07 research traceability
+
+`traceability.json` maps RQ1–RQ3 and SI01–SI07 (question registry v0.2)
+ to existing outputs and limitations. It fingerprints every other output using
+SHA-256. `provenance.json` additionally records analyzer JavaScript source
+fingerprints and the optional cohort registry digest. These are reproducibility
+identifiers, not authentication or proof of formal protocol compliance.
+Input argument order is normalized by path sorting; relocation or renaming of
+files and arbitrary registry reordering are not covered by this guarantee.
+Raw evidence and detailed CSV files remain local; this is not a public-export
+redaction mechanism. No new measurement definitions are introduced.

@@ -1,3 +1,4 @@
+import { version, ruleDigests, traceability } from './traceability.js';
 import { aggregate } from './aggregation.js';
 import { measureRepresentation, representationTotals } from './representation.js';
 /**
@@ -183,7 +184,9 @@ function main(args) {
     const plan = auditPlan(registry,declarations,runs,issues);
     const comparisons = compare(runs.filter(r=>!r.cohort.formalEligible||plan.eligibleRuns.has(r.runId)));
     fs.mkdirSync(out,{recursive:false});
-    for(const [name,data] of Object.entries({'plan.json':JSON.stringify(plan.report,null,2),'aggregation.json':JSON.stringify(aggregate(runs,declarations,issues),null,2),'cohorts.json':JSON.stringify(cohortAudit,null,2),'comparisons.json':JSON.stringify(comparisons,null,2),'report.md':report(comparisons),'calls.csv':csv(calls),'runs.csv':csv(runs),'requests.csv':csv(requests),'responses.csv':csv(responses),'summary.json':JSON.stringify(summary,null,2),'issues.json':JSON.stringify(issues,null,2),'provenance.json':JSON.stringify({version:'0.14-fr06d',manifestDigest:manifestBytes?hash(manifestBytes):null,historicalU0:historical,inputs,inclusionCriteria:manifest?.inclusionCriteria??'All enumerated JSONL inputs; identical run IDs and digests deduplicated; invalid runs excluded and recorded in issues.json',acceptedRunIds:runs.map(r=>r.runId),rejected:issues.map(({runId,digest})=>({runId,digest}))},null,2)})) fs.writeFileSync(path.join(out,name),data);
+    const outputs = {'plan.json':JSON.stringify(plan.report,null,2),'aggregation.json':JSON.stringify(aggregate(runs,declarations,issues),null,2),'cohorts.json':JSON.stringify(cohortAudit,null,2),'comparisons.json':JSON.stringify(comparisons,null,2),'report.md':report(comparisons),'calls.csv':csv(calls),'runs.csv':csv(runs),'requests.csv':csv(requests),'responses.csv':csv(responses),'summary.json':JSON.stringify(summary,null,2),'issues.json':JSON.stringify(issues,null,2),'provenance.json':JSON.stringify({version,ruleDigests:ruleDigests(),cohortRegistryDigest:cohortBytes?hash(cohortBytes):null,manifestDigest:manifestBytes?hash(manifestBytes):null,historicalU0:historical,inputs,inclusionCriteria:manifest?.inclusionCriteria??'All enumerated JSONL inputs; identical run IDs and digests deduplicated; invalid runs excluded and recorded in issues.json',acceptedRunIds:runs.map(r=>r.runId),rejected:issues.map(({runId,digest})=>({runId,digest}))},null,2)};
+    outputs['traceability.json'] = JSON.stringify(traceability(outputs),null,2);
+    for (const [name,data] of Object.entries(outputs)) fs.writeFileSync(path.join(out,name),data);
     console.log(JSON.stringify({runs:runs.length,issues:issues.length,summary},null,2));
     if(issues.length) process.exitCode=1;
 }
