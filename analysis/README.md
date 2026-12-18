@@ -68,3 +68,16 @@ and initial/final mapping consistency. Private mappings are used only for
 verification, not disclosure. This audit covers the Tasks URI pattern and
 advertised href/Location channels, not arbitrary text disclosure or cryptographic
 rederivation of mappings. Full hand-labelled audit and Pareto analysis remain pending.
+
+## Increment 04: descriptive comparisons
+
+Use `--out analysis/output/increment-04` (create the parent directory first).
+`comparisons.json` contains per-goal paired deltas, complexity summaries, descriptive
+statistics and Pareto sets within each URI mode. `report.md` summarizes contrasts.
+Positive deltas mean right minus left. Only single-run matched goal cells are paired;
+missing or repeated cells are excluded explicitly. The five objectives use evaluator
+net-state mismatch as a proxy, not a count of unintended mutations. Historical U0
+and routed U1 differ in apparatus generation; contrasts are descriptive. No adjacent
+S/A comparisons exist in the four-corner corpus. No optimality threshold is inferred.
+The complexity lookup is limited to goal suite v0.4. Formal repetition matching,
+full independent classification audit and apparatus revision pinning remain pending.

@@ -95,3 +95,24 @@ test('opaque map is not disclosure evidence',()=>{
     assert.equal(initialAudit('secret '+href,map,map).initialSeedDisclosure,true);
     assert.equal(initialAudit('',map,{...map,seed:'different'}).mappingConsistent,false);
 });
+
+// Matched contrasts and nondominance are descriptive, with no missing-value imputation.
+import { compare, dominates } from '../analysis/comparison.js';
+const sampleRun = (treatment, goal, tokens, extra={}) => ({runId:treatment+goal,treatment,goal,uriMode:'U1',model:'test',specification:{goals:{version:'0.4'}},outcome:'success',stateMatches:true,inputTokens:tokens,outputTokens:0,requests:2,errors:0,...extra});
+test('matched differences and nonadjacent levels',()=>{
+    const c=compare([sampleRun('S0A0','G01',10),sampleRun('S0A3','G01',20)]).cohorts[0];
+    assert.equal(c.contrasts[0].adjacent,false); assert.equal(c.contrasts[0].delta.tokens.mean,10);
+    assert.equal(c.contrasts[0].pairs[0].complexity,'C1');
+    assert.deepEqual(c.frontier[0].conditions[1].dominatedBy,['S0A0/U1']);
+});
+test('missing and repeated goals excluded',()=>{
+    const c=compare([sampleRun('S0A0','G01',10),sampleRun('S0A0','G01',11),sampleRun('S0A3','G01',20),sampleRun('S0A3','G02',20)]).cohorts[0];
+    assert.equal(c.contrasts[0].pairs.length,0); assert.equal(c.frontier[0].excluded.length,1);
+});
+test('unknown costs cannot dominate',()=>{
+    const a={success:1,stateMismatch:0,tokens:null,requests:1,errors:0};
+    assert.equal(dominates(a,{...a,tokens:10}),false);
+});
+test('different controls are not pooled',()=>{
+    assert.equal(compare([sampleRun('S0A0','G01',10,{controls:{limit:1}}),sampleRun('S0A3','G01',20,{controls:{limit:2}})]).cohorts.length,2);
+});
