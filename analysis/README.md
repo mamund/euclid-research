@@ -1,4 +1,14 @@
-# Offline evidence analyzer (increment 0.1)
+# Offline evidence analyzer
+
+## Current status (0.15-fr07)
+
+Limited readiness is closed with conditional acceptance for formal pilot preparation. FR-08 recorded 164/164 offline tests, 155/155 frozen checks, 240 development traces with zero ingestion issues, and 13/13 byte-identical outputs under reversed input argument order. See [acceptance review](../research/reports/formal-readiness/fr-08-v0.1.md) for reproduction commands and limitations.
+
+Formal execution requires protocol approval, prospective plan and attempted-run reconciliation, matched repetition counts and an end-to-end preflight. Hosted model identity and effective settings remain unverified. Public export sanitization and extended descriptive statistics are deferred.
+
+The sections below preserve the historical increment notes; their outstanding-work statements describe the state at each increment, not current status.
+
+## Increment 0.1
 
 Run with Node.js 22 from the repository root:
 

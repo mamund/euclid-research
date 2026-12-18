@@ -12,13 +12,17 @@ EUCLID investigates this question through controlled experiments with remotely h
 
 ## Status
 
-2026-12-17: local and remote development infrastructure is operational; a remote EXP-005 run achieved independently verified success. Formal trials remain pending. The charter and protocol are drafts for review. This project is independent of GRAIL, TRAM and earlier experimental platforms.
+2026-12-18: Initial development and limited analyzer readiness (FR-01–FR-08) are complete. The 240 development runs cover 16 routed U1 conditions and four historical U0 conditions. Under the tested U1 conditions, A0 achieved 0/48 goals and A1–A3 achieved 144/144; S0A2 was descriptively nondominated. These are exploratory observations, not formal treatment-effect estimates.
+
+Analyzer acceptance is conditional on formal protocol approval and end-to-end execution preflight. The next phase is preparation of a matched S0/A0–A3/U0–U1 pilot (96 runs per repetition). No formal evidence collection has begun. EUCLID remains independent of GRAIL, TRAM and earlier experimental platforms.
+
+See the [FR-08 acceptance review](research/reports/formal-readiness/fr-08-v0.1.md) and [current research direction](research/reports/euclid-research-progress-and-direction-v0.2.md).
 
 ## Start here
 
 - [Project plan](PROJECT-PLAN.md): scope, architecture and roadmap.
 - [Research charter](research/charter.md): question, commitments and boundaries.
-- [Experimental protocol](research/protocol.md): proposed run procedure and controls.
+- [Experimental protocol](research/protocol.md): historical draft run procedure and controls; a new formal pilot protocol is pending.
 - [Model provenance policy](research/model-provenance.md): remote inference scope and validity.
 - [Decision log](research/decisions.md): agreed and pending decisions.
 - [Research journal](research/journal.md): chronological activity.
