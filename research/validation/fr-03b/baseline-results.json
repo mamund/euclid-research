@@ -1,0 +1,1326 @@
+{
+  "total": 94,
+  "passed": 92,
+  "results": [
+    {
+      "id": "T01",
+      "expected": {
+        "input": null,
+        "output": null,
+        "cacheStatus": "missing",
+        "cached": null,
+        "uncached": null
+      },
+      "actual": {
+        "input": null,
+        "output": null,
+        "cacheStatus": "missing",
+        "cached": null,
+        "uncached": null
+      },
+      "pass": true
+    },
+    {
+      "id": "T02",
+      "expected": {
+        "input": 0,
+        "output": 0,
+        "cacheStatus": "valid",
+        "cached": 0,
+        "uncached": null
+      },
+      "actual": {
+        "input": 0,
+        "output": 0,
+        "cacheStatus": "valid",
+        "cached": 0,
+        "uncached": null
+      },
+      "pass": true
+    },
+    {
+      "id": "T03",
+      "expected": {
+        "input": 10,
+        "output": 2,
+        "cacheStatus": "invalid",
+        "cached": null,
+        "uncached": null
+      },
+      "actual": {
+        "input": 10,
+        "output": 2,
+        "cacheStatus": "invalid",
+        "cached": null,
+        "uncached": null
+      },
+      "pass": true
+    },
+    {
+      "id": "T04",
+      "expected": {
+        "input": 10,
+        "output": 2,
+        "cacheStatus": "invalid",
+        "cached": null,
+        "uncached": null
+      },
+      "actual": {
+        "input": 10,
+        "output": 2,
+        "cacheStatus": "invalid",
+        "cached": null,
+        "uncached": null
+      },
+      "pass": true
+    },
+    {
+      "id": "T05",
+      "expected": {
+        "input": null,
+        "output": 2,
+        "cacheStatus": "invalid",
+        "cached": null,
+        "uncached": null
+      },
+      "actual": {
+        "input": null,
+        "output": 2,
+        "cacheStatus": "invalid",
+        "cached": null,
+        "uncached": null
+      },
+      "pass": true
+    },
+    {
+      "id": "T06",
+      "expected": {
+        "input": 10,
+        "output": null,
+        "cacheStatus": "missing",
+        "cached": null,
+        "uncached": null
+      },
+      "actual": {
+        "input": 10,
+        "output": null,
+        "cacheStatus": "missing",
+        "cached": null,
+        "uncached": null
+      },
+      "pass": true
+    },
+    {
+      "id": "T07",
+      "expected": {
+        "cacheCovered": 2,
+        "cacheExpected": 3,
+        "cachedTokens": 5,
+        "cachePairedInput": 30,
+        "cacheFraction": 0.16666666666666666,
+        "initialCache": {
+          "covered": 1,
+          "cached": 0,
+          "input": 10
+        },
+        "subsequentCache": {
+          "covered": 1,
+          "cached": 5,
+          "input": 20
+        }
+      },
+      "actual": {
+        "cacheCovered": 2,
+        "cacheExpected": 3,
+        "cachedTokens": 5,
+        "cachePairedInput": 30,
+        "cacheFraction": 0.16666666666666666,
+        "initialCache": {
+          "covered": 1,
+          "cached": 0,
+          "input": 10
+        },
+        "subsequentCache": {
+          "covered": 1,
+          "cached": 5,
+          "input": 20
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "U01",
+      "expected": {
+        "mappingPresent": true,
+        "mappingConsistent": true,
+        "initialOpaqueDisclosure": false,
+        "initialSeedDisclosure": false
+      },
+      "actual": {
+        "mappingPresent": true,
+        "mappingConsistent": true,
+        "initialOpaqueDisclosure": false,
+        "initialSeedDisclosure": false
+      },
+      "pass": true
+    },
+    {
+      "id": "U02",
+      "expected": {
+        "mappingPresent": true,
+        "mappingConsistent": true,
+        "initialOpaqueDisclosure": true,
+        "initialSeedDisclosure": true
+      },
+      "actual": {
+        "mappingPresent": true,
+        "mappingConsistent": true,
+        "initialOpaqueDisclosure": true,
+        "initialSeedDisclosure": true
+      },
+      "pass": true
+    },
+    {
+      "id": "U03",
+      "expected": {
+        "mappingPresent": false,
+        "mappingConsistent": null,
+        "initialOpaqueDisclosure": false,
+        "initialSeedDisclosure": false
+      },
+      "actual": {
+        "mappingPresent": false,
+        "mappingConsistent": null,
+        "initialOpaqueDisclosure": false,
+        "initialSeedDisclosure": false
+      },
+      "pass": true
+    },
+    {
+      "id": "U04",
+      "expected": {
+        "mappingPresent": true,
+        "mappingConsistent": false,
+        "initialOpaqueDisclosure": false,
+        "initialSeedDisclosure": false
+      },
+      "actual": {
+        "mappingPresent": true,
+        "mappingConsistent": false,
+        "initialOpaqueDisclosure": false,
+        "initialSeedDisclosure": false
+      },
+      "pass": true
+    },
+    {
+      "id": "U05",
+      "expected": {
+        "mappingPresent": true,
+        "mappingConsistent": false,
+        "initialOpaqueDisclosure": false,
+        "initialSeedDisclosure": false
+      },
+      "actual": {
+        "mappingPresent": true,
+        "mappingConsistent": false,
+        "initialOpaqueDisclosure": false,
+        "initialSeedDisclosure": false
+      },
+      "pass": true
+    },
+    {
+      "id": "U06",
+      "expected": {
+        "status": "verified",
+        "firstDisclosureSequence": 9
+      },
+      "actual": {
+        "status": "verified",
+        "firstDisclosureSequence": 9
+      },
+      "pass": true
+    },
+    {
+      "id": "U07",
+      "expected": {
+        "status": "exposure-unverified",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "status": "exposure-unverified",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "U08",
+      "expected": {
+        "status": "undisclosed",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "status": "undisclosed",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "U09",
+      "expected": {
+        "status": "unmapped",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "status": "unmapped",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "U10",
+      "expected": {
+        "status": "mapping-missing",
+        "firstDisclosureSequence": 9
+      },
+      "actual": {
+        "status": "mapping-missing",
+        "firstDisclosureSequence": 9
+      },
+      "pass": true
+    },
+    {
+      "id": "H01",
+      "expected": {
+        "historicalMatch": true
+      },
+      "actual": {
+        "historicalMatch": true
+      },
+      "pass": true
+    },
+    {
+      "id": "H02",
+      "expected": {
+        "historicalMatch": false
+      },
+      "actual": {
+        "historicalMatch": false
+      },
+      "pass": true
+    },
+    {
+      "id": "H03",
+      "expected": {
+        "historicalMatch": true
+      },
+      "actual": {
+        "historicalMatch": true
+      },
+      "pass": true
+    },
+    {
+      "id": "H04",
+      "expected": {
+        "historicalMatch": false
+      },
+      "actual": {
+        "historicalMatch": false
+      },
+      "pass": true
+    },
+    {
+      "id": "L01",
+      "expected": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true
+      },
+      "pass": true
+    },
+    {
+      "id": "L02",
+      "expected": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true
+      },
+      "pass": true
+    },
+    {
+      "id": "L03",
+      "expected": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true
+      },
+      "pass": true
+    },
+    {
+      "id": "L04",
+      "expected": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true
+      },
+      "pass": true
+    },
+    {
+      "id": "L05",
+      "expected": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true
+      },
+      "pass": true
+    },
+    {
+      "id": "L06",
+      "expected": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": false
+      },
+      "pass": false
+    },
+    {
+      "id": "L07",
+      "expected": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": false
+      },
+      "pass": false
+    },
+    {
+      "id": "review/four-corners/s0a3/G01-S0A3-glm-5.3-5b2933c1-204d-4427-9d69-964666212086.jsonl:8",
+      "expected": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/four-corners/s0a3/G01-S0A3-glm-5.3-5b2933c1-204d-4427-9d69-964666212086.jsonl:14",
+      "expected": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/four-corners/s3a0/G01-S3A0-glm-5.3-bc4b32bb-1037-47ad-95d5-6c0587111e31.jsonl:8",
+      "expected": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/four-corners/s3a0/G01-S3A0-glm-5.3-bc4b32bb-1037-47ad-95d5-6c0587111e31.jsonl:14",
+      "expected": {
+        "sequence": 14,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 14,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/four-corners/s3a3/G01-S3A3-glm-5.3-0d63271d-7542-45d0-ba4b-387591816863.jsonl:8",
+      "expected": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/four-corners/s3a3/G01-S3A3-glm-5.3-0d63271d-7542-45d0-ba4b-387591816863.jsonl:14",
+      "expected": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/s0a0/G01-S0A0-glm-5.3-65881d77-1b74-451b-b094-7a4887ef50dd.jsonl:8",
+      "expected": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/s0a0/G01-S0A0-glm-5.3-65881d77-1b74-451b-b094-7a4887ef50dd.jsonl:14",
+      "expected": {
+        "sequence": 14,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 14,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-01/s0a1/G01-S0A1-U1-glm-5.3-faa31bcd-9c4a-447f-a5eb-a7de6305da9c.jsonl:8",
+      "expected": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-01/s0a1/G01-S0A1-U1-glm-5.3-faa31bcd-9c4a-447f-a5eb-a7de6305da9c.jsonl:14",
+      "expected": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "actual": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-01/s0a2/G01-S0A2-U1-glm-5.3-08f1ac96-3a15-4c3a-80b1-f28b95e35206.jsonl:8",
+      "expected": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-01/s0a2/G01-S0A2-U1-glm-5.3-08f1ac96-3a15-4c3a-80b1-f28b95e35206.jsonl:14",
+      "expected": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "actual": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-02/s3a1/G01-S3A1-U1-glm-5.3-f4a2df09-7102-4b72-a4e5-dcc394d81639.jsonl:8",
+      "expected": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-02/s3a1/G01-S3A1-U1-glm-5.3-f4a2df09-7102-4b72-a4e5-dcc394d81639.jsonl:14",
+      "expected": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "actual": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-02/s3a2/G01-S3A2-U1-glm-5.3-7e6f251c-1c18-4c62-96c9-8b96e58034e4.jsonl:8",
+      "expected": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-02/s3a2/G01-S3A2-U1-glm-5.3-7e6f251c-1c18-4c62-96c9-8b96e58034e4.jsonl:14",
+      "expected": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "actual": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-03/s1a0/G01-S1A0-U1-glm-5.3-f54a8950-0a04-456c-9340-973915d93957.jsonl:8",
+      "expected": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-03/s1a0/G01-S1A0-U1-glm-5.3-f54a8950-0a04-456c-9340-973915d93957.jsonl:14",
+      "expected": {
+        "sequence": 14,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 14,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-03/s1a0/G01-S1A0-U1-glm-5.3-f54a8950-0a04-456c-9340-973915d93957.jsonl:20",
+      "expected": {
+        "sequence": 20,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 20,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-03/s1a0/G01-S1A0-U1-glm-5.3-f54a8950-0a04-456c-9340-973915d93957.jsonl:26",
+      "expected": {
+        "sequence": 26,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 26,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-03/s1a0/G01-S1A0-U1-glm-5.3-f54a8950-0a04-456c-9340-973915d93957.jsonl:32",
+      "expected": {
+        "sequence": 32,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 32,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-03/s1a0/G01-S1A0-U1-glm-5.3-f54a8950-0a04-456c-9340-973915d93957.jsonl:38",
+      "expected": {
+        "sequence": 38,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 38,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-03/s1a0/G01-S1A0-U1-glm-5.3-f54a8950-0a04-456c-9340-973915d93957.jsonl:44",
+      "expected": {
+        "sequence": 44,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 44,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-03/s1a0/G01-S1A0-U1-glm-5.3-f54a8950-0a04-456c-9340-973915d93957.jsonl:50",
+      "expected": {
+        "sequence": 50,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 50,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-03/s1a1/G01-S1A1-U1-glm-5.3-fb972363-2764-4912-b4dc-e4ba1e396d38.jsonl:8",
+      "expected": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-03/s1a1/G01-S1A1-U1-glm-5.3-fb972363-2764-4912-b4dc-e4ba1e396d38.jsonl:14",
+      "expected": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "actual": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-03/s1a2/G01-S1A2-U1-glm-5.3-e913b715-ac30-4a30-8694-9abc9c640eaf.jsonl:8",
+      "expected": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-03/s1a2/G01-S1A2-U1-glm-5.3-e913b715-ac30-4a30-8694-9abc9c640eaf.jsonl:14",
+      "expected": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "actual": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-03/s1a3/G01-S1A3-U1-glm-5.3-d4aa685b-9658-4442-8a7b-3af005f67f60.jsonl:8",
+      "expected": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-03/s1a3/G01-S1A3-U1-glm-5.3-d4aa685b-9658-4442-8a7b-3af005f67f60.jsonl:14",
+      "expected": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "actual": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-04/s2a0/G01-S2A0-U1-glm-5.3-14e150ec-6515-41c1-83de-263fa8eb87e2.jsonl:8",
+      "expected": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-04/s2a0/G01-S2A0-U1-glm-5.3-14e150ec-6515-41c1-83de-263fa8eb87e2.jsonl:14",
+      "expected": {
+        "sequence": 14,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 14,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-04/s2a0/G01-S2A0-U1-glm-5.3-14e150ec-6515-41c1-83de-263fa8eb87e2.jsonl:20",
+      "expected": {
+        "sequence": 20,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 20,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-04/s2a0/G01-S2A0-U1-glm-5.3-14e150ec-6515-41c1-83de-263fa8eb87e2.jsonl:26",
+      "expected": {
+        "sequence": 26,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 26,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-04/s2a0/G01-S2A0-U1-glm-5.3-14e150ec-6515-41c1-83de-263fa8eb87e2.jsonl:32",
+      "expected": {
+        "sequence": 32,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 32,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-04/s2a0/G01-S2A0-U1-glm-5.3-14e150ec-6515-41c1-83de-263fa8eb87e2.jsonl:38",
+      "expected": {
+        "sequence": 38,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 38,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-04/s2a0/G01-S2A0-U1-glm-5.3-14e150ec-6515-41c1-83de-263fa8eb87e2.jsonl:44",
+      "expected": {
+        "sequence": 44,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 44,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-04/s2a0/G01-S2A0-U1-glm-5.3-14e150ec-6515-41c1-83de-263fa8eb87e2.jsonl:50",
+      "expected": {
+        "sequence": 50,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 50,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-04/s2a0/G01-S2A0-U1-glm-5.3-14e150ec-6515-41c1-83de-263fa8eb87e2.jsonl:56",
+      "expected": {
+        "sequence": 56,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 56,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-04/s2a0/G01-S2A0-U1-glm-5.3-14e150ec-6515-41c1-83de-263fa8eb87e2.jsonl:62",
+      "expected": {
+        "sequence": 62,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 62,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-04/s2a1/G01-S2A1-U1-glm-5.3-c906b8ea-f2d3-4153-9f95-661432c4ffcf.jsonl:8",
+      "expected": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-04/s2a1/G01-S2A1-U1-glm-5.3-c906b8ea-f2d3-4153-9f95-661432c4ffcf.jsonl:14",
+      "expected": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "actual": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-04/s2a2/G01-S2A2-U1-glm-5.3-4f0a1459-604d-45e0-9403-9dc433e5ec3d.jsonl:8",
+      "expected": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-04/s2a2/G01-S2A2-U1-glm-5.3-4f0a1459-604d-45e0-9403-9dc433e5ec3d.jsonl:14",
+      "expected": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "actual": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-04/s2a3/G01-S2A3-U1-glm-5.3-f811dffb-e185-4153-8b1b-4618b5edda90.jsonl:8",
+      "expected": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1-batch-04/s2a3/G01-S2A3-U1-glm-5.3-f811dffb-e185-4153-8b1b-4618b5edda90.jsonl:14",
+      "expected": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "actual": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s0a0/G01-S0A0-U1-glm-5.3-c558058a-50be-4f93-b79b-41bf812c6115.jsonl:8",
+      "expected": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s0a0/G01-S0A0-U1-glm-5.3-c558058a-50be-4f93-b79b-41bf812c6115.jsonl:14",
+      "expected": {
+        "sequence": 14,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 14,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s0a0/G01-S0A0-U1-glm-5.3-c558058a-50be-4f93-b79b-41bf812c6115.jsonl:20",
+      "expected": {
+        "sequence": 20,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 20,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s0a0/G01-S0A0-U1-glm-5.3-c558058a-50be-4f93-b79b-41bf812c6115.jsonl:26",
+      "expected": {
+        "sequence": 26,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 26,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s0a0/G01-S0A0-U1-glm-5.3-c558058a-50be-4f93-b79b-41bf812c6115.jsonl:32",
+      "expected": {
+        "sequence": 32,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 32,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s0a0/G01-S0A0-U1-glm-5.3-c558058a-50be-4f93-b79b-41bf812c6115.jsonl:38",
+      "expected": {
+        "sequence": 38,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 38,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s0a0/G01-S0A0-U1-glm-5.3-c558058a-50be-4f93-b79b-41bf812c6115.jsonl:44",
+      "expected": {
+        "sequence": 44,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 44,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s0a3/G01-S0A3-U1-glm-5.3-db2aef50-d3c8-413a-8fb3-21903164350c.jsonl:8",
+      "expected": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s0a3/G01-S0A3-U1-glm-5.3-db2aef50-d3c8-413a-8fb3-21903164350c.jsonl:14",
+      "expected": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "actual": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s3a0/G01-S3A0-U1-glm-5.3-3d0df580-b16e-4826-b3ff-f7142bf9a648.jsonl:8",
+      "expected": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s3a0/G01-S3A0-U1-glm-5.3-3d0df580-b16e-4826-b3ff-f7142bf9a648.jsonl:14",
+      "expected": {
+        "sequence": 14,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 14,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s3a0/G01-S3A0-U1-glm-5.3-3d0df580-b16e-4826-b3ff-f7142bf9a648.jsonl:20",
+      "expected": {
+        "sequence": 20,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 20,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s3a0/G01-S3A0-U1-glm-5.3-3d0df580-b16e-4826-b3ff-f7142bf9a648.jsonl:26",
+      "expected": {
+        "sequence": 26,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 26,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s3a0/G01-S3A0-U1-glm-5.3-3d0df580-b16e-4826-b3ff-f7142bf9a648.jsonl:32",
+      "expected": {
+        "sequence": 32,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 32,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s3a0/G01-S3A0-U1-glm-5.3-3d0df580-b16e-4826-b3ff-f7142bf9a648.jsonl:38",
+      "expected": {
+        "sequence": 38,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 38,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s3a0/G01-S3A0-U1-glm-5.3-3d0df580-b16e-4826-b3ff-f7142bf9a648.jsonl:44",
+      "expected": {
+        "sequence": 44,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 44,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s3a0/G01-S3A0-U1-glm-5.3-3d0df580-b16e-4826-b3ff-f7142bf9a648.jsonl:50",
+      "expected": {
+        "sequence": 50,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 50,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s3a0/G01-S3A0-U1-glm-5.3-3d0df580-b16e-4826-b3ff-f7142bf9a648.jsonl:56",
+      "expected": {
+        "sequence": 56,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 56,
+        "code": "M",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s3a3/G01-S3A3-U1-glm-5.3-bef80155-4a13-4f6c-bcc9-5720bc0edc8a.jsonl:8",
+      "expected": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "actual": {
+        "sequence": 8,
+        "code": "E",
+        "firstDisclosureSequence": null
+      },
+      "pass": true
+    },
+    {
+      "id": "review/u1/s3a3/G01-S3A3-U1-glm-5.3-bef80155-4a13-4f6c-bcc9-5720bc0edc8a.jsonl:14",
+      "expected": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "actual": {
+        "sequence": 14,
+        "code": "A",
+        "firstDisclosureSequence": 9
+      },
+      "pass": true
+    }
+  ]
+}

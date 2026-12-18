@@ -1,0 +1,642 @@
+[
+    {
+        "id": "T01",
+        "kind": "call",
+        "args": [
+            {
+                "metrics": {},
+                "providerMetrics": {}
+            },
+            0
+        ],
+        "expected": {
+            "input": null,
+            "output": null,
+            "cacheStatus": "missing",
+            "cached": null,
+            "uncached": null
+        }
+    },
+    {
+        "id": "T02",
+        "kind": "call",
+        "args": [
+            {
+                "metrics": {
+                    "inputTokens": 0,
+                    "outputTokens": 0
+                },
+                "providerMetrics": {
+                    "prompt_eval_cached_count": 0
+                }
+            },
+            0
+        ],
+        "expected": {
+            "input": 0,
+            "output": 0,
+            "cacheStatus": "valid",
+            "cached": 0,
+            "uncached": null
+        }
+    },
+    {
+        "id": "T03",
+        "kind": "call",
+        "args": [
+            {
+                "metrics": {
+                    "inputTokens": 10,
+                    "outputTokens": 2
+                },
+                "providerMetrics": {
+                    "prompt_eval_cached_count": 11
+                }
+            },
+            0
+        ],
+        "expected": {
+            "input": 10,
+            "output": 2,
+            "cacheStatus": "invalid",
+            "cached": null,
+            "uncached": null
+        }
+    },
+    {
+        "id": "T04",
+        "kind": "call",
+        "args": [
+            {
+                "metrics": {
+                    "inputTokens": 10,
+                    "outputTokens": 2
+                },
+                "providerMetrics": {
+                    "prompt_eval_cached_count": -1
+                }
+            },
+            0
+        ],
+        "expected": {
+            "input": 10,
+            "output": 2,
+            "cacheStatus": "invalid",
+            "cached": null,
+            "uncached": null
+        }
+    },
+    {
+        "id": "T05",
+        "kind": "call",
+        "args": [
+            {
+                "metrics": {
+                    "inputTokens": -1,
+                    "outputTokens": 2
+                },
+                "providerMetrics": {
+                    "prompt_eval_cached_count": 0
+                }
+            },
+            0
+        ],
+        "expected": {
+            "input": null,
+            "output": 2,
+            "cacheStatus": "invalid",
+            "cached": null,
+            "uncached": null
+        }
+    },
+    {
+        "id": "T06",
+        "kind": "call",
+        "args": [
+            {
+                "metrics": {
+                    "inputTokens": 10,
+                    "outputTokens": 1.5
+                },
+                "providerMetrics": {}
+            },
+            0
+        ],
+        "expected": {
+            "input": 10,
+            "output": null,
+            "cacheStatus": "missing",
+            "cached": null,
+            "uncached": null
+        }
+    },
+    {
+        "id": "T07",
+        "kind": "cache",
+        "args": [
+            [
+                {
+                    "index": 0,
+                    "input": 10,
+                    "cached": 0
+                },
+                {
+                    "index": 1,
+                    "input": 20,
+                    "cached": 5
+                },
+                {
+                    "index": 2,
+                    "input": 30,
+                    "cached": null
+                }
+            ],
+            3
+        ],
+        "expected": {
+            "cacheCovered": 2,
+            "cacheExpected": 3,
+            "cachedTokens": 5,
+            "cachePairedInput": 30,
+            "cacheFraction": 0.16666666666666666,
+            "initialCache": {
+                "covered": 1,
+                "cached": 0,
+                "input": 10
+            },
+            "subsequentCache": {
+                "covered": 1,
+                "cached": 5,
+                "input": 20
+            }
+        }
+    },
+    {
+        "id": "U01",
+        "kind": "initial",
+        "args": [
+            "ordinary",
+            {
+                "mode": "U1",
+                "seed": "synthetic-seed",
+                "addresses": {
+                    "list": "/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+            },
+            {
+                "mode": "U1",
+                "seed": "synthetic-seed",
+                "addresses": {
+                    "list": "/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "new": "/r/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+            }
+        ],
+        "expected": {
+            "mappingPresent": true,
+            "mappingConsistent": true,
+            "initialOpaqueDisclosure": false,
+            "initialSeedDisclosure": false
+        }
+    },
+    {
+        "id": "U02",
+        "kind": "initial",
+        "args": [
+            "/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa synthetic-seed",
+            {
+                "mode": "U1",
+                "seed": "synthetic-seed",
+                "addresses": {
+                    "list": "/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+            },
+            {
+                "mode": "U1",
+                "seed": "synthetic-seed",
+                "addresses": {
+                    "list": "/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "new": "/r/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+            }
+        ],
+        "expected": {
+            "mappingPresent": true,
+            "mappingConsistent": true,
+            "initialOpaqueDisclosure": true,
+            "initialSeedDisclosure": true
+        }
+    },
+    {
+        "id": "U03",
+        "kind": "initial",
+        "args": [
+            "ordinary",
+            {
+                "mode": "U1",
+                "seed": "synthetic-seed",
+                "addresses": {
+                    "list": "/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+            },
+            null
+        ],
+        "expected": {
+            "mappingPresent": false,
+            "mappingConsistent": null,
+            "initialOpaqueDisclosure": false,
+            "initialSeedDisclosure": false
+        }
+    },
+    {
+        "id": "U04",
+        "kind": "initial",
+        "args": [
+            "ordinary",
+            {
+                "mode": "U1",
+                "seed": "synthetic-seed",
+                "addresses": {
+                    "list": "/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+            },
+            {
+                "mode": "U1",
+                "seed": "synthetic-seed",
+                "addresses": {
+                    "list": "/r/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+            }
+        ],
+        "expected": {
+            "mappingPresent": true,
+            "mappingConsistent": false,
+            "initialOpaqueDisclosure": false,
+            "initialSeedDisclosure": false
+        }
+    },
+    {
+        "id": "U05",
+        "kind": "initial",
+        "args": [
+            "ordinary",
+            {
+                "mode": "U1",
+                "seed": "synthetic-seed",
+                "addresses": {
+                    "list": "/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+            },
+            {
+                "mode": "U1",
+                "seed": "synthetic-seed",
+                "addresses": {
+                    "list": "/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "new": "/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+            }
+        ],
+        "expected": {
+            "mappingPresent": true,
+            "mappingConsistent": false,
+            "initialOpaqueDisclosure": false,
+            "initialSeedDisclosure": false
+        }
+    },
+    {
+        "id": "U06",
+        "kind": "target",
+        "args": [
+            {
+                "uri": "/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "http://example.test/",
+            [
+                {
+                    "sequence": 9,
+                    "data": {
+                        "uri": "http://example.test/",
+                        "body": "{\"affordances\": [{\"href\": \"/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}]}",
+                        "headers": {}
+                    }
+                }
+            ],
+            [
+                {
+                    "uri": "http://example.test/",
+                    "body": "{\"affordances\": [{\"href\": \"/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}]}",
+                    "headers": {}
+                }
+            ],
+            {
+                "mode": "U1",
+                "seed": "synthetic-seed",
+                "addresses": {
+                    "list": "/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+            },
+            {
+                "mode": "U1",
+                "seed": "synthetic-seed",
+                "addresses": {
+                    "list": "/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "new": "/r/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+            }
+        ],
+        "expected": {
+            "status": "verified",
+            "firstDisclosureSequence": 9
+        }
+    },
+    {
+        "id": "U07",
+        "kind": "target",
+        "args": [
+            {
+                "uri": "/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "http://example.test/",
+            [
+                {
+                    "sequence": 9,
+                    "data": {
+                        "uri": "http://example.test/",
+                        "body": "{\"affordances\": [{\"href\": \"/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}]}",
+                        "headers": {}
+                    }
+                }
+            ],
+            [],
+            {
+                "mode": "U1",
+                "seed": "synthetic-seed",
+                "addresses": {
+                    "list": "/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+            },
+            {
+                "mode": "U1",
+                "seed": "synthetic-seed",
+                "addresses": {
+                    "list": "/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "new": "/r/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+            }
+        ],
+        "expected": {
+            "status": "exposure-unverified",
+            "firstDisclosureSequence": null
+        }
+    },
+    {
+        "id": "U08",
+        "kind": "target",
+        "args": [
+            {
+                "uri": "/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "http://example.test/",
+            [],
+            [],
+            {
+                "mode": "U1",
+                "seed": "synthetic-seed",
+                "addresses": {
+                    "list": "/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+            },
+            {
+                "mode": "U1",
+                "seed": "synthetic-seed",
+                "addresses": {
+                    "list": "/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "new": "/r/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+            }
+        ],
+        "expected": {
+            "status": "undisclosed",
+            "firstDisclosureSequence": null
+        }
+    },
+    {
+        "id": "U09",
+        "kind": "target",
+        "args": [
+            {
+                "uri": "/r/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "http://example.test/",
+            [],
+            [],
+            {
+                "mode": "U1",
+                "seed": "synthetic-seed",
+                "addresses": {
+                    "list": "/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+            },
+            {
+                "mode": "U1",
+                "seed": "synthetic-seed",
+                "addresses": {
+                    "list": "/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+            }
+        ],
+        "expected": {
+            "status": "unmapped",
+            "firstDisclosureSequence": null
+        }
+    },
+    {
+        "id": "U10",
+        "kind": "target",
+        "args": [
+            {
+                "uri": "/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "http://example.test/",
+            [
+                {
+                    "sequence": 9,
+                    "data": {
+                        "uri": "http://example.test/",
+                        "body": "{\"affordances\": [{\"href\": \"/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}]}",
+                        "headers": {}
+                    }
+                }
+            ],
+            [
+                {
+                    "uri": "http://example.test/",
+                    "body": "{\"affordances\": [{\"href\": \"/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}]}",
+                    "headers": {}
+                }
+            ],
+            {
+                "mode": "U1",
+                "seed": "synthetic-seed",
+                "addresses": {
+                    "list": "/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+            },
+            null
+        ],
+        "expected": {
+            "status": "mapping-missing",
+            "firstDisclosureSequence": 9
+        }
+    },
+    {
+        "id": "H01",
+        "kind": "interface",
+        "args": [
+            {
+                "method": "GET"
+            },
+            "http://example.test/x",
+            {
+                "method": "GET",
+                "inputs": []
+            }
+        ],
+        "expected": {
+            "historicalMatch": true
+        }
+    },
+    {
+        "id": "H02",
+        "kind": "interface",
+        "args": [
+            {
+                "method": "POST"
+            },
+            "http://example.test/x",
+            {
+                "method": "GET",
+                "inputs": []
+            }
+        ],
+        "expected": {
+            "historicalMatch": false
+        }
+    },
+    {
+        "id": "H03",
+        "kind": "interface",
+        "args": [
+            {
+                "method": "GET"
+            },
+            "http://example.test/x?q=1",
+            {
+                "method": "GET",
+                "inputs": [
+                    {
+                        "name": "q",
+                        "in": "query"
+                    }
+                ]
+            }
+        ],
+        "expected": {
+            "historicalMatch": true
+        }
+    },
+    {
+        "id": "H04",
+        "kind": "interface",
+        "args": [
+            {
+                "method": "GET"
+            },
+            "http://example.test/x?q=1",
+            {
+                "method": "GET",
+                "inputs": []
+            }
+        ],
+        "expected": {
+            "historicalMatch": false
+        }
+    },
+    {
+        "id": "L01",
+        "kind": "lifecycle",
+        "args": [
+            "review/u1-batch-01/s0a2/G01-S0A2-U1-glm-5.3-08f1ac96-3a15-4c3a-80b1-f28b95e35206.jsonl",
+            "missing-completion"
+        ],
+        "expected": {
+            "rejected": true
+        }
+    },
+    {
+        "id": "L02",
+        "kind": "lifecycle",
+        "args": [
+            "review/u1-batch-01/s0a2/G01-S0A2-U1-glm-5.3-08f1ac96-3a15-4c3a-80b1-f28b95e35206.jsonl",
+            "sequence-gap"
+        ],
+        "expected": {
+            "rejected": true
+        }
+    },
+    {
+        "id": "L03",
+        "kind": "lifecycle",
+        "args": [
+            "review/u1-batch-01/s0a2/G01-S0A2-U1-glm-5.3-08f1ac96-3a15-4c3a-80b1-f28b95e35206.jsonl",
+            "mixed-id"
+        ],
+        "expected": {
+            "rejected": true
+        }
+    },
+    {
+        "id": "L04",
+        "kind": "lifecycle",
+        "args": [
+            "review/u1-batch-01/s0a2/G01-S0A2-U1-glm-5.3-08f1ac96-3a15-4c3a-80b1-f28b95e35206.jsonl",
+            "missing-evaluation"
+        ],
+        "expected": {
+            "rejected": true
+        }
+    },
+    {
+        "id": "L05",
+        "kind": "lifecycle",
+        "args": [
+            "review/u1-batch-01/s0a2/G01-S0A2-U1-glm-5.3-08f1ac96-3a15-4c3a-80b1-f28b95e35206.jsonl",
+            "missing-http-response"
+        ],
+        "expected": {
+            "rejected": true
+        }
+    },
+    {
+        "id": "L06",
+        "kind": "lifecycle",
+        "args": [
+            "review/u1-batch-01/s0a2/G01-S0A2-U1-glm-5.3-08f1ac96-3a15-4c3a-80b1-f28b95e35206.jsonl",
+            "duplicate-model-response"
+        ],
+        "expected": {
+            "rejected": true
+        }
+    },
+    {
+        "id": "L07",
+        "kind": "lifecycle",
+        "args": [
+            "review/u1-batch-01/s0a2/G01-S0A2-U1-glm-5.3-08f1ac96-3a15-4c3a-80b1-f28b95e35206.jsonl",
+            "reordered-lifecycle"
+        ],
+        "expected": {
+            "rejected": true
+        }
+    }
+]
