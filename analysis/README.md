@@ -111,3 +111,17 @@ For reference Tasks evidence, the analyzer verifies the goal-suite SHA-256 again
  yields null counts and a `stateMeasurement` reason. Summary totals require full
  coverage. Pareto comparisons use `unintendedChanges` in place of `stateMismatch`.
  These measurements cannot detect reversed or transient effects.
+
+### FR-05b behavior measurements
+
+Run and request CSVs include repeat, revisit, variation, repeated failure,
+post-mutation retrieval and corrective retry indicators. Signatures use exact
+method and URI and recursively sorted structured body keys; absent and null
+bodies are equivalent. Error episodes begin at HTTP 4xx/5xx or transport failure
+and close at the next 2xx (intervening redirects do not close an episode).
+Distance is the request-index difference from the first failure to that 2xx.
+Corrective retry means a changed signature on the last failed target during an
+open episode; it does not establish causality or intent. Post-mutation retrieval
+uses successful unsafe HTTP methods as a proxy, not observed state changes.
+HTTP durations derive from paired event timestamps; model durations use recorded
+provider metrics. Missing first-request/success or incomplete timing is null.
