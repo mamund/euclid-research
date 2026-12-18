@@ -13,3 +13,63 @@ test('Location disclosure',()=>{const a=response(1,[],{location:'/new'});assert.
 test('fixed query and path case',()=>{assert.equal(matches(new URL('/x?a=2',entry),'/x?a=1',entry),false);assert.equal(matches(new URL('/X',entry),'/x',entry),false);});
 test('A1 and A3 distinction',()=>{const a=response(1,[{href:'/x'},{href:'/x',method:'POST',inputs:[]}]);const c=classify(req('/x?a=1'),entry,[a],input([a]),1).candidates;assert.equal(c[0].method,'unspecified');assert.equal(c[1].method,'conflicts');assert.equal(c[1].inputs,'conflicts');});
 test('reject invalid sequence',()=>assert.throws(()=>analyze([{runId:'a',sequence:2}],'x',true),/sequence/));
+
+// Interface checks use only the candidate's own advertised contract.
+import { assessInterface, operationMatch } from '../analysis/interface.js';
+const assess = (a, r = {}) => assessInterface({method:'POST',body:null,headers:{},...r}, new URL(r.uri || '/x',entry), a);
+const field = (name, rules, location='body') => ({name,in:location,...(rules ? {constraints:rules} : {})});
+test('A2 leaves inputs unspecified',()=>assert.equal(assess({method:'POST'}).operation,'partial/unspecified'));
+test('explicit empty inputs reject even empty body',()=>assert.equal(assess({method:'POST',inputs:[]},{body:{}}).inputs,'conflicts'));
+test('required field and minimum properties',()=>{
+    const a={method:'POST',inputs:[field('title',{required:true,type:'string'})],bodyConstraints:{type:'object',minProperties:1,additionalProperties:false}};
+    assert.equal(assess(a,{body:{}}).inputConstraints,'conflicts');
+    assert.equal(assess(a,{body:{title:'milk'}}).inputConstraints,'conforms');
+    assert.equal(assess(a,{body:{title:'milk',extra:1}}).inputConstraints,'conflicts');
+});
+test('query repetition and location',()=>{
+    const a={method:'POST',inputs:[field('completed',{enum:['true','false']},'query')]};
+    assert.equal(assess(a,{uri:'/x?completed=true&completed=false'}).inputs,'conflicts');
+    assert.equal(assess(a,{body:{completed:true}}).inputs,'conflicts');
+    assert.equal(assess(a,{uri:'/x?completed=maybe'}).inputConstraints,'conflicts');
+});
+test('nullable dates and calendar validity',()=>{
+    const a={method:'POST',inputs:[field('dateDue',{type:['string','null'],format:'date',required:true})]};
+    for(const [v,status] of [[null,'conforms'],['2028-02-29','conforms'],['2027-02-29','conflicts'],[42,'conflicts']]) assert.equal(assess(a,{body:{dateDue:v}}).inputConstraints,status);
+});
+test('pattern, length, and unknown constraint',()=>{
+    const a={method:'POST',inputs:[field('title',{type:'string',minLength:1,pattern:'\\S'})]};
+    assert.equal(assess(a,{body:{title:' '}}).inputConstraints,'conflicts');
+    a.inputs[0].constraints.futureRule=true;
+    assert.equal(assess(a,{body:{title:'milk'}}).inputConstraints,'indeterminate');
+});
+test('media type is case insensitive and ignores parameters',()=>{
+    const a={method:'POST',inputs:[field('title')],mediaType:'application/json'};
+    assert.equal(assess(a,{body:{title:'milk'},headers:{'Content-Type':'Application/JSON; charset=utf-8'}}).mediaType,'conforms');
+    assert.equal(assess(a,{body:{title:'milk'},headers:{'Content-Type':'text/plain'}}).mediaType,'conflicts');
+});
+test('candidate fields cannot be combined',()=>{
+    const candidates=[assess({method:'POST',inputs:[]},{body:{title:'milk'}}),assess({method:'PATCH',inputs:[field('title')]},{body:{title:'milk'}})];
+    assert.equal(operationMatch(candidates,'A'),'conflict');
+});
+
+test('serialized JSON body matches parsed object', () => {
+    const a = {method:'POST', inputs:[field('description',{required:true,type:'string'})], bodyConstraints:{type:'object',minProperties:1,additionalProperties:false}, mediaType:'application/json'};
+    const headers = {'Content-Type':'application/json'};
+    const parsed = assess(a,{body:{description:'Pay supplier invoice'},headers});
+    const serialized = assess(a,{body:'{"description":"Pay supplier invoice"}',headers});
+    assert.deepEqual(serialized, parsed);
+    assert.equal(serialized.operation,'compatible');
+});
+test('absent, malformed and non-object bodies remain distinct', () => {
+    const a = {method:'POST',inputs:[field('title',{required:true,type:'string'})]};
+    for (const [body,status] of [[null,'absent'],['{','malformed'],['null','non-object'],['[]','non-object'],['"text"','non-object']]) {
+        const result = assess(a,{body});
+        assert.equal(result.bodyStatus,status);
+        assert.equal(result.operation,'conflict');
+    }
+});
+test('serialized bodies retain field and constraint checks', () => {
+    const a = {method:'POST',inputs:[field('title',{required:true,type:'string'})],bodyConstraints:{type:'object',minProperties:1,additionalProperties:false}};
+    for (const body of ['{}','{"title":7}','{"title":"milk","extra":1}']) assert.equal(assess(a,{body}).operation,'conflict');
+    assert.equal(assess({method:'POST',inputs:[]},{body:'{}'}).operation,'conflict');
+});

@@ -1,10 +1,11 @@
 /**
- * EUCLID offline evidence analyzer, first implementation increment.
+ * EUCLID offline evidence analyzer, implementation increment 02.1.
  * Reads immutable JSONL traces; never calls a model or API.
  * Responsibility: integrity, address provenance and basic run accounting.
- * Interface constraints and formal comparative analysis are subsequent increments.
+ * Interface assessment uses only advertised fields; comparative analysis is deferred.
  */
 import fs from 'node:fs';
+import { assessInterface, operationMatch } from './interface.js';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
@@ -45,11 +46,7 @@ function classify(request, entry, prior, input, index) {
         if (!body || typeof body !== 'object') { uncertain = true; continue; }
         for (const a of body.affordances || []) {
             if (!matches(target, a.href, r.uri)) continue;
-            const method = a.method == null ? 'unspecified' : a.method === request.method ? 'matches' : 'conflicts';
-            const query = [...target.searchParams.keys()];
-            const keys = request.body && typeof request.body === 'object' && !Array.isArray(request.body) ? Object.keys(request.body) : [];
-            const inputs = !Array.isArray(a.inputs) ? 'unspecified' : query.every(k => a.inputs.some(i => i.in === 'query' && i.name === k)) && keys.every(k => a.inputs.some(i => i.in === 'body' && i.name === k)) ? 'conforms' : 'conflicts';
-            candidates.push({sequence:event.sequence, rel:a.rel, method, inputs});
+            candidates.push({sequence:event.sequence, rel:a.rel, ...assessInterface(request, target, a)});
         }
     }
     const code = candidates.some(c => c.sequence === prior.at(-1)?.sequence) ? 'A' : candidates.length ? 'R' : disclosed ? 'D' : uncertain ? 'I' : 'M';
@@ -75,6 +72,8 @@ function analyze(events, digest, historicalU0) {
         if (e.type === 'http.request') {
             if (pending) throw Error('Unmatched HTTP request');
             pending = {runId:first.runId, sequence:e.sequence, method:d.method, uri:d.uri, ...classify(d,m.harness.entryUri,prior,input,requests.length)};
+            pending.operationMatch = operationMatch(pending.candidates, pending.code);
+            pending.historicalMatch = pending.candidates.some(c => c.historicalMatch);
             requests.push(pending);
         }
         if (e.type === 'http.response') {
@@ -116,7 +115,7 @@ function main(args) {
     for(const r of runs) { const key=JSON.stringify([r.uriMode,r.treatment,r.model,r.configuration,r.specification]); (groups[key]??=[]).push(r); }
     const summary=Object.values(groups).map(rs=>{ const complete=rs.filter(r=>r.inputTokens!==null&&r.outputTokens!==null), successes=rs.filter(r=>r.outcome==='success').length, total=complete.reduce((n,r)=>n+r.inputTokens+r.outputTokens,0); return {uriMode:rs[0].uriMode,treatment:rs[0].treatment,model:rs[0].model,attempts:rs.length,successes,requests:sum(rs.map(r=>r.requests)),errors:sum(rs.map(r=>r.errors)),...Object.fromEntries([... 'EARDMI'].map(c=>[c,sum(rs.map(r=>r[c]))])),inputTokens:sum(rs.map(r=>r.inputTokens)),outputTokens:sum(rs.map(r=>r.outputTokens)),tokenCoverage:complete.length,tokensPerAttempt:complete.length?total/complete.length:null,tokensPerAchievement:complete.length===rs.length&&successes?total/successes:null}; });
     fs.mkdirSync(out,{recursive:false});
-    for(const [name,data] of Object.entries({'runs.csv':csv(runs),'requests.csv':csv(requests),'responses.csv':csv(responses),'summary.json':JSON.stringify(summary,null,2),'issues.json':JSON.stringify(issues,null,2),'provenance.json':JSON.stringify({version:'0.1-increment',historicalU0:historical,inputs},null,2)})) fs.writeFileSync(path.join(out,name),data);
+    for(const [name,data] of Object.entries({'runs.csv':csv(runs),'requests.csv':csv(requests),'responses.csv':csv(responses),'summary.json':JSON.stringify(summary,null,2),'issues.json':JSON.stringify(issues,null,2),'provenance.json':JSON.stringify({version:'0.2.1-increment',historicalU0:historical,inputs},null,2)})) fs.writeFileSync(path.join(out,name),data);
     console.log(JSON.stringify({runs:runs.length,issues:issues.length,summary},null,2));
     if(issues.length) process.exitCode=1;
 }

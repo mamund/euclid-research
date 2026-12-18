@@ -3,7 +3,7 @@
 Run with Node.js 22 from the repository root:
 
 ```bash
-node analysis/analyze.js review/s0a0 review/four-corners review/u1 --historical-u0 --out analysis-output
+node analysis/analyze.js review/s0a0 review/four-corners review/u1 --historical-u0 --out analysis/output/increment-02.1
 node --test test/evidence-analysis.test.js
 ```
 
@@ -12,3 +12,44 @@ Input directories must contain only the intended corpus. The explicit historical
 This increment implements ingestion, raw digests, sequence and selected lifecycle checks, duplicate detection, observed address provenance, preliminary method/input-name checks, run accounting and basic grouped totals. It is not the complete v0.4 specification. In particular, constraint/media-type checks, full operation matching, mapping audit, pinned goal join, transport/incomplete-run handling, full cache summaries, matched comparisons, Pareto analysis, Markdown report and comprehensive acceptance tests remain outstanding. Candidate input-name checks are preliminary and must not be used as full contract adherence. Cache counts are recorded without assuming billing or uncached-token semantics. Output contains request URIs; keep it as local research evidence.
 
 Validated on the 96 existing corner traces with the explicit historical U0 rule: 96 accepted, zero ingestion issues, 72 successes, 24 failures. All token totals and HTTP counts reconcile with prior corner reports. Address provenance is a different metric from the earlier method/path/query-name compatibility audit. Seven focused unit tests pass. No live inference or API calls were made.
+
+## Increment 02: interface assessment
+
+`interface.js` evaluates each advertised candidate independently. The existing
+address provenance counts and aggregate summary remain unchanged. In
+`requests.csv`, `candidates` now includes method, inputs (names/location),
+inputConstraints, mediaType, operation, historicalMatch and per-input details.
+`operationMatch` summarizes candidate compatibility without combining fields
+across candidates; `historicalMatch` retains method/path/query-name matching
+for the existing A3 corpus. A partial match denotes unspecified fields, not a
+contract violation. Entry requests have no advertised candidate by definition.
+
+Supported constraint vocabulary is the current Tasks representation subset:
+type, enum (scalar values), minLength, pattern, date format, required, default
+(annotation only), minProperties and additionalProperties. Unknown vocabulary
+is indeterminate. Repeated query keys are treated as conflicts for this Tasks
+interface; no array query serialization is defined. Media type is assessed
+against recorded request headers, not inferred wire headers. This is not a
+general JSON Schema validator. Candidate details omit supplied values.
+
+Run `node --test test/evidence-analysis.test.js` (15 tests). To preserve the
+previous output, use a new output directory, e.g. `--out analysis/output/increment-02`.
+Validation on the 96 existing traces reproduced the increment 01 summary
+exactly. The 450 requests include 81 compatible, 11 partial/unspecified,
+14 conflict and 344 no-advertised-candidate classifications. These counts are
+provisional until hand-audited. Full opaque mapping audits, cache aggregation,
+matched comparisons and Markdown reports remain pending.
+
+## Increment 02.1: recorded body decoding
+
+Serialized JSON request bodies are decoded for interface assessment without
+modifying source evidence. Candidate details distinguish absent, malformed,
+non-object and valid object bodies. Malformed or non-object bodies conflict
+with explicit Tasks input definitions; unspecified inputs remain unspecified.
+The 18 tests include regression cases for serialized bodies. Reprocessing the
+96 corner traces yields 87 compatible, 19 partial/unspecified, zero conflict,
+and 344 no-advertised-candidate requests. All aggregate totals are unchanged.
+These classifications remain subject to independent audit.
+
+Generated output belongs under `analysis/output/` (ignored by Git). Create
+that parent directory first; each analysis requires a new child directory.
