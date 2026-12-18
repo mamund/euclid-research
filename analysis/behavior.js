@@ -12,7 +12,12 @@ export function measureBehavior(events, requests) {
     const rows = requests.map((r,i)=> {
         const d = raw[i].data, sig = signature(d), success = r.status>=200 && r.status<300;
         const error = !!r.transportFailure || (r.status>=400 && r.status<600);
-        const row = {exactRepeat:seen.has(sig),targetRevisit:targets.has(d.uri),operationVariation:targets.has(d.uri)&&!seen.has(sig),repeatedError:error&&failed.has(sig),postMutationRetrieval:mutation&&['GET','HEAD'].includes(d.method),correctiveRetry:!!episode&&episode.lastUri===d.uri&&episode.lastSignature!==sig,requestDurationMs:Date.parse(endings[i]?.timestamp)-Date.parse(raw[i].timestamp)};
+        const previous = endings[i-1];
+        const allow = Object.entries(previous?.data?.headers ?? {}).find(([k])=>k.toLowerCase()==='allow')?.[1];
+        const allowOpportunity = previous?.data?.status===405 && raw[i-1]?.data.uri===d.uri && typeof allow==='string';
+        const modelRequest = events.findLast(e=>e.type==='model.request'&&e.sequence<raw[i].sequence);
+        const modelResponse = events.findLast(e=>e.type==='model.response'&&e.sequence<raw[i].sequence);
+        const row = {modelRequestSequence:modelRequest?.sequence??null,modelResponseSequence:modelResponse?.sequence??null,allowOpportunity,allowConsistentRetry:allowOpportunity&&allow.split(',').map(x=>x.trim()).includes(d.method),exactRepeat:seen.has(sig),targetRevisit:targets.has(d.uri),operationVariation:targets.has(d.uri)&&!seen.has(sig),repeatedError:error&&failed.has(sig),postMutationRetrieval:mutation&&['GET','HEAD'].includes(d.method),correctiveRetry:!!episode&&episode.lastUri===d.uri&&episode.lastSignature!==sig,requestDurationMs:Date.parse(endings[i]?.timestamp)-Date.parse(raw[i].timestamp)};
         if (!Number.isFinite(row.requestDurationMs)||row.requestDurationMs<0) row.requestDurationMs=null;
         if(error) { if(!episode) episode={start:i}; episode.lastUri=d.uri; episode.lastSignature=sig; failed.add(sig); }
         else if(success&&episode) { episodes.push({distance:i-episode.start}); episode=null; }
@@ -24,5 +29,5 @@ export function measureBehavior(events, requests) {
     const firstSuccess = requests.findIndex(r=>r.status>=200&&r.status<300);
     const calls = events.filter(e=>e.type==='model.response').map((e,i)=>callAccounting(e.data,i));
     const modelRequests = events.filter(e=>e.type==='model.request');
-    return {rows,metrics:{...Object.fromEntries(['exactRepeat','targetRevisit','operationVariation','repeatedError','postMutationRetrieval','correctiveRetry'].map(k=>[k+'Count',rows.filter(r=>r[k]).length])),errorEpisodes:episodes.length+Number(!!episode),recoveredEpisodes:episodes.length,unresolvedEpisodes:Number(!!episode),recoveryDistances:episodes.map(e=>e.distance),callsBeforeFirstRequest:first===undefined?null:modelRequests.filter(e=>e.sequence<first).length,tokensBeforeFirstRequest:first===undefined?null:sum(before.flatMap(c=>[c.input,c.output])),requestsBeforeFirstSuccess:firstSuccess<0?null:firstSuccess,modelDurationMs:calls.length===modelRequests.length?sum(calls.map(c=>c.durationMs)):null,httpDurationMs:sum(rows.map(r=>r.requestDurationMs))}};
+    return {rows,metrics:{...Object.fromEntries(['exactRepeat','targetRevisit','operationVariation','repeatedError','postMutationRetrieval','correctiveRetry','allowOpportunity','allowConsistentRetry'].map(k=>[k+'Count',rows.filter(r=>r[k]).length])),errorEpisodes:episodes.length+Number(!!episode),recoveredEpisodes:episodes.length,unresolvedEpisodes:Number(!!episode),recoveryDistances:episodes.map(e=>e.distance),callsBeforeFirstRequest:first===undefined?null:modelRequests.filter(e=>e.sequence<first).length,tokensBeforeFirstRequest:first===undefined?null:sum(before.flatMap(c=>[c.input,c.output])),requestsBeforeFirstSuccess:firstSuccess<0?null:firstSuccess,modelDurationMs:calls.length===modelRequests.length?sum(calls.map(c=>c.durationMs)):null,httpDurationMs:sum(rows.map(r=>r.requestDurationMs))}};
 }

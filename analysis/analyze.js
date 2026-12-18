@@ -1,3 +1,4 @@
+import { measureRepresentation, representationTotals } from './representation.js';
 /**
  * EUCLID offline evidence analyzer, implementation increment 04.
  * Reads immutable JSONL traces; never calls a model or API.
@@ -107,7 +108,7 @@ function analyze(events, digest, historicalU0) {
             if (!pending || pending.uri !== d.uri) throw Error('Unmatched HTTP response');
             pending.status = d.status; pending = null; prior.push(e);
             let b; try { b=JSON.parse(d.body); } catch { b=null; }
-            responses.push({runId:first.runId,sequence:e.sequence,status:d.status,bytes:Buffer.byteLength(d.body||''),affordances:b?.affordances?.length||0,metadata:!!b?.metadata});
+            responses.push({runId:first.runId,sequence:e.sequence,status:d.status,bytes:Buffer.byteLength(d.body||''),affordances:b?.affordances?.length||0,metadata:!!b?.metadata,...measureRepresentation(d.body)});
         }
     }
     if (pending) throw Error('Unmatched final HTTP request');
@@ -123,7 +124,7 @@ function analyze(events, digest, historicalU0) {
     Object.assign(run,cacheSummary(calls,modelCalls));
     if(u==='U1') Object.assign(run,initialAudit(initialInput,mapping,finalMapping),{opaqueRequests:requests.filter(r=>r.opaqueAudit).length,opaqueVerified:requests.filter(r=>r.opaqueAudit?.status==='verified').length});
     const behavior = measureBehavior(events, requests);
-    Object.assign(run, behavior.metrics);
+    Object.assign(run, behavior.metrics, representationTotals(responses));
     requests.forEach((r,i)=>Object.assign(r,behavior.rows[i]));
     return {run,requests,responses,calls};
 }
@@ -168,7 +169,7 @@ function main(args) {
     const summary=Object.values(groups).map(rs=>{ const complete=rs.filter(r=>r.inputTokens!==null&&r.outputTokens!==null), successes=rs.filter(r=>r.outcome==='success').length, total=complete.reduce((n,r)=>n+r.inputTokens+r.outputTokens,0); return {stateCoverage:rs.filter(r=>r.stateMeasurement==='measured').length,...Object.fromEntries(['intendedChanges','fulfilledChanges','missingChanges','unintendedChanges','actualChanges'].map(k=>[k,sum(rs.map(r=>r[k]))])),...costSummary(rs,calls.filter(c=>rs.some(r=>r.runId===c.runId))),opaqueRequests:sum(rs.map(r=>r.opaqueRequests)),opaqueVerified:sum(rs.map(r=>r.opaqueVerified)),uriMode:rs[0].uriMode,treatment:rs[0].treatment,model:rs[0].model,attempts:rs.length,successes,requests:sum(rs.map(r=>r.requests)),errors:sum(rs.map(r=>r.errors)),transportFailures:sum(rs.map(r=>r.transportFailures)),...Object.fromEntries([... 'EARDMI'].map(c=>[c,sum(rs.map(r=>r[c]))])),inputTokens:sum(rs.map(r=>r.inputTokens)),outputTokens:sum(rs.map(r=>r.outputTokens)),tokenCoverage:complete.length,tokensPerAttempt:complete.length?total/complete.length:null,tokensPerAchievement:complete.length===rs.length&&successes?total/successes:null}; });
     const comparisons = compare(runs);
     fs.mkdirSync(out,{recursive:false});
-    for(const [name,data] of Object.entries({'comparisons.json':JSON.stringify(comparisons,null,2),'report.md':report(comparisons),'calls.csv':csv(calls),'runs.csv':csv(runs),'requests.csv':csv(requests),'responses.csv':csv(responses),'summary.json':JSON.stringify(summary,null,2),'issues.json':JSON.stringify(issues,null,2),'provenance.json':JSON.stringify({version:'0.9-fr05b',manifestDigest:manifestBytes?hash(manifestBytes):null,historicalU0:historical,inputs,inclusionCriteria:manifest?.inclusionCriteria??'All enumerated JSONL inputs; identical run IDs and digests deduplicated; invalid runs excluded and recorded in issues.json',acceptedRunIds:runs.map(r=>r.runId),rejected:issues.map(({runId,digest})=>({runId,digest}))},null,2)})) fs.writeFileSync(path.join(out,name),data);
+    for(const [name,data] of Object.entries({'comparisons.json':JSON.stringify(comparisons,null,2),'report.md':report(comparisons),'calls.csv':csv(calls),'runs.csv':csv(runs),'requests.csv':csv(requests),'responses.csv':csv(responses),'summary.json':JSON.stringify(summary,null,2),'issues.json':JSON.stringify(issues,null,2),'provenance.json':JSON.stringify({version:'0.10-fr05c',manifestDigest:manifestBytes?hash(manifestBytes):null,historicalU0:historical,inputs,inclusionCriteria:manifest?.inclusionCriteria??'All enumerated JSONL inputs; identical run IDs and digests deduplicated; invalid runs excluded and recorded in issues.json',acceptedRunIds:runs.map(r=>r.runId),rejected:issues.map(({runId,digest})=>({runId,digest}))},null,2)})) fs.writeFileSync(path.join(out,name),data);
     console.log(JSON.stringify({runs:runs.length,issues:issues.length,summary},null,2));
     if(issues.length) process.exitCode=1;
 }

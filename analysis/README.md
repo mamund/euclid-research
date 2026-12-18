@@ -125,3 +125,7 @@ open episode; it does not establish causality or intent. Post-mutation retrieval
 uses successful unsafe HTTP methods as a proxy, not observed state changes.
 HTTP durations derive from paired event timestamps; model durations use recorded
 provider metrics. Missing first-request/success or incomplete timing is null.
+
+### FR-05c representation accounting
+
+`responses.csv` records exact UTF-8 body bytes and derived compact JSON sizes for data and affordances. Semantic bytes sum compact annotation objects at resource, property, affordance and input locations; these overlap affordance bytes and are not additive wire partitions. Constraint counts are top-level constraint keywords, not recursive values. Run totals cover recognized envelopes only, with explicit coverage; empty and other JSON bodies retain byte counts. Request rows identify preceding model request/response sequences and immediate same-target 405 Allow-consistent retries (consistency is not proof of use).

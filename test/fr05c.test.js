@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { measureRepresentation, representationTotals } from '../analysis/representation.js';
+test('domain names do not count as annotations',()=>{const r=measureRepresentation(JSON.stringify({type:'application/json',data:{title:'é',description:'x'}}));assert.equal(r.titles,0);assert.equal(r.semanticBytes,0);assert.equal(r.domainBytes,Buffer.byteLength('{"title":"é","description":"x"}'));});
+test('documented annotation locations and constraints',()=>{const r=measureRepresentation(JSON.stringify({type:'application/json',data:{},metadata:{title:'root',properties:{title:{description:'name',constraints:{type:'string'}}}},affordances:[{method:'POST',title:'create',inputs:[{name:'title',constraints:{required:true}}],bodyConstraints:{type:'object'}}]}));assert.equal(r.titles,2);assert.equal(r.descriptions,1);assert.equal(r.constraints,3);assert.equal(r.methods,1);assert.equal(r.inputDefinitions,1);});
+test('unsupported and empty bodies retain byte accounting',()=>{const rows=['oops','', '{"error":"bad"}'].map(measureRepresentation);const r=representationTotals(rows);assert.equal(r.representationCovered,0);assert.equal(r.semanticBytes,null);assert.equal(r.responseBodyBytes,19);});
