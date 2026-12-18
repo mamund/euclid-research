@@ -97,3 +97,17 @@ Manifest preparation and approval must precede publication analysis.
 Transport failures are counted separately in runs and summaries; HTTP status
 errors retain their existing definition. Structural event validation covers the
 reference trace event types, with optional measurement fields kept nullable.
+
+### Net business state effects (FR-05a)
+
+For reference Tasks evidence, the analyzer verifies the goal-suite SHA-256 against
+ the recorded specification, checks the two recorded initial snapshots agree,
+ and reconstructs expected state using the existing evaluator's snapshot helper.
+ Creation and deletion count once per identity; changes to existing records count
+ once per top-level property. Incorrect values count as missing and unintended.
+ Created records must match the expected record including its deterministic ID.
+ `nextId` is a system allocator, reported separately as `allocatorMatches`;
+ `exactStateMatch` retains full snapshot equality. Unknown or inconsistent evidence
+ yields null counts and a `stateMeasurement` reason. Summary totals require full
+ coverage. Pareto comparisons use `unintendedChanges` in place of `stateMismatch`.
+ These measurements cannot detect reversed or transient effects.

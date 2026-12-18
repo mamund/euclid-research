@@ -2,10 +2,10 @@
 const axes = ['S','A','U'];
 const condition = r => `${r.treatment}/${r.uriMode}`;
 const values = r => ({success:r.outcome==='success'?1:r.outcome==='failure'?0:null,
-    stateMismatch:typeof r.stateMatches==='boolean'?Number(!r.stateMatches):null,
+    unintendedChanges:r.unintendedChanges??null,
     tokens:Number.isFinite(r.inputTokens)&&Number.isFinite(r.outputTokens)?r.inputTokens+r.outputTokens:null,
     requests:r.requests,errors:r.errors});
-const objectives = ['success','stateMismatch','tokens','requests','errors'];
+const objectives = ['success','unintendedChanges','tokens','requests','errors'];
 const complexity = g => ({G01:'C1',G02:'C1',G03:'C2',G04:'C2',G05:'C3',G06:'C3',G07:'C3',G08:'C4',G09:'C4',G10:'C4',G11:'C5',G12:'C6'})[g]??null;
 function stats(xs) {
     const a=xs.filter(Number.isFinite).sort((a,b)=>a-b), n=a.length;
@@ -59,7 +59,7 @@ export function compare(runs) {
         }
         cohorts.push({identity:JSON.parse(key),strata,contrasts,frontier});
     }
-    return {limitations:['Descriptive single-trial comparisons; repeated or missing goal cells excluded from pairing.','State mismatch is evaluator-reported net mismatch, not a count of unintended mutations.','Apparatus revision is not recorded; historical U0 and routed U1 comparisons are descriptive only.','Complexity mapping applies to reference goal suite v0.4 only.'],cohorts};
+    return {limitations:['Descriptive single-trial comparisons; repeated or missing goal cells excluded from pairing.','State objective counts unintended net business changes; unknown measurements exclude conditions from Pareto comparison.','Apparatus revision is not recorded; historical U0 and routed U1 comparisons are descriptive only.','Complexity mapping applies to reference goal suite v0.4 only.'],cohorts};
 }
 export function report(result) {
     const lines=['# EUCLID descriptive comparison report','','Development evidence; no causal or inferential claims.','',...result.limitations.map(x=>`- ${x}`)];
