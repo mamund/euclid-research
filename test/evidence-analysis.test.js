@@ -73,3 +73,25 @@ test('serialized bodies retain field and constraint checks', () => {
     for (const body of ['{}','{"title":7}','{"title":"milk","extra":1}']) assert.equal(assess(a,{body}).operation,'conflict');
     assert.equal(assess({method:'POST',inputs:[]},{body:'{}'}).operation,'conflict');
 });
+
+import { callAccounting, cacheSummary, costSummary } from '../analysis/accounting.js';
+import { initialAudit, auditTarget } from '../analysis/disclosure.js';
+test('cache missing, zero and invalid remain distinct',()=>{
+    const c=(v,i)=>callAccounting({metrics:{inputTokens:10,outputTokens:2},providerMetrics:{prompt_eval_cached_count:v}},i);
+    const calls=[c(0,0),c(undefined,1),c(11,2),c(5,3)];
+    assert.deepEqual(calls.map(x=>x.cacheStatus),['valid','missing','invalid','valid']);
+    const s=cacheSummary(calls); assert.equal(s.cacheFraction,.25); assert.equal(s.initialCache.cached,0); assert.equal(s.subsequentCache.cached,5); assert.equal(s.uncachedTokens,null);
+    assert.equal(cacheSummary([calls[1]]).cachedTokens,null);
+});
+test('successful run cost excludes failed runs',()=>{
+    assert.equal(costSummary([{inputTokens:10,outputTokens:2,outcome:'success',modelCalls:1},{inputTokens:100,outputTokens:20,outcome:'failure',modelCalls:1}],[]).tokensPerSuccessfulRun,12);
+});
+test('opaque map is not disclosure evidence',()=>{
+    const href='/r/'+'a'.repeat(32), map={mode:'U1',seed:'secret',addresses:{'/tasks':href}};
+    const a=response(1,[{href}]);
+    assert.equal(auditTarget(req(href),entry,[],[],map,map,matches).status,'undisclosed');
+    assert.equal(auditTarget(req(href),entry,[a],[],map,map,matches).status,'exposure-unverified');
+    assert.equal(auditTarget(req(href),entry,[a],[a.data],map,map,matches).firstDisclosureSequence,1);
+    assert.equal(initialAudit('secret '+href,map,map).initialSeedDisclosure,true);
+    assert.equal(initialAudit('',map,{...map,seed:'different'}).mappingConsistent,false);
+});

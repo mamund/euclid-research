@@ -53,3 +53,18 @@ These classifications remain subject to independent audit.
 
 Generated output belongs under `analysis/output/` (ignored by Git). Create
 that parent directory first; each analysis requires a new child directory.
+
+## Increment 03
+
+Use `--out analysis/output/increment-03` (create the parent directory first).
+Generated output belongs under the ignored `analysis/output/` directory.
+`calls.csv` adds provider-reported per-call token counts, cache status and durations.
+Run and cohort summaries distinguish initial and subsequent cache coverage and
+report the mean logical tokens of successful runs. Uncached tokens remain null
+pending verification of provider accounting semantics; no billing is inferred.
+U1 request rows include an opaque-address audit with the first verified prior
+response sequence and disclosure channel. Run rows record initial prompt checks
+and initial/final mapping consistency. Private mappings are used only for
+verification, not disclosure. This audit covers the Tasks URI pattern and
+advertised href/Location channels, not arbitrary text disclosure or cryptographic
+rederivation of mappings. Full hand-labelled audit and Pareto analysis remain pending.

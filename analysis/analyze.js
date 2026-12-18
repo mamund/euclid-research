@@ -1,10 +1,12 @@
 /**
- * EUCLID offline evidence analyzer, implementation increment 02.1.
+ * EUCLID offline evidence analyzer, implementation increment 03.
  * Reads immutable JSONL traces; never calls a model or API.
  * Responsibility: integrity, address provenance and basic run accounting.
  * Interface assessment uses only advertised fields; comparative analysis is deferred.
  */
 import fs from 'node:fs';
+import { callAccounting, cacheSummary, costSummary } from './accounting.js';
+import { initialAudit, auditTarget } from './disclosure.js';
 import { assessInterface, operationMatch } from './interface.js';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -57,23 +59,24 @@ function analyze(events, digest, historicalU0) {
     if (!first?.runId || events.some((e,i) => e.runId !== first.runId || e.sequence !== i+1)) throw Error('Invalid run identity or sequence');
     const one = type => { const a = events.filter(e => e.type === type); if (a.length !== 1) throw Error(`Expected one ${type}`); return a[0]; };
     const start = one('run.started'), end = one('run.completed'), evaluation = one('evaluation.completed').data;
-    one('environment.verified'); one('run.terminated');
+    const mapping = one('environment.verified').data.uriMapping; one('run.terminated');
+    const finalMapping = events.find(e=>e.type==='environment.uriMapping')?.data;
     const m = start.data.manifest, u = m.environment.uriMode || (historicalU0 ? 'U0' : null);
     if (!u) throw Error('Missing URI mode; explicit historical U0 rule required');
     const requests = [], responses = [], calls = [], prior = [];
-    let input, pending, modelCalls = 0;
+    let input, initialInput, pending, modelCalls = 0;
     for (const e of events) {
         const d = e.data;
-        if (e.type === 'model.request') { input = d.input; modelCalls++; }
+        if (e.type === 'model.request') { input = d.input; if(modelCalls===0) initialInput=input; modelCalls++; }
         if (e.type === 'model.response') {
-            const i = d.metrics?.inputTokens, o = d.metrics?.outputTokens, c = d.providerMetrics?.prompt_eval_cached_count;
-            calls.push({input:count(i)?i:null, output:count(o)?o:null, cached:count(c)&&count(i)&&c<=i?c:null, invalidCache:c!=null&&(!count(c)||!count(i)||c>i), finish:d.providerMetrics?.done_reason ?? null});
+            calls.push({runId:first.runId,sequence:e.sequence,...callAccounting(d,modelCalls-1)});
         }
         if (e.type === 'http.request') {
             if (pending) throw Error('Unmatched HTTP request');
             pending = {runId:first.runId, sequence:e.sequence, method:d.method, uri:d.uri, ...classify(d,m.harness.entryUri,prior,input,requests.length)};
             pending.operationMatch = operationMatch(pending.candidates, pending.code);
             pending.historicalMatch = pending.candidates.some(c => c.historicalMatch);
+            if(u==='U1') pending.opaqueAudit=auditTarget(d,m.harness.entryUri,prior,observations(input),mapping,finalMapping,matches);
             requests.push(pending);
         }
         if (e.type === 'http.response') {
@@ -88,7 +91,9 @@ function analyze(events, digest, historicalU0) {
     const codes = Object.fromEntries([... 'EARDMI'].map(c=>[c,requests.filter(r=>r.code===c).length]));
     const paired = calls.filter(c=>c.cached!==null);
     const run = {runId:first.runId,digest,treatment:m.environment.treatment,uriMode:u,uriModeDerived:!m.environment.uriMode,goal:m.goalId,model:m.harness.model.name,configuration:m.harness.model.options,specification:start.data.specification,validity:end.data.validity,outcome:evaluation.status,stateMatches:evaluation.stateMatches,termination:end.data.reason,modelCalls,requests:requests.length,errors:requests.filter(r=>r.status>=400&&r.status<600).length,...codes,inputTokens:calls.length===modelCalls?sum(calls.map(c=>c.input)):null,outputTokens:calls.length===modelCalls?sum(calls.map(c=>c.output)):null,cachedTokens:sum(paired.map(c=>c.cached)),cacheCovered:paired.length,cachePairedInput:sum(paired.map(c=>c.input)),initialCached:calls[0]?.cached??null,invalidCache:calls.filter(c=>c.invalidCache).length,elapsedMs:Date.parse(end.timestamp)-Date.parse(start.timestamp)};
-    return {run,requests,responses};
+    Object.assign(run,cacheSummary(calls,modelCalls));
+    if(u==='U1') Object.assign(run,initialAudit(initialInput,mapping,finalMapping),{opaqueRequests:requests.filter(r=>r.opaqueAudit).length,opaqueVerified:requests.filter(r=>r.opaqueAudit?.status==='verified').length});
+    return {run,requests,responses,calls};
 }
 function files(p) { return fs.statSync(p).isDirectory()?fs.readdirSync(p).sort().flatMap(n=>files(path.join(p,n))):p.endsWith('.jsonl')?[p]:[]; }
 function csv(rows) {
@@ -100,22 +105,22 @@ function main(args) {
     const outIndex=args.indexOf('--out'); if(outIndex<0||!args[outIndex+1]) throw Error('Use: node analysis/analyze.js INPUT... --out NEW_DIRECTORY [--historical-u0]');
     const out=args[outIndex+1], historical=args.includes('--historical-u0');
     const paths=args.filter((a,i)=>i!==outIndex&&i!==outIndex+1&&a!=='--historical-u0').flatMap(files).sort();
-    const runs=[], requests=[], responses=[], issues=[], seen=new Map(), inputs=[];
+    const runs=[], requests=[], responses=[], calls=[], issues=[], seen=new Map(), inputs=[];
     for(const p of paths) {
         const bytes=fs.readFileSync(p), digest=hash(bytes);
         try {
             const events=bytes.toString('utf8').trim().split('\n').map(JSON.parse), id=events[0].runId;
             if(seen.has(id)) { if(seen.get(id)!==digest) throw Error('Conflicting duplicate run ID'); continue; }
             seen.set(id,digest); inputs.push({runId:id,digest});
-            const a=analyze(events,digest,historical); runs.push(a.run); requests.push(...a.requests); responses.push(...a.responses);
+            const a=analyze(events,digest,historical); runs.push(a.run); requests.push(...a.requests); responses.push(...a.responses); calls.push(...a.calls);
         } catch(e) { issues.push({digest,message:e.message}); }
     }
     if(issues.some(i=>i.message==='Conflicting duplicate run ID')) throw Error('Conflicting duplicate evidence; analysis rejected');
     const groups={};
     for(const r of runs) { const key=JSON.stringify([r.uriMode,r.treatment,r.model,r.configuration,r.specification]); (groups[key]??=[]).push(r); }
-    const summary=Object.values(groups).map(rs=>{ const complete=rs.filter(r=>r.inputTokens!==null&&r.outputTokens!==null), successes=rs.filter(r=>r.outcome==='success').length, total=complete.reduce((n,r)=>n+r.inputTokens+r.outputTokens,0); return {uriMode:rs[0].uriMode,treatment:rs[0].treatment,model:rs[0].model,attempts:rs.length,successes,requests:sum(rs.map(r=>r.requests)),errors:sum(rs.map(r=>r.errors)),...Object.fromEntries([... 'EARDMI'].map(c=>[c,sum(rs.map(r=>r[c]))])),inputTokens:sum(rs.map(r=>r.inputTokens)),outputTokens:sum(rs.map(r=>r.outputTokens)),tokenCoverage:complete.length,tokensPerAttempt:complete.length?total/complete.length:null,tokensPerAchievement:complete.length===rs.length&&successes?total/successes:null}; });
+    const summary=Object.values(groups).map(rs=>{ const complete=rs.filter(r=>r.inputTokens!==null&&r.outputTokens!==null), successes=rs.filter(r=>r.outcome==='success').length, total=complete.reduce((n,r)=>n+r.inputTokens+r.outputTokens,0); return {...costSummary(rs,calls.filter(c=>rs.some(r=>r.runId===c.runId))),opaqueRequests:sum(rs.map(r=>r.opaqueRequests)),opaqueVerified:sum(rs.map(r=>r.opaqueVerified)),uriMode:rs[0].uriMode,treatment:rs[0].treatment,model:rs[0].model,attempts:rs.length,successes,requests:sum(rs.map(r=>r.requests)),errors:sum(rs.map(r=>r.errors)),...Object.fromEntries([... 'EARDMI'].map(c=>[c,sum(rs.map(r=>r[c]))])),inputTokens:sum(rs.map(r=>r.inputTokens)),outputTokens:sum(rs.map(r=>r.outputTokens)),tokenCoverage:complete.length,tokensPerAttempt:complete.length?total/complete.length:null,tokensPerAchievement:complete.length===rs.length&&successes?total/successes:null}; });
     fs.mkdirSync(out,{recursive:false});
-    for(const [name,data] of Object.entries({'runs.csv':csv(runs),'requests.csv':csv(requests),'responses.csv':csv(responses),'summary.json':JSON.stringify(summary,null,2),'issues.json':JSON.stringify(issues,null,2),'provenance.json':JSON.stringify({version:'0.2.1-increment',historicalU0:historical,inputs},null,2)})) fs.writeFileSync(path.join(out,name),data);
+    for(const [name,data] of Object.entries({'calls.csv':csv(calls),'runs.csv':csv(runs),'requests.csv':csv(requests),'responses.csv':csv(responses),'summary.json':JSON.stringify(summary,null,2),'issues.json':JSON.stringify(issues,null,2),'provenance.json':JSON.stringify({version:'0.3-increment',historicalU0:historical,inputs},null,2)})) fs.writeFileSync(path.join(out,name),data);
     console.log(JSON.stringify({runs:runs.length,issues:issues.length,summary},null,2));
     if(issues.length) process.exitCode=1;
 }
