@@ -34,8 +34,10 @@ const hash = value => createHash('sha256').update(value).digest('hex');
 const fixtureUrl = new URL('../apis/tasks-siren/fixtures/baseline.json', import.meta.url);
 const expectedFixture = '7501adce3505d0f4e90fc8b93b7a66027f1852c0dedc208f9ee50b3a43bbe7dd';
 
-export async function experiment(manifest, { modelFactory = createModel, evidenceDir = 'evidence/local/development', progress = false, collectDir } = {}) {
-    // Validate the pilot manifest before creating the run evidence.
+export async function experiment(manifest, { modelFactory = createModel, evidenceDir, progress = false, collectDir } = {}) {
+    // Keep preflight evidence separate from historical development evidence.
+    evidenceDir ??= `evidence/local/${manifest.classification === 'preflight' ? 'preflight' : 'development'}`;
+    // Validate the manifest before creating the run evidence.
     const config = manifest.harness;
     validateConfig(config);
     const reference = manifest.environment?.id === 'tasks';
@@ -44,7 +46,7 @@ export async function experiment(manifest, { modelFactory = createModel, evidenc
     if (!validUriMode(uriMode) || (!reference && uriMode !== 'U0')) throw Error('Unsupported URI mode');
     if (reference) {
         const env = manifest.environment;
-        if (manifest.classification !== 'development' || manifest.version !== '0.2' ||
+        if (!['development', 'preflight'].includes(manifest.classification) || manifest.version !== '0.2' ||
             env.fixture !== 'reference' || !validTreatment(env.treatment) ||
             env.goalVersion !== '0.4' || env.representationVersion !== '0.3' ||
             manifest.evaluator !== manifest.goalId) throw Error('Unsupported reference manifest');
@@ -145,7 +147,7 @@ export async function experiment(manifest, { modelFactory = createModel, evidenc
         summary = {
             ...result,
             evaluation: evaluation.status,
-            validity: 'development-only',
+            validity: manifest.classification === 'preflight' ? 'preflight-only' : 'development-only',
             path
         };
     }

@@ -10,7 +10,7 @@ Status: design agreed; preflight pending. No formal results yet.
 
 | Area | Purpose | Status |
 |---|---|---|
-| preflight/ | Qualification and rehearsal, excluded from formal estimates | Pending |
+| [preflight/](preflight/README.md) | Qualification and rehearsal, excluded from formal estimates | Prepared; execution pending |
 | plans/ | Prospective run slots and execution approvals | Pending |
 | results/ | Sanitized formal evidence and derived outputs | Pending |
 | reports/ | Formal analysis and findings | Pending |

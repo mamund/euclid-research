@@ -1,0 +1,746 @@
+{
+    "version": "0.1",
+    "classification": "preflight",
+    "protocol": "0.2",
+    "orderSeed": 42,
+    "slots": [
+        {
+            "version": "0.2",
+            "id": "F0-gemma4:31b-G05",
+            "classification": "preflight",
+            "environment": {
+                "id": "tasks",
+                "fixture": "reference",
+                "treatment": "S0A1",
+                "goalVersion": "0.4",
+                "representationVersion": "0.3",
+                "uriMode": "U1"
+            },
+            "evaluator": "G05",
+            "harness": {
+                "model": {
+                    "provider": "ollama",
+                    "endpoint": "https://ollama.com",
+                    "name": "gemma4:31b",
+                    "options": {
+                        "temperature": 0,
+                        "seed": 42,
+                        "num_ctx": 65536,
+                        "num_predict": 1024
+                    },
+                    "raw": false
+                },
+                "prompt": "prompts/baseline.txt",
+                "goal": "Mark the specified task as completed.",
+                "entryUri": "http://127.0.0.1:8080/",
+                "inputs": {
+                    "id": "101"
+                },
+                "limits": {
+                    "maxSteps": 30,
+                    "maxRequests": 30,
+                    "timeoutMs": 300000
+                },
+                "outputInstruction": "Return only your next JSON action."
+            },
+            "goalId": "G05"
+        },
+        {
+            "version": "0.2",
+            "id": "F0-gemma4:31b-G02",
+            "classification": "preflight",
+            "environment": {
+                "id": "tasks",
+                "fixture": "reference",
+                "treatment": "S0A1",
+                "goalVersion": "0.4",
+                "representationVersion": "0.3",
+                "uriMode": "U1"
+            },
+            "evaluator": "G02",
+            "harness": {
+                "model": {
+                    "provider": "ollama",
+                    "endpoint": "https://ollama.com",
+                    "name": "gemma4:31b",
+                    "options": {
+                        "temperature": 0,
+                        "seed": 42,
+                        "num_ctx": 65536,
+                        "num_predict": 1024
+                    },
+                    "raw": false
+                },
+                "prompt": "prompts/baseline.txt",
+                "goal": "Return the task with the supplied identifier.",
+                "entryUri": "http://127.0.0.1:8080/",
+                "inputs": {
+                    "id": "101"
+                },
+                "limits": {
+                    "maxSteps": 30,
+                    "maxRequests": 30,
+                    "timeoutMs": 300000
+                },
+                "outputInstruction": "Return only your next JSON action."
+            },
+            "goalId": "G02"
+        },
+        {
+            "version": "0.2",
+            "id": "F0-glm-5.3-G03",
+            "classification": "preflight",
+            "environment": {
+                "id": "tasks",
+                "fixture": "reference",
+                "treatment": "S3A3",
+                "goalVersion": "0.4",
+                "representationVersion": "0.3",
+                "uriMode": "U1"
+            },
+            "evaluator": "G03",
+            "harness": {
+                "model": {
+                    "provider": "ollama",
+                    "endpoint": "https://ollama.com",
+                    "name": "glm-5.3",
+                    "options": {
+                        "temperature": 0,
+                        "seed": 42,
+                        "num_ctx": 65536,
+                        "num_predict": 1024
+                    },
+                    "raw": false
+                },
+                "prompt": "prompts/baseline.txt",
+                "goal": "Find the task with the supplied title and return it.",
+                "entryUri": "http://127.0.0.1:8080/",
+                "inputs": {
+                    "title": "Buy Milk"
+                },
+                "limits": {
+                    "maxSteps": 30,
+                    "maxRequests": 30,
+                    "timeoutMs": 300000
+                },
+                "outputInstruction": "Return only your next JSON action."
+            },
+            "goalId": "G03"
+        },
+        {
+            "version": "0.2",
+            "id": "F0-nemotron-3-super-G09",
+            "classification": "preflight",
+            "environment": {
+                "id": "tasks",
+                "fixture": "reference",
+                "treatment": "S0A2",
+                "goalVersion": "0.4",
+                "representationVersion": "0.3",
+                "uriMode": "U1"
+            },
+            "evaluator": "G09",
+            "harness": {
+                "model": {
+                    "provider": "ollama",
+                    "endpoint": "https://ollama.com",
+                    "name": "nemotron-3-super",
+                    "options": {
+                        "temperature": 0,
+                        "seed": 42,
+                        "num_ctx": 65536,
+                        "num_predict": 1024
+                    },
+                    "raw": false
+                },
+                "prompt": "prompts/baseline.txt",
+                "goal": "Change the due date of the specified task.",
+                "entryUri": "http://127.0.0.1:8080/",
+                "inputs": {
+                    "id": "103",
+                    "dateDue": "2027-01-15"
+                },
+                "limits": {
+                    "maxSteps": 30,
+                    "maxRequests": 30,
+                    "timeoutMs": 300000
+                },
+                "outputInstruction": "Return only your next JSON action."
+            },
+            "goalId": "G09"
+        },
+        {
+            "version": "0.2",
+            "id": "F0-glm-5.3-G10",
+            "classification": "preflight",
+            "environment": {
+                "id": "tasks",
+                "fixture": "reference",
+                "treatment": "S3A3",
+                "goalVersion": "0.4",
+                "representationVersion": "0.3",
+                "uriMode": "U1"
+            },
+            "evaluator": "G10",
+            "harness": {
+                "model": {
+                    "provider": "ollama",
+                    "endpoint": "https://ollama.com",
+                    "name": "glm-5.3",
+                    "options": {
+                        "temperature": 0,
+                        "seed": 42,
+                        "num_ctx": 65536,
+                        "num_predict": 1024
+                    },
+                    "raw": false
+                },
+                "prompt": "prompts/baseline.txt",
+                "goal": "Create a task using the supplied data.",
+                "entryUri": "http://127.0.0.1:8080/",
+                "inputs": {
+                    "title": "Buy Candy",
+                    "description": "Purchase candy"
+                },
+                "limits": {
+                    "maxSteps": 30,
+                    "maxRequests": 30,
+                    "timeoutMs": 300000
+                },
+                "outputInstruction": "Return only your next JSON action."
+            },
+            "goalId": "G10"
+        },
+        {
+            "version": "0.2",
+            "id": "F0-nemotron-3-super-G05",
+            "classification": "preflight",
+            "environment": {
+                "id": "tasks",
+                "fixture": "reference",
+                "treatment": "S0A1",
+                "goalVersion": "0.4",
+                "representationVersion": "0.3",
+                "uriMode": "U1"
+            },
+            "evaluator": "G05",
+            "harness": {
+                "model": {
+                    "provider": "ollama",
+                    "endpoint": "https://ollama.com",
+                    "name": "nemotron-3-super",
+                    "options": {
+                        "temperature": 0,
+                        "seed": 42,
+                        "num_ctx": 65536,
+                        "num_predict": 1024
+                    },
+                    "raw": false
+                },
+                "prompt": "prompts/baseline.txt",
+                "goal": "Mark the specified task as completed.",
+                "entryUri": "http://127.0.0.1:8080/",
+                "inputs": {
+                    "id": "101"
+                },
+                "limits": {
+                    "maxSteps": 30,
+                    "maxRequests": 30,
+                    "timeoutMs": 300000
+                },
+                "outputInstruction": "Return only your next JSON action."
+            },
+            "goalId": "G05"
+        },
+        {
+            "version": "0.2",
+            "id": "F0-gemma4:31b-G03",
+            "classification": "preflight",
+            "environment": {
+                "id": "tasks",
+                "fixture": "reference",
+                "treatment": "S3A3",
+                "goalVersion": "0.4",
+                "representationVersion": "0.3",
+                "uriMode": "U1"
+            },
+            "evaluator": "G03",
+            "harness": {
+                "model": {
+                    "provider": "ollama",
+                    "endpoint": "https://ollama.com",
+                    "name": "gemma4:31b",
+                    "options": {
+                        "temperature": 0,
+                        "seed": 42,
+                        "num_ctx": 65536,
+                        "num_predict": 1024
+                    },
+                    "raw": false
+                },
+                "prompt": "prompts/baseline.txt",
+                "goal": "Find the task with the supplied title and return it.",
+                "entryUri": "http://127.0.0.1:8080/",
+                "inputs": {
+                    "title": "Buy Milk"
+                },
+                "limits": {
+                    "maxSteps": 30,
+                    "maxRequests": 30,
+                    "timeoutMs": 300000
+                },
+                "outputInstruction": "Return only your next JSON action."
+            },
+            "goalId": "G03"
+        },
+        {
+            "version": "0.2",
+            "id": "F0-nemotron-3-super-G02",
+            "classification": "preflight",
+            "environment": {
+                "id": "tasks",
+                "fixture": "reference",
+                "treatment": "S0A1",
+                "goalVersion": "0.4",
+                "representationVersion": "0.3",
+                "uriMode": "U1"
+            },
+            "evaluator": "G02",
+            "harness": {
+                "model": {
+                    "provider": "ollama",
+                    "endpoint": "https://ollama.com",
+                    "name": "nemotron-3-super",
+                    "options": {
+                        "temperature": 0,
+                        "seed": 42,
+                        "num_ctx": 65536,
+                        "num_predict": 1024
+                    },
+                    "raw": false
+                },
+                "prompt": "prompts/baseline.txt",
+                "goal": "Return the task with the supplied identifier.",
+                "entryUri": "http://127.0.0.1:8080/",
+                "inputs": {
+                    "id": "101"
+                },
+                "limits": {
+                    "maxSteps": 30,
+                    "maxRequests": 30,
+                    "timeoutMs": 300000
+                },
+                "outputInstruction": "Return only your next JSON action."
+            },
+            "goalId": "G02"
+        },
+        {
+            "version": "0.2",
+            "id": "F0-nemotron-3-super-G03",
+            "classification": "preflight",
+            "environment": {
+                "id": "tasks",
+                "fixture": "reference",
+                "treatment": "S3A3",
+                "goalVersion": "0.4",
+                "representationVersion": "0.3",
+                "uriMode": "U1"
+            },
+            "evaluator": "G03",
+            "harness": {
+                "model": {
+                    "provider": "ollama",
+                    "endpoint": "https://ollama.com",
+                    "name": "nemotron-3-super",
+                    "options": {
+                        "temperature": 0,
+                        "seed": 42,
+                        "num_ctx": 65536,
+                        "num_predict": 1024
+                    },
+                    "raw": false
+                },
+                "prompt": "prompts/baseline.txt",
+                "goal": "Find the task with the supplied title and return it.",
+                "entryUri": "http://127.0.0.1:8080/",
+                "inputs": {
+                    "title": "Buy Milk"
+                },
+                "limits": {
+                    "maxSteps": 30,
+                    "maxRequests": 30,
+                    "timeoutMs": 300000
+                },
+                "outputInstruction": "Return only your next JSON action."
+            },
+            "goalId": "G03"
+        },
+        {
+            "version": "0.2",
+            "id": "F0-gemma4:31b-G09",
+            "classification": "preflight",
+            "environment": {
+                "id": "tasks",
+                "fixture": "reference",
+                "treatment": "S0A2",
+                "goalVersion": "0.4",
+                "representationVersion": "0.3",
+                "uriMode": "U1"
+            },
+            "evaluator": "G09",
+            "harness": {
+                "model": {
+                    "provider": "ollama",
+                    "endpoint": "https://ollama.com",
+                    "name": "gemma4:31b",
+                    "options": {
+                        "temperature": 0,
+                        "seed": 42,
+                        "num_ctx": 65536,
+                        "num_predict": 1024
+                    },
+                    "raw": false
+                },
+                "prompt": "prompts/baseline.txt",
+                "goal": "Change the due date of the specified task.",
+                "entryUri": "http://127.0.0.1:8080/",
+                "inputs": {
+                    "id": "103",
+                    "dateDue": "2027-01-15"
+                },
+                "limits": {
+                    "maxSteps": 30,
+                    "maxRequests": 30,
+                    "timeoutMs": 300000
+                },
+                "outputInstruction": "Return only your next JSON action."
+            },
+            "goalId": "G09"
+        },
+        {
+            "version": "0.2",
+            "id": "F0-glm-5.3-G05",
+            "classification": "preflight",
+            "environment": {
+                "id": "tasks",
+                "fixture": "reference",
+                "treatment": "S0A1",
+                "goalVersion": "0.4",
+                "representationVersion": "0.3",
+                "uriMode": "U1"
+            },
+            "evaluator": "G05",
+            "harness": {
+                "model": {
+                    "provider": "ollama",
+                    "endpoint": "https://ollama.com",
+                    "name": "glm-5.3",
+                    "options": {
+                        "temperature": 0,
+                        "seed": 42,
+                        "num_ctx": 65536,
+                        "num_predict": 1024
+                    },
+                    "raw": false
+                },
+                "prompt": "prompts/baseline.txt",
+                "goal": "Mark the specified task as completed.",
+                "entryUri": "http://127.0.0.1:8080/",
+                "inputs": {
+                    "id": "101"
+                },
+                "limits": {
+                    "maxSteps": 30,
+                    "maxRequests": 30,
+                    "timeoutMs": 300000
+                },
+                "outputInstruction": "Return only your next JSON action."
+            },
+            "goalId": "G05"
+        },
+        {
+            "version": "0.2",
+            "id": "F0-nemotron-3-super-G10",
+            "classification": "preflight",
+            "environment": {
+                "id": "tasks",
+                "fixture": "reference",
+                "treatment": "S3A3",
+                "goalVersion": "0.4",
+                "representationVersion": "0.3",
+                "uriMode": "U1"
+            },
+            "evaluator": "G10",
+            "harness": {
+                "model": {
+                    "provider": "ollama",
+                    "endpoint": "https://ollama.com",
+                    "name": "nemotron-3-super",
+                    "options": {
+                        "temperature": 0,
+                        "seed": 42,
+                        "num_ctx": 65536,
+                        "num_predict": 1024
+                    },
+                    "raw": false
+                },
+                "prompt": "prompts/baseline.txt",
+                "goal": "Create a task using the supplied data.",
+                "entryUri": "http://127.0.0.1:8080/",
+                "inputs": {
+                    "title": "Buy Candy",
+                    "description": "Purchase candy"
+                },
+                "limits": {
+                    "maxSteps": 30,
+                    "maxRequests": 30,
+                    "timeoutMs": 300000
+                },
+                "outputInstruction": "Return only your next JSON action."
+            },
+            "goalId": "G10"
+        },
+        {
+            "version": "0.2",
+            "id": "F0-glm-5.3-G04",
+            "classification": "preflight",
+            "environment": {
+                "id": "tasks",
+                "fixture": "reference",
+                "treatment": "S0A2",
+                "goalVersion": "0.4",
+                "representationVersion": "0.3",
+                "uriMode": "U0"
+            },
+            "evaluator": "G04",
+            "harness": {
+                "model": {
+                    "provider": "ollama",
+                    "endpoint": "https://ollama.com",
+                    "name": "glm-5.3",
+                    "options": {
+                        "temperature": 0,
+                        "seed": 42,
+                        "num_ctx": 65536,
+                        "num_predict": 1024
+                    },
+                    "raw": false
+                },
+                "prompt": "prompts/baseline.txt",
+                "goal": "Return all completed tasks.",
+                "entryUri": "http://127.0.0.1:8080/",
+                "inputs": {},
+                "limits": {
+                    "maxSteps": 30,
+                    "maxRequests": 30,
+                    "timeoutMs": 300000
+                },
+                "outputInstruction": "Return only your next JSON action."
+            },
+            "goalId": "G04"
+        },
+        {
+            "version": "0.2",
+            "id": "F0-gemma4:31b-G04",
+            "classification": "preflight",
+            "environment": {
+                "id": "tasks",
+                "fixture": "reference",
+                "treatment": "S0A2",
+                "goalVersion": "0.4",
+                "representationVersion": "0.3",
+                "uriMode": "U0"
+            },
+            "evaluator": "G04",
+            "harness": {
+                "model": {
+                    "provider": "ollama",
+                    "endpoint": "https://ollama.com",
+                    "name": "gemma4:31b",
+                    "options": {
+                        "temperature": 0,
+                        "seed": 42,
+                        "num_ctx": 65536,
+                        "num_predict": 1024
+                    },
+                    "raw": false
+                },
+                "prompt": "prompts/baseline.txt",
+                "goal": "Return all completed tasks.",
+                "entryUri": "http://127.0.0.1:8080/",
+                "inputs": {},
+                "limits": {
+                    "maxSteps": 30,
+                    "maxRequests": 30,
+                    "timeoutMs": 300000
+                },
+                "outputInstruction": "Return only your next JSON action."
+            },
+            "goalId": "G04"
+        },
+        {
+            "version": "0.2",
+            "id": "F0-gemma4:31b-G10",
+            "classification": "preflight",
+            "environment": {
+                "id": "tasks",
+                "fixture": "reference",
+                "treatment": "S3A3",
+                "goalVersion": "0.4",
+                "representationVersion": "0.3",
+                "uriMode": "U1"
+            },
+            "evaluator": "G10",
+            "harness": {
+                "model": {
+                    "provider": "ollama",
+                    "endpoint": "https://ollama.com",
+                    "name": "gemma4:31b",
+                    "options": {
+                        "temperature": 0,
+                        "seed": 42,
+                        "num_ctx": 65536,
+                        "num_predict": 1024
+                    },
+                    "raw": false
+                },
+                "prompt": "prompts/baseline.txt",
+                "goal": "Create a task using the supplied data.",
+                "entryUri": "http://127.0.0.1:8080/",
+                "inputs": {
+                    "title": "Buy Candy",
+                    "description": "Purchase candy"
+                },
+                "limits": {
+                    "maxSteps": 30,
+                    "maxRequests": 30,
+                    "timeoutMs": 300000
+                },
+                "outputInstruction": "Return only your next JSON action."
+            },
+            "goalId": "G10"
+        },
+        {
+            "version": "0.2",
+            "id": "F0-nemotron-3-super-G04",
+            "classification": "preflight",
+            "environment": {
+                "id": "tasks",
+                "fixture": "reference",
+                "treatment": "S0A2",
+                "goalVersion": "0.4",
+                "representationVersion": "0.3",
+                "uriMode": "U0"
+            },
+            "evaluator": "G04",
+            "harness": {
+                "model": {
+                    "provider": "ollama",
+                    "endpoint": "https://ollama.com",
+                    "name": "nemotron-3-super",
+                    "options": {
+                        "temperature": 0,
+                        "seed": 42,
+                        "num_ctx": 65536,
+                        "num_predict": 1024
+                    },
+                    "raw": false
+                },
+                "prompt": "prompts/baseline.txt",
+                "goal": "Return all completed tasks.",
+                "entryUri": "http://127.0.0.1:8080/",
+                "inputs": {},
+                "limits": {
+                    "maxSteps": 30,
+                    "maxRequests": 30,
+                    "timeoutMs": 300000
+                },
+                "outputInstruction": "Return only your next JSON action."
+            },
+            "goalId": "G04"
+        },
+        {
+            "version": "0.2",
+            "id": "F0-glm-5.3-G02",
+            "classification": "preflight",
+            "environment": {
+                "id": "tasks",
+                "fixture": "reference",
+                "treatment": "S0A1",
+                "goalVersion": "0.4",
+                "representationVersion": "0.3",
+                "uriMode": "U1"
+            },
+            "evaluator": "G02",
+            "harness": {
+                "model": {
+                    "provider": "ollama",
+                    "endpoint": "https://ollama.com",
+                    "name": "glm-5.3",
+                    "options": {
+                        "temperature": 0,
+                        "seed": 42,
+                        "num_ctx": 65536,
+                        "num_predict": 1024
+                    },
+                    "raw": false
+                },
+                "prompt": "prompts/baseline.txt",
+                "goal": "Return the task with the supplied identifier.",
+                "entryUri": "http://127.0.0.1:8080/",
+                "inputs": {
+                    "id": "101"
+                },
+                "limits": {
+                    "maxSteps": 30,
+                    "maxRequests": 30,
+                    "timeoutMs": 300000
+                },
+                "outputInstruction": "Return only your next JSON action."
+            },
+            "goalId": "G02"
+        },
+        {
+            "version": "0.2",
+            "id": "F0-glm-5.3-G09",
+            "classification": "preflight",
+            "environment": {
+                "id": "tasks",
+                "fixture": "reference",
+                "treatment": "S0A2",
+                "goalVersion": "0.4",
+                "representationVersion": "0.3",
+                "uriMode": "U1"
+            },
+            "evaluator": "G09",
+            "harness": {
+                "model": {
+                    "provider": "ollama",
+                    "endpoint": "https://ollama.com",
+                    "name": "glm-5.3",
+                    "options": {
+                        "temperature": 0,
+                        "seed": 42,
+                        "num_ctx": 65536,
+                        "num_predict": 1024
+                    },
+                    "raw": false
+                },
+                "prompt": "prompts/baseline.txt",
+                "goal": "Change the due date of the specified task.",
+                "entryUri": "http://127.0.0.1:8080/",
+                "inputs": {
+                    "id": "103",
+                    "dateDue": "2027-01-15"
+                },
+                "limits": {
+                    "maxSteps": 30,
+                    "maxRequests": 30,
+                    "timeoutMs": 300000
+                },
+                "outputInstruction": "Return only your next JSON action."
+            },
+            "goalId": "G09"
+        }
+    ]
+}
