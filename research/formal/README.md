@@ -1,6 +1,6 @@
 # Formal research
 
-Status: design agreed; preflight pending. No formal results yet.
+Status: design agreed; preflight executed and verified; closeout awaiting acceptance. No formal results yet.
 
 - [Current formal protocol v0.2](protocol/euclid-formal-experimental-protocol-v0.2.md)
 - [Historical protocol v0.1](protocol/euclid-formal-experimental-protocol-v0.1.md)
@@ -10,7 +10,7 @@ Status: design agreed; preflight pending. No formal results yet.
 
 | Area | Purpose | Status |
 |---|---|---|
-| [preflight/](preflight/README.md) | Qualification and rehearsal, excluded from formal estimates | Prepared; execution pending |
+| [preflight/](preflight/README.md) | Qualification and rehearsal, excluded from formal estimates | Executed; [closeout](preflight/closeout.md) awaiting acceptance |
 | plans/ | Prospective run slots and execution approvals | Pending |
 | results/ | Sanitized formal evidence and derived outputs | Pending |
 | reports/ | Formal analysis and findings | Pending |

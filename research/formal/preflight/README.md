@@ -24,3 +24,9 @@ Do not run other experiments concurrently. The runner executes sequentially, cre
 - Confirm formal eligibility rules and sufficiency criterion before formal collection. Preflight traces must remain excluded from formal estimates.
 
 Do not commit raw traces or credentials. Share the local batch for review through an appropriate private channel. No hosted calls were made in preparing this patch. Formal execution and automatic qualification judgments are outside this runner.
+
+## Qualification closeout
+
+- [Qualification report](qualification-report-v0.1.md)
+- [Evidence manifest](evidence-manifest-v0.1.json)
+- [Closeout record](closeout.md)
