@@ -77,3 +77,13 @@ verified business state. Completion claims and reporting accuracy are secondary;
 no prescribed reporting format is required. Record exact response-set evidence
 for selective retrieval separately from acquisition. Preserve original evidence
 and historical pilot evaluation policies.
+
+## 2026-12-21 — Bounded formal research and communication
+
+- D021: Keep the study proportionate to a short research paper and practical guidance; leave broader investigations to future researchers.
+- D022: Add model-dependent performance as RQ4; exact wording and matched comparison design remain pending.
+- D023: Restrict current study inference to Ollama Cloud, narrowing D018. Preserve model licensing eligibility and local adapter compatibility.
+- D024: Publish a modest static research website using GitHub Pages from `/docs`, subject to live configuration.
+- D025: Second Substack article completed, queued and archived; public URL pending.
+
+See [handoff v0.2](euclid-formal-research-handoff-v0.2.md) and [question registry v0.3](euclid-research-questions-v0.3.md). No formal runs before protocol approval and preflight.

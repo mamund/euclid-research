@@ -2,7 +2,7 @@
 
 2026-12-17 | Approved scope decision; formal trial procedures remain subject to approval.
 
-Initial EUCLID research uses remote programmatic inference only, initially Ollama Cloud. Open-source, open-weight and proprietary models are eligible. Local inference, independently controlled artifacts and open-source-focused replication are future research. Preserve local adapter compatibility. The experimental apparatus is intended to be open-source; repository licensing remains to be resolved.
+Initial EUCLID research uses remote programmatic inference exclusively through Ollama Cloud (scope narrowed 2026-12-21). Cross-provider comparisons are deferred. Open-source, open-weight and proprietary models are eligible. Local inference, independently controlled artifacts and open-source-focused replication are future research. Preserve local adapter compatibility. The experimental apparatus is intended to be open-source; repository licensing remains to be resolved.
 
 ## Provenance classification
 
