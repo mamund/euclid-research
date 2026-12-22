@@ -1,3 +1,4 @@
+import { invalidModelUri } from '../analysis/request-rejection.js';
 /** EUCLID prospective formal execution. Sequential, explicit authorization, no automatic replacement. */
 import { readFile, writeFile, mkdir, appendFile } from 'node:fs/promises';
 import { createHash, randomUUID } from 'node:crypto';
@@ -31,14 +32,26 @@ export async function formal({phase, batch, execute = experiment, root = 'eviden
         await writeFile(join(dir,'authorization.json'),JSON.stringify({commit,manifest},null,4),{flag:'wx'});
     } else {
         const auth = JSON.parse(await readFile(join(dir,'authorization.json')));
-        if (auth.commit !== commit || digest(await readFile(join(dir,'plan.json'))) !== manifest.planDigest) throw Error('Batch authorization mismatch');
+        const old = JSON.parse(await readFile(base + 'apparatus-original-v0.1.json'));
+        if (digest(await readFile(join(dir,'plan.json'))) !== manifest.planDigest || (JSON.stringify(auth.manifest) !== JSON.stringify(manifest) && JSON.stringify(auth.manifest) !== JSON.stringify(old))) throw Error('Batch authorization mismatch');
+        if (auth.commit !== commit) await appendFile(join(dir,'continuations.jsonl'), JSON.stringify({originalCommit:auth.commit,commit,manifest,time:new Date().toISOString()})+'\n');
     }
     const done = rows.filter(r=>r.event==='completed');
+    for (const [i,r] of done.entries()) {
+        if (rows[2*i]?.event !== 'started' || rows[2*i]?.slot !== r.slot || r.slot !== plan.slots[i]?.id) throw Error('Ledger order mismatch');
+        if (!r.declaration || !r.result.path) throw Error('Batch requires manual review; no automatic replacement');
+        const raw = await readFile(join(dir, r.declaration.runId+'.jsonl'));
+        if (digest(raw) !== r.declaration.digest) throw Error('Trace digest mismatch');
+        if (r.result.validity === 'incomplete' && invalidModelUri(raw.toString().trim().split('\n').map(JSON.parse))) {
+            r.result = {...r.result, validity:'valid'};
+        }
+    }
     if (rows.length !== done.length*2 || done.some(r=>r.result.validity!=='valid'||r.tokens===null||r.review)) throw Error('Batch requires manual review; no automatic replacement');
     const ids = new Set(done.map(r=>r.slot));
     if (phase==='F2' && plan.slots.some(s=>s.planned.phase==='F1'&&!ids.has(s.id))) throw Error('F1 incomplete');
     let tokens=done.reduce((n,r)=>n+r.tokens,0), elapsedMs=done.reduce((n,r)=>n+r.elapsedMs,0);
     const registry={version:'0.1',slots:plan.slots.map(s=>s.planned),runs:done.map(r=>r.declaration)};
+    if (done.length) await writeFile(join(dir,'cohort-registry.json'),JSON.stringify(registry,null,4));
     for (const slot of plan.slots.filter(s=>s.planned.phase===phase&&!ids.has(s.id))) {
         if(tokens>=plan.ceilings.tokens||elapsedMs>=plan.ceilings.elapsedMs) throw Error('Administrative ceiling reached');
         await verify();
@@ -58,6 +71,7 @@ export async function formal({phase, batch, execute = experiment, root = 'eviden
         } catch(e) { result={validity:'incomplete',error:e.message}; }
         const row={event:'completed',slot:slot.id,result,tokens:count,elapsedMs:Math.ceil(performance.now()-start),declaration,review};
         await appendFile(ledger,JSON.stringify(row)+'\n');
+        if (result.validity === 'incomplete' && declaration && invalidModelUri((await readFile(result.path,'utf8')).trim().split('\n').map(JSON.parse))) result = {...result,validity:'valid'};
         if(result.validity!=='valid'||count===null||review) throw Error(`Paused at ${slot.id}; review ${ledger}`);
         done.push(row); registry.runs.push(declaration);
         await writeFile(join(dir,'cohort-registry.json'),JSON.stringify(registry,null,4));

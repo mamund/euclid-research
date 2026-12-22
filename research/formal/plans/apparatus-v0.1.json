@@ -1,16 +1,16 @@
 {
-    "version": "0.1",
+    "version": "0.2",
     "planDigest": "215a829e94ee5feb1546cb75260171e3582a75b0873b5a1cc3792dabcd8ad5ed",
     "files": {
         "analysis/README.md": "a3100a10842d969d8d537374dec7160a2298f0db29baac96bdad4e4800061b0b",
         "analysis/accounting.js": "2e1bc7ab38c97322a17f77fd6a864954289345401131610b59c97778a9de9e73",
         "analysis/aggregation.js": "16631f10e07ed488f17615bece6ec96ec372d726f4da81e864a3317f2410fcba",
-        "analysis/analyze.js": "795086b45a1858f7b8655cec3eca9e744bdc6aaba7082a28657beb051f28674e",
+        "analysis/analyze.js": "b3a83569e8528476ff1a898043d76a8eff04e454f0c427d162eb9a28abde4334",
         "analysis/behavior.js": "d252525c5e32fc0acaae69f8e3a827bfc5e015cff0a8afb51516500dc6ead9ba",
         "analysis/cohort.js": "35f3a8314e624b8a1abeee8a0fd6ffd79aa77af313cd88eb634d2581eec72031",
         "analysis/comparison.js": "f40fa3c6d22756cfdeb5dc41faa7aecb9d67263f1996d1f026f07499b4e8f7f1",
         "analysis/disclosure.js": "e569200912af716193f417f9ce78e615dd671c7ce2789da367c79d1cbde07aa0",
-        "analysis/failures.js": "c899be9d77d71469dc5880b304ab6eb226db0beef997b7de5bbc8aa48aff4d39",
+        "analysis/failures.js": "85ea91cb3e154f6691d9ced73a3e9772941a17f67735d44c1a8c0d540d233461",
         "analysis/integrity.js": "7d6000c875755705d51409e357b785eba44c7ac257be1fc473df22d861bd1580",
         "analysis/interface.js": "422d14b6a298c75449b6db62028a5cd7ec661d1e575c37bc95fd9b1597739eff",
         "analysis/plan.js": "cfd07edf922e03a02d01b5fbd067592da19a8656926b7a21463ceb55256bd5ac",
@@ -26,7 +26,7 @@
         "apis/tasks/uri-map.js": "16ec2b49ae7d1a0e55cf91bf7d6d1f28231e3e021542a1753027ede269d4900a",
         "controller/README.md": "c909e9460a8923d04f9ef18a30f41047694bd010503df4f21a560ca696d9c001",
         "controller/experiment.js": "252b46e84acf59fe6bdd0ccc847d46d349a5143a9aa3d7f5c745fcf4ddbe0a1b",
-        "controller/formal.js": "b1ca1cf544715b35aa8687e1f6a10b384c40e8f25bd6fe8434fd78957e10a5a1",
+        "controller/formal.js": "4546a8f88c71ae214797384610f3c95d4cf1b55416c2be125cebfc4debe9f5f0",
         "controller/preflight.js": "0f5ae4f69d2d80fec5e828de1c400640ce2a0ee892bf7b55b81cd108df8769a6",
         "evaluators/README.md": "af1a17077ace541a29a29db02cdbbdaf08e4f639684575df298a14fd55d10c77",
         "evaluators/tasks-siren.js": "7c60f4239ac2353610c433d784c3c6bc6d73af1754a9e53f987062b1e4830cc7",
@@ -55,6 +55,8 @@
         "research/goals/tasks-api.md": "92b96205b75e59080e06ccd3d1aecf492f0418d3ce5271e1dafeb1dfdf6025ed",
         "research/representations/README.md": "688ee35ed6fa7cb7eb81dfeae0b69cccc07dd407e67de1881779e9eb6b14eec3",
         "research/representations/examples.json": "1fc46ced42da3f79a935ce87bfc7de7f4aa63363c974af3e5ccf979d471a5816",
-        "research/representations/registry.json": "bb49550df479d09bda2ec5d09073f76c74ce4679fe5eb44aac6abdb67d484b92"
+        "research/representations/registry.json": "bb49550df479d09bda2ec5d09073f76c74ce4679fe5eb44aac6abdb67d484b92",
+        "analysis/request-rejection.js": "c2fb7687f43ec2bc20ddfde4d969ac54c42a2d716a622ee11ee8afce45d5fb7c",
+        "research/formal/plans/apparatus-original-v0.1.json": "7fd3c8c30d091eb715ed17722f6639872d4a4ae072f7f7bd2e3cbb16206e79cb"
     }
 }

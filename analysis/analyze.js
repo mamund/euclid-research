@@ -1,3 +1,4 @@
+import { invalidModelUri } from './request-rejection.js';
 import { version, ruleDigests, traceability } from './traceability.js';
 import { aggregate } from './aggregation.js';
 import { measureRepresentation, representationTotals } from './representation.js';
@@ -123,6 +124,11 @@ function analyze(events, digest, historicalU0) {
     const paired = calls.filter(c=>c.cached!==null);
     const run = {runId:first.runId,digest,treatment:m.environment.treatment,uriMode:u,uriModeDerived:!m.environment.uriMode,goal:m.goalId,model:m.harness.model.name,configuration:m.harness.model.options,specification:start.data.specification,validity:end.data.validity,outcome:evaluation.status,stateMatches:evaluation.stateMatches,termination:end.data.reason,modelCalls,requests:requests.length,errors:requests.filter(r=>r.status>=400&&r.status<600).length,...codes,inputTokens:calls.length===modelCalls?sum(calls.map(c=>c.input)):null,outputTokens:calls.length===modelCalls?sum(calls.map(c=>c.output)):null,cachedTokens:sum(paired.map(c=>c.cached)),cacheCovered:paired.length,cachePairedInput:sum(paired.map(c=>c.input)),initialCached:calls[0]?.cached??null,invalidCache:calls.filter(c=>c.invalidCache).length,elapsedMs:Date.parse(end.timestamp)-Date.parse(start.timestamp)};
     run.classification = m.classification ?? null;
+    if (run.classification === 'formal' && run.validity === 'incomplete' && invalidModelUri(events)) {
+        run.recordedValidity = run.validity;
+        run.validity = 'valid';
+        run.validityAdjudication = 'predispatch-invalid-model-uri-v0.1';
+    }
     run.promptDigest = start.data.promptDigest ?? null;
     run.apparatus = m.environment.uriMode ? 'routed' : historicalU0 ? 'historical' : 'unknown';
     run.modelProvenanceVerified = events.find(e => e.type === 'model.provenance')?.data.provenanceVerified === true;

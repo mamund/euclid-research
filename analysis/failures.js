@@ -1,3 +1,4 @@
+import { invalidModelUri } from './request-rejection.js';
 /** EUCLID offline failure observations, v0.1. Never repairs model output. */
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -32,7 +33,8 @@ export function failureObservations(events, run) {
         if (e.type === 'http.error') add(e, 'transport', 'http-error');
         if (e.type === 'model.response' && e.data.providerMetrics?.done_reason === 'length') add(e, 'resource', 'provider-output-limit');
     }
-    if (reason === 'malformed-action') {
+    if (invalidModelUri(events)) add(end, 'action', 'invalid-model-uri');
+    else if (reason === 'malformed-action') {
         const response = events.findLast(e => e.type === 'model.response' && e.sequence < end.sequence);
         add(response, 'action', classifyAction(response?.data.output));
     } else if (['step-limit', 'request-limit', 'context-limit', 'timeout'].includes(reason)) add(end, 'resource', reason);
