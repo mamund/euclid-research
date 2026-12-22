@@ -14,7 +14,7 @@ EUCLID investigates this question through controlled experiments with remotely h
 
 2026-12-22: Initial development and limited analyzer readiness (FR-01–FR-08) are complete. The 240 development runs cover 16 routed U1 conditions and four historical U0 conditions. Under the tested U1 conditions, A0 achieved 0/48 goals and A1–A3 achieved 144/144; S0A2 was descriptively nondominated. These are exploratory observations, not formal treatment-effect estimates.
 
-Analyzer acceptance is conditional on formal protocol approval and end-to-end execution preflight. The current study is restricted to Ollama Cloud and includes a bounded model comparison. The next phase is preparation of a matched S0/A0–A3/U0–U1 pilot (96 runs per repetition). No formal evidence collection has begun. EUCLID remains independent of GRAIL, TRAM and earlier experimental platforms.
+The development phase is closed. The formal design covers 32 representation conditions with GLM-5.3 and five matched conditions with two additional Ollama Cloud models. The planned budget is 1,512 formal runs plus 18 qualification runs. Formal execution remains conditional on preflight and resource approval. No formal evidence collection has begun. EUCLID remains independent of GRAIL and TRAM.
 
 See the [FR-08 acceptance review](research/reports/formal-readiness/fr-08-v0.1.md) and [current research direction](research/reports/euclid-research-progress-and-direction-v0.2.md).
 
@@ -24,13 +24,18 @@ See the [FR-08 acceptance review](research/reports/formal-readiness/fr-08-v0.1.m
 - [Formal research handoff v0.2](research/euclid-formal-research-handoff-v0.2.md)
 - [Can AI agents figure out APIs on their own?](https://mamund.substack.com/p/can-ai-agents-figure-out-apis-on)
 - [Designing APIs for Agents You've Never Met](substack/2026-12-21-designing-apis-for-agents-final.md) — queued for publication.
-- [Static website source](docs/index.html) — GitHub Pages deployment pending.
+- [Static website source](docs/index.html) — [Live research website](https://mamund.github.io/euclid-research/).
+
+## Research navigation
+
+- [Formal research](research/formal/README.md): current protocol, planned studies and eventual results.
+- [Development history](research/development/README.md): exploratory findings and apparatus validation, excluded from formal estimates.
 
 ## Start here
 
 - [Project plan](PROJECT-PLAN.md): scope, architecture and roadmap.
 - [Research charter](research/charter.md): question, commitments and boundaries.
-- [Experimental protocol](research/protocol.md): historical draft run procedure and controls; a new formal pilot protocol is pending.
+- [Experimental protocol](research/protocol.md): historical draft run procedure and controls; see the formal research index for the current protocol.
 - [Model provenance policy](research/model-provenance.md): remote inference scope and validity.
 - [Decision log](research/decisions.md): agreed and pending decisions.
 - [Research journal](research/journal.md): chronological activity.
