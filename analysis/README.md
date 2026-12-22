@@ -172,3 +172,7 @@ Input argument order is normalized by path sorting; relocation or renaming of
 files and arbitrary registry reordering are not covered by this guarantee.
 Raw evidence and detailed CSV files remain local; this is not a public-export
 redaction mechanism. No new measurement definitions are introduced.
+
+## Supplementary failure classification v0.1
+
+See [failure evidence and classification](../research/formal/euclid-failure-taxonomy-v0.1.md) for the offline companion, rules, usage and limitations. It does not change primary analysis outputs or establish formal eligibility.

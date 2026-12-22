@@ -6,7 +6,7 @@ const bool = v => typeof v === 'boolean';
 const uri = v => { try { return string(v) && ['http:', 'https:'].includes(new URL(v).protocol); } catch { return false; } };
 const optional = (v, check) => v == null || check(v);
 const headers = v => object(v) && Object.values(v).every(string);
-const mapping = v => object(v) && string(v.mode) && string(v.seed) && object(v.addresses) && Object.values(v.addresses).every(string);
+const mapping = v => object(v) && string(v.mode) && (v.mode === 'U0' ? optional(v.seed,string) : string(v.seed)) && object(v.addresses) && Object.values(v.addresses).every(string);
 const counters = d => count(d.steps) && count(d.requests) && string(d.reason);
 const rules = {
     'run.started': d => object(d.manifest) && object(d.manifest.environment) && string(d.manifest.goalId) && object(d.manifest.harness) && uri(d.manifest.harness.entryUri) && object(d.manifest.harness.model) && string(d.manifest.harness.model.name) && object(d.manifest.harness.limits) && string(d.manifest.evaluator) && object(d.specification),
