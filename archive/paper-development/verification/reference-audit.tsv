@@ -1,0 +1,21 @@
+Reference	HTTP status	2xx	Original URL	Final URL
+1	200	yes	https://roy.gbiv.com/pubs/dissertation/fielding_dissertation.pdf	https://roy.gbiv.com/pubs/dissertation/fielding_dissertation.pdf
+2	200	yes	https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven	https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven
+3	403	no	https://www.oreilly.com/library/view/building-hypermedia-apis/9781449309497/	https://www.oreilly.com/library/view/building-hypermedia-apis/9781449309497/
+4	200	yes	https://doi.org/10.1007/978-1-4614-9299-3_6	https://link.springer.com/chapter/10.1007/978-1-4614-9299-3_6?error=cookies_not_supported&code=[redacted]
+5	403	no	https://www.oreilly.com/library/view/restful-web-clients/9781491921890/	https://www.oreilly.com/library/view/restful-web-clients/9781491921890/
+6	200	yes	https://www.rfc-editor.org/rfc/rfc9110.html	https://www.rfc-editor.org/rfc/rfc9110.html
+7	200	yes	https://spec.openapis.org/oas/v3.1.1.html	https://spec.openapis.org/oas/v3.1.1.html
+8	200	yes	https://www.rfc-editor.org/rfc/rfc8288.html	https://www.rfc-editor.org/rfc/rfc8288.html
+9	200	yes	https://doi.org/10.18653/v1/2023.emnlp-main.187	https://aclanthology.org/2023.emnlp-main.187/
+10	200	yes	https://proceedings.iclr.cc/paper_files/paper/2024/hash/28e50ee5b72e90b50e7196fde8ea260e-Abstract-Conference.html	https://proceedings.iclr.cc/paper_files/paper/2024/hash/28e50ee5b72e90b50e7196fde8ea260e-Abstract-Conference.html
+11	202	yes	https://doi.org/10.1109/NWeSP.2011.6088208	https://ieeexplore.ieee.org/document/6088208/
+12	403	no	https://doi.org/10.1145/3603163.3609077	https://dl.acm.org/doi/10.1145/3603163.3609077
+13	200	yes	https://aclanthology.org/2025.findings-emnlp.994/	https://aclanthology.org/2025.findings-emnlp.994/
+14	200	yes	https://arxiv.org/abs/2604.18934	https://arxiv.org/abs/2604.18934
+15	200	yes	https://smithy.io/2.0/spec/index.html	https://smithy.io/2.0/spec/index.html
+16	200	yes	https://typespec.io/docs/	https://typespec.io/docs/
+17	200	yes	https://alps.io/spec/	https://alps.io/spec/
+18	200	yes	https://www.rfc-editor.org/rfc/rfc8631.html	https://www.rfc-editor.org/rfc/rfc8631.html
+19	200	yes	https://apisjson.org/	https://apisjson.org/
+20	200	yes	https://www.rfc-editor.org/rfc/rfc9457.html	https://www.rfc-editor.org/rfc/rfc9457.html
