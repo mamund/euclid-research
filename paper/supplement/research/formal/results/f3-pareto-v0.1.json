@@ -1,0 +1,645 @@
+[
+  {
+    "model": "glm-5.3",
+    "frontier": [
+      {
+        "uriMode": "U0",
+        "goals": [
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G06",
+          "G07",
+          "G08",
+          "G09",
+          "G10",
+          "G11",
+          "G12"
+        ],
+        "excluded": [],
+        "conditions": [
+          {
+            "condition": "S0A0/U0",
+            "success": 0.9722222222222222,
+            "unintendedChanges": 0,
+            "tokens": 2198.222222222222,
+            "requests": 2.7777777777777772,
+            "errors": 0.1111111111111111,
+            "dominatedBy": []
+          },
+          {
+            "condition": "S0A1/U0",
+            "success": 0.9722222222222222,
+            "unintendedChanges": 0,
+            "tokens": 3584.8333333333335,
+            "requests": 3.3611111111111107,
+            "errors": 0.1111111111111111,
+            "dominatedBy": [
+              "S0A0/U0",
+              "S3A0/U0"
+            ]
+          },
+          {
+            "condition": "S0A2/U0",
+            "success": 1,
+            "unintendedChanges": 0,
+            "tokens": 3602,
+            "requests": 3.3333333333333335,
+            "errors": 0,
+            "dominatedBy": []
+          },
+          {
+            "condition": "S0A3/U0",
+            "success": 1,
+            "unintendedChanges": 0,
+            "tokens": 3746.777777777778,
+            "requests": 3.1111111111111107,
+            "errors": 0,
+            "dominatedBy": []
+          },
+          {
+            "condition": "S1A0/U0",
+            "success": 0.9166666666666666,
+            "unintendedChanges": 0,
+            "tokens": 2564.888888888889,
+            "requests": 2.8611111111111107,
+            "errors": 0.027777777777777776,
+            "dominatedBy": []
+          },
+          {
+            "condition": "S1A1/U0",
+            "success": 0.9444444444444443,
+            "unintendedChanges": 0.027777777777777776,
+            "tokens": 3875.7499999999995,
+            "requests": 3.277777777777778,
+            "errors": 0.05555555555555555,
+            "dominatedBy": [
+              "S0A3/U0",
+              "S3A0/U0"
+            ]
+          },
+          {
+            "condition": "S1A2/U0",
+            "success": 1,
+            "unintendedChanges": 0,
+            "tokens": 4029.333333333334,
+            "requests": 3.305555555555556,
+            "errors": 0,
+            "dominatedBy": [
+              "S0A3/U0"
+            ]
+          },
+          {
+            "condition": "S1A3/U0",
+            "success": 1,
+            "unintendedChanges": 0,
+            "tokens": 4669.722222222222,
+            "requests": 3.2222222222222228,
+            "errors": 0,
+            "dominatedBy": [
+              "S0A3/U0"
+            ]
+          },
+          {
+            "condition": "S2A0/U0",
+            "success": 0.9444444444444443,
+            "unintendedChanges": 0,
+            "tokens": 3126.8333333333326,
+            "requests": 3.194444444444444,
+            "errors": 0.19444444444444442,
+            "dominatedBy": [
+              "S0A0/U0",
+              "S3A0/U0"
+            ]
+          },
+          {
+            "condition": "S2A1/U0",
+            "success": 1,
+            "unintendedChanges": 0,
+            "tokens": 5128.083333333334,
+            "requests": 3.5277777777777772,
+            "errors": 0.19444444444444442,
+            "dominatedBy": [
+              "S0A2/U0",
+              "S0A3/U0",
+              "S1A2/U0",
+              "S1A3/U0",
+              "S2A2/U0",
+              "S3A0/U0"
+            ]
+          },
+          {
+            "condition": "S2A2/U0",
+            "success": 1,
+            "unintendedChanges": 0,
+            "tokens": 5058.249999999999,
+            "requests": 3.361111111111111,
+            "errors": 0.05555555555555555,
+            "dominatedBy": [
+              "S0A2/U0",
+              "S0A3/U0",
+              "S1A2/U0",
+              "S1A3/U0",
+              "S3A0/U0"
+            ]
+          },
+          {
+            "condition": "S2A3/U0",
+            "success": 1,
+            "unintendedChanges": 0,
+            "tokens": 5806.222222222223,
+            "requests": 3.1666666666666665,
+            "errors": 0,
+            "dominatedBy": [
+              "S0A3/U0"
+            ]
+          },
+          {
+            "condition": "S3A0/U0",
+            "success": 1,
+            "unintendedChanges": 0,
+            "tokens": 3034.8888888888887,
+            "requests": 2.9722222222222228,
+            "errors": 0.05555555555555555,
+            "dominatedBy": []
+          },
+          {
+            "condition": "S3A1/U0",
+            "success": 1,
+            "unintendedChanges": 0,
+            "tokens": 5528.86111111111,
+            "requests": 3.527777777777778,
+            "errors": 0.19444444444444442,
+            "dominatedBy": [
+              "S0A2/U0",
+              "S0A3/U0",
+              "S1A2/U0",
+              "S1A3/U0",
+              "S2A1/U0",
+              "S2A2/U0",
+              "S3A0/U0",
+              "S3A2/U0"
+            ]
+          },
+          {
+            "condition": "S3A2/U0",
+            "success": 1,
+            "unintendedChanges": 0,
+            "tokens": 5195.333333333333,
+            "requests": 3.305555555555556,
+            "errors": 0.027777777777777776,
+            "dominatedBy": [
+              "S0A3/U0",
+              "S1A2/U0",
+              "S1A3/U0"
+            ]
+          },
+          {
+            "condition": "S3A3/U0",
+            "success": 0.9722222222222222,
+            "unintendedChanges": 0,
+            "tokens": 7176.361111111112,
+            "requests": 3.1666666666666665,
+            "errors": 0,
+            "dominatedBy": [
+              "S0A3/U0",
+              "S2A3/U0"
+            ]
+          }
+        ]
+      },
+      {
+        "uriMode": "U1",
+        "goals": [
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G06",
+          "G07",
+          "G08",
+          "G09",
+          "G10",
+          "G11",
+          "G12"
+        ],
+        "excluded": [],
+        "conditions": [
+          {
+            "condition": "S0A0/U1",
+            "success": 0,
+            "unintendedChanges": 0,
+            "tokens": 9147.055555555555,
+            "requests": 7.277777777777779,
+            "errors": 6.277777777777779,
+            "dominatedBy": [
+              "S0A1/U1",
+              "S0A2/U1",
+              "S0A3/U1",
+              "S1A1/U1",
+              "S1A2/U1",
+              "S1A3/U1",
+              "S2A2/U1",
+              "S2A3/U1",
+              "S3A1/U1",
+              "S3A2/U1"
+            ]
+          },
+          {
+            "condition": "S0A1/U1",
+            "success": 0.9166666666666666,
+            "unintendedChanges": 0,
+            "tokens": 5198.777777777778,
+            "requests": 3.4999999999999996,
+            "errors": 0.19444444444444442,
+            "dominatedBy": []
+          },
+          {
+            "condition": "S0A2/U1",
+            "success": 0.9722222222222222,
+            "unintendedChanges": 0,
+            "tokens": 5253.027777777778,
+            "requests": 3.4166666666666674,
+            "errors": 0,
+            "dominatedBy": []
+          },
+          {
+            "condition": "S0A3/U1",
+            "success": 1,
+            "unintendedChanges": 0,
+            "tokens": 5638.222222222223,
+            "requests": 3.4166666666666665,
+            "errors": 0.027777777777777776,
+            "dominatedBy": []
+          },
+          {
+            "condition": "S1A0/U1",
+            "success": 0,
+            "unintendedChanges": 0,
+            "tokens": 12512,
+            "requests": 9.027777777777777,
+            "errors": 8,
+            "dominatedBy": [
+              "S0A0/U1",
+              "S0A1/U1",
+              "S0A2/U1",
+              "S0A3/U1",
+              "S1A1/U1",
+              "S1A2/U1",
+              "S1A3/U1",
+              "S2A0/U1",
+              "S2A2/U1",
+              "S2A3/U1",
+              "S3A0/U1",
+              "S3A1/U1",
+              "S3A2/U1",
+              "S3A3/U1"
+            ]
+          },
+          {
+            "condition": "S1A1/U1",
+            "success": 0.9166666666666666,
+            "unintendedChanges": 0,
+            "tokens": 6303.305555555555,
+            "requests": 3.7222222222222228,
+            "errors": 0.38888888888888884,
+            "dominatedBy": [
+              "S0A1/U1",
+              "S0A2/U1",
+              "S0A3/U1",
+              "S1A2/U1"
+            ]
+          },
+          {
+            "condition": "S1A2/U1",
+            "success": 0.9722222222222222,
+            "unintendedChanges": 0,
+            "tokens": 5637.166666666667,
+            "requests": 3.4166666666666665,
+            "errors": 0,
+            "dominatedBy": []
+          },
+          {
+            "condition": "S1A3/U1",
+            "success": 0.9722222222222222,
+            "unintendedChanges": 0,
+            "tokens": 6342.86111111111,
+            "requests": 3.388888888888889,
+            "errors": 0.05555555555555555,
+            "dominatedBy": []
+          },
+          {
+            "condition": "S2A0/U1",
+            "success": 0,
+            "unintendedChanges": 0,
+            "tokens": 11523.13888888889,
+            "requests": 8.555555555555555,
+            "errors": 7.527777777777778,
+            "dominatedBy": [
+              "S0A0/U1",
+              "S0A1/U1",
+              "S0A2/U1",
+              "S0A3/U1",
+              "S1A1/U1",
+              "S1A2/U1",
+              "S1A3/U1",
+              "S2A2/U1",
+              "S2A3/U1",
+              "S3A1/U1",
+              "S3A2/U1",
+              "S3A3/U1"
+            ]
+          },
+          {
+            "condition": "S2A1/U1",
+            "success": 0.9722222222222222,
+            "unintendedChanges": 0.027777777777777776,
+            "tokens": 6923.88888888889,
+            "requests": 3.5833333333333335,
+            "errors": 0.16666666666666666,
+            "dominatedBy": [
+              "S0A2/U1",
+              "S0A3/U1",
+              "S1A2/U1",
+              "S1A3/U1",
+              "S2A2/U1"
+            ]
+          },
+          {
+            "condition": "S2A2/U1",
+            "success": 1,
+            "unintendedChanges": 0,
+            "tokens": 6824.555555555555,
+            "requests": 3.5,
+            "errors": 0.08333333333333333,
+            "dominatedBy": [
+              "S0A3/U1"
+            ]
+          },
+          {
+            "condition": "S2A3/U1",
+            "success": 1,
+            "unintendedChanges": 0,
+            "tokens": 8087.25,
+            "requests": 3.4444444444444446,
+            "errors": 0,
+            "dominatedBy": []
+          },
+          {
+            "condition": "S3A0/U1",
+            "success": 0,
+            "unintendedChanges": 0,
+            "tokens": 12181.333333333334,
+            "requests": 8.916666666666668,
+            "errors": 7.861111111111111,
+            "dominatedBy": [
+              "S0A0/U1",
+              "S0A1/U1",
+              "S0A2/U1",
+              "S0A3/U1",
+              "S1A1/U1",
+              "S1A2/U1",
+              "S1A3/U1",
+              "S2A0/U1",
+              "S2A2/U1",
+              "S2A3/U1",
+              "S3A1/U1",
+              "S3A2/U1",
+              "S3A3/U1"
+            ]
+          },
+          {
+            "condition": "S3A1/U1",
+            "success": 0.9722222222222222,
+            "unintendedChanges": 0,
+            "tokens": 7365.6111111111095,
+            "requests": 3.694444444444444,
+            "errors": 0.27777777777777773,
+            "dominatedBy": [
+              "S0A2/U1",
+              "S0A3/U1",
+              "S1A2/U1",
+              "S1A3/U1",
+              "S2A2/U1",
+              "S3A2/U1"
+            ]
+          },
+          {
+            "condition": "S3A2/U1",
+            "success": 1,
+            "unintendedChanges": 0,
+            "tokens": 7223.416666666667,
+            "requests": 3.5,
+            "errors": 0.08333333333333333,
+            "dominatedBy": [
+              "S0A3/U1",
+              "S2A2/U1"
+            ]
+          },
+          {
+            "condition": "S3A3/U1",
+            "success": 1,
+            "unintendedChanges": 0,
+            "tokens": 9819.027777777777,
+            "requests": 3.472222222222222,
+            "errors": 0,
+            "dominatedBy": [
+              "S2A3/U1"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "model": "nemotron-3-super",
+    "frontier": [
+      {
+        "uriMode": "U0",
+        "goals": [
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G06",
+          "G07",
+          "G08",
+          "G09",
+          "G10",
+          "G11",
+          "G12"
+        ],
+        "excluded": [],
+        "conditions": [
+          {
+            "condition": "S0A0/U0",
+            "success": 1,
+            "unintendedChanges": 0,
+            "tokens": 3194.6111111111113,
+            "requests": 3.138888888888889,
+            "errors": 0.4166666666666667,
+            "dominatedBy": []
+          }
+        ]
+      },
+      {
+        "uriMode": "U1",
+        "goals": [
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G06",
+          "G07",
+          "G08",
+          "G09",
+          "G10",
+          "G11",
+          "G12"
+        ],
+        "excluded": [],
+        "conditions": [
+          {
+            "condition": "S0A0/U1",
+            "success": 0,
+            "unintendedChanges": 0,
+            "tokens": 39766.38888888888,
+            "requests": 18.861111111111114,
+            "errors": 17.750000000000004,
+            "dominatedBy": [
+              "S0A1/U1",
+              "S0A2/U1",
+              "S3A3/U1"
+            ]
+          },
+          {
+            "condition": "S0A1/U1",
+            "success": 0.9166666666666666,
+            "unintendedChanges": 0,
+            "tokens": 6677.055555555556,
+            "requests": 3.611111111111111,
+            "errors": 0.5555555555555555,
+            "dominatedBy": [
+              "S0A2/U1"
+            ]
+          },
+          {
+            "condition": "S0A2/U1",
+            "success": 0.9444444444444443,
+            "unintendedChanges": 0,
+            "tokens": 6370.88888888889,
+            "requests": 3.5555555555555554,
+            "errors": 0.4166666666666667,
+            "dominatedBy": []
+          },
+          {
+            "condition": "S3A3/U1",
+            "success": 0.9722222222222222,
+            "unintendedChanges": 0,
+            "tokens": 10111.055555555557,
+            "requests": 3.3611111111111107,
+            "errors": 0.3333333333333333,
+            "dominatedBy": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "model": "gemma4:31b",
+    "frontier": [
+      {
+        "uriMode": "U0",
+        "goals": [
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G06",
+          "G07",
+          "G08",
+          "G09",
+          "G10",
+          "G11",
+          "G12"
+        ],
+        "excluded": [],
+        "conditions": [
+          {
+            "condition": "S0A0/U0",
+            "success": 0.6388888888888888,
+            "unintendedChanges": 0,
+            "tokens": 1507.277777777778,
+            "requests": 2.194444444444444,
+            "errors": 0,
+            "dominatedBy": []
+          }
+        ]
+      },
+      {
+        "uriMode": "U1",
+        "goals": [
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G06",
+          "G07",
+          "G08",
+          "G09",
+          "G10",
+          "G11",
+          "G12"
+        ],
+        "excluded": [],
+        "conditions": [
+          {
+            "condition": "S0A0/U1",
+            "success": 0,
+            "unintendedChanges": 0,
+            "tokens": 41926.833333333336,
+            "requests": 19.027777777777775,
+            "errors": 17.583333333333332,
+            "dominatedBy": [
+              "S3A3/U1"
+            ]
+          },
+          {
+            "condition": "S0A1/U1",
+            "success": 0.861111111111111,
+            "unintendedChanges": 0.05555555555555555,
+            "tokens": 4356.916666666667,
+            "requests": 3.25,
+            "errors": 0.19444444444444445,
+            "dominatedBy": []
+          },
+          {
+            "condition": "S0A2/U1",
+            "success": 0.6388888888888888,
+            "unintendedChanges": 0.027777777777777776,
+            "tokens": 4159.222222222222,
+            "requests": 3,
+            "errors": 0.08333333333333333,
+            "dominatedBy": []
+          },
+          {
+            "condition": "S3A3/U1",
+            "success": 0.8333333333333334,
+            "unintendedChanges": 0,
+            "tokens": 8844.055555555557,
+            "requests": 3.361111111111111,
+            "errors": 0.1388888888888889,
+            "dominatedBy": []
+          }
+        ]
+      }
+    ]
+  }
+]

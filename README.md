@@ -12,13 +12,16 @@ EUCLID investigates this question through controlled experiments with remotely h
 
 ## Status
 
-2026-12-22: Initial development and limited analyzer readiness (FR-01–FR-08) are complete. The 240 development runs cover 16 routed U1 conditions and four historical U0 conditions. Under the tested U1 conditions, A0 achieved 0/48 goals and A1–A3 achieved 144/144; S0A2 was descriptively nondominated. These are exploratory observations, not formal treatment-effect estimates.
+2026-12-23: Formal execution and consolidated analysis are complete. The formal corpus contains 1,512 observations across 42 model-condition combinations, twelve business goals and three repetitions per goal and condition. Qualification and development runs are excluded from formal estimates.
 
-The development phase is closed. The formal design covers 32 representation conditions with GLM-5.3 and five matched conditions with two additional Ollama Cloud models. The planned budget is 1,512 formal runs plus 18 qualification runs. Formal execution remains conditional on preflight and resource approval. No formal evidence collection has begun. EUCLID remains independent of GRAIL and TRAM.
+All 108 matched opaque-addressing observations without advertised affordances failed. Adding advertised relations and target URIs restored achievement to 31–33 of 36 observations per model. Findings are descriptive and bounded by the tested domain and agent architecture.
 
-See the [FR-08 acceptance review](research/reports/formal-readiness/fr-08-v0.1.md) and [current research direction](research/reports/euclid-research-progress-and-direction-v0.2.md).
+The [publication candidate](paper/README.md) is available for review; final PDF and DOI are pending. See the [consolidated formal report](research/formal/reports/f3-consolidated-v0.1.md). EUCLID remains independent of GRAIL and TRAM.
 
 ## Publications and research direction
+
+- [Designing APIs for Autonomous Consumers](paper/euclid-paper-v0.14.md) — publication candidate v0.14.
+- [Supplementary research materials](paper/supplement/README.md).
 
 - [Research questions v0.3](research/euclid-research-questions-v0.3.md)
 - [Formal research handoff v0.2](research/euclid-formal-research-handoff-v0.2.md)
@@ -28,7 +31,7 @@ See the [FR-08 acceptance review](research/reports/formal-readiness/fr-08-v0.1.m
 
 ## Research navigation
 
-- [Formal research](research/formal/README.md): current protocol, planned studies and eventual results.
+- [Formal research](research/formal/README.md): current protocol, completed studies and results.
 - [Development history](research/development/README.md): exploratory findings and apparatus validation, excluded from formal estimates.
 
 ## Start here
@@ -68,4 +71,4 @@ Keep working traces in `review/`, generated analysis in `analysis/output/`, and 
 
 ## License
 
-Pending selection. No open-source license is asserted for this scaffold. Resolve licensing before public distribution.
+Experimental software: [MIT](LICENSE). Author-owned paper, figures and supplementary research materials: [CC BY 4.0](paper/LICENSE.md). Third-party materials retain their original rights.
