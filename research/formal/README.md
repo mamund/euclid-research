@@ -1,6 +1,6 @@
 # Formal research
 
-Status: design approved; F0 accepted; formal execution awaiting authorization. No formal results yet.
+Status: F0 accepted; F1 executed and verified, closeout pending investigator acceptance; F2 awaiting authorization.
 
 - [Current formal protocol v0.3](protocol/euclid-formal-experimental-protocol-v0.3.md)
 - [Historical protocol v0.1](protocol/euclid-formal-experimental-protocol-v0.1.md)
@@ -12,7 +12,7 @@ Status: design approved; F0 accepted; formal execution awaiting authorization. N
 |---|---|---|
 | [preflight/](preflight/README.md) | Qualification and rehearsal, excluded from formal estimates | Executed; [closeout](preflight/closeout.md) accepted |
 | [plans/](plans/README.md) | Prospective run slots and execution approvals | Pending |
-| results/ | Sanitized formal evidence and derived outputs | Pending |
+| [F1 closeout](reports/f1-closeout-v0.1.md) | Verified reference-model results | Review pending |
 | reports/ | Formal analysis and findings | Pending |
 
 Create these directories as their contents become available. Keep raw evidence in existing ignored locations; preserve all attempts and classify them by phase. No formal execution is authorized until preflight and resource approval.
