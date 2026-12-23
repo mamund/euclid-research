@@ -8,7 +8,7 @@
 
 What information must an API expose at runtime to support reliable, autonomous consumption by a previously uninformed agent?
 
-EUCLID investigates this question through controlled experiments with remotely hosted language models and HTTP APIs. The harness will remain independent of model, domain and representation. Outcomes will be independently verified.
+EUCLID investigates this question through controlled experiments with remotely hosted language models and HTTP APIs. The harness is independent of model, domain and representation. Outcomes are independently evaluated.
 
 ## Status
 
@@ -16,11 +16,11 @@ EUCLID investigates this question through controlled experiments with remotely h
 
 All 108 matched opaque-addressing observations without advertised affordances failed. Adding advertised relations and target URIs restored achievement to 31–33 of 36 observations per model. Findings are descriptive and bounded by the tested domain and agent architecture.
 
-The [publication candidate](paper/README.md) is available for review; final PDF and DOI are pending. See the [consolidated formal report](research/formal/reports/f3-consolidated-v0.1.md). EUCLID remains independent of GRAIL and TRAM.
+The [version 1.0 research paper](https://doi.org/10.5281/zenodo.25577014) is published on Zenodo. See the [publication index](paper/README.md) for the PDF, source and supplementary archives. See the [consolidated formal report](research/formal/reports/f3-consolidated-v0.1.md). EUCLID remains independent of GRAIL and TRAM.
 
 ## Publications and research direction
 
-- [Designing APIs for Autonomous Consumers](paper/euclid-paper-v0.14.md) — publication candidate v0.14.
+- [Designing APIs for Autonomous Consumers](https://doi.org/10.5281/zenodo.25577014) — published research report, version 1.0, December 2026. [PDF](paper/euclid-paper-v1.0.pdf) · [Zenodo record](https://zenodo.org/records/25577014).
 - [Supplementary research materials](paper/supplement/README.md).
 
 - [Research questions v0.3](research/euclid-research-questions-v0.3.md)

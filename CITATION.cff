@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: If you use this research, please cite the published report using the preferred
+  citation below.
+title: EUCLID research apparatus
+type: software
+authors:
+- family-names: Amundsen
+  given-names: Mike
+  orcid: https://orcid.org/0000-0002-9681-8338
+repository-code: https://github.com/mamund/euclid-research
+license: MIT
+preferred-citation:
+  type: report
+  title: 'Designing APIs for Autonomous Consumers: An empirical study of runtime affordances,
+    semantic richness, and language model performance'
+  authors:
+  - family-names: Amundsen
+    given-names: Mike
+    orcid: https://orcid.org/0000-0002-9681-8338
+  year: 2026
+  version: '1.0'
+  doi: 10.5281/zenodo.25577014
+  url: https://zenodo.org/records/25577014
